@@ -1,0 +1,5 @@
+{
+  "id": "resume",
+  "title": "Resume · 简历",
+  "html": "<h3>简历预览</h3><div class=\"placeholder\" role=\"img\" aria-label=\"简历预览待补充\"></div><p>简历文件待补充。</p><button type=\"button\" disabled>下载简历（待补充）</button>"
+}

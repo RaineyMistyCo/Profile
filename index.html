@@ -3,52 +3,53 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Rainey Misty — Personal Portfolio — RaineyMisty &amp; Co.">
+  <meta name="description" content="Rainey Misty / Tingxu Chen 的个人档案。在建筑、行人与地层构成的二维世界中探索学习、经历、技能和兴趣。">
+  <meta name="theme-color" content="#f1eee2">
   <title>Rainey Misty — Personal Portfolio</title>
-  <style>
-    * { box-sizing: border-box; }
-    html { scroll-padding-top: 1rem; }
-    body { max-width: 72rem; margin: 0 auto; padding: 1.5rem; font: 1rem/1.65 system-ui, sans-serif; }
-    header, section, footer { margin-bottom: 2rem; }
-    nav ul { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; padding-left: 1.25rem; }
-    section { border-top: 1px solid #ccc; padding-top: 1rem; }
-    article { margin: 1.5rem 0; padding: 1rem; border: 1px solid #ccc; }
-    article h3 { margin-top: 0; overflow-wrap: anywhere; }
-    a { overflow-wrap: anywhere; }
-    a:focus-visible, summary:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
-    dt { font-weight: 600; }
-    dd { margin: 0 0 .8rem; min-height: 1.5em; overflow-wrap: anywhere; }
-    table { width: 100%; border-collapse: collapse; }
-    th, td { border: 1px solid #ccc; padding: .6rem; text-align: left; vertical-align: top; }
-    caption { text-align: left; margin-bottom: .5rem; }
-    .table-wrap { overflow-x: auto; }
-    .placeholder { min-height: 10rem; border: 1px dashed #aaa; }
-    figure { margin: 1rem 0; }
-    label { display: block; margin: 1rem 0; }
-    input, textarea, button { font: inherit; }
-    input, textarea { display: block; width: 100%; max-width: 40rem; }
-    textarea { min-height: 8rem; }
-    fieldset { margin: 1rem 0; }
-    summary { cursor: pointer; }
-    @media (max-width: 35rem) { body { padding: 1rem; } article { padding: .75rem; } }
-  </style>
+  <link rel="stylesheet" href="assets/css/profile.css?v=world-1">
 </head>
 <body>
-  <a href="#main">跳至主要内容</a>
-  <header>
-    <p>RaineyMisty &amp; Co. / Profile</p>
-    <p>Under Construction</p>
-    <nav aria-label="跨站导航"><ul><li><a href="https://www.raineymisty.com">Hall</a></li><li><a href="https://profile.raineymisty.com" aria-current="page">Profile</a></li><li><a href="https://museum.raineymisty.com">Museum</a></li></ul></nav>
+  <a class="skip-link" href="#main">跳至主要内容</a>
+  <header class="site-header page-width">
+    <a class="brand" href="https://www.raineymisty.com">RaineyMisty <span>&amp; Co.</span></a>
+    <nav class="estate-nav" aria-label="跨站导航"><a href="https://www.raineymisty.com">Hall</a><a href="https://profile.raineymisty.com" aria-current="page">Profile</a><a href="https://museum.raineymisty.com">Museum</a></nav>
+    <span class="construction">Under Construction</span>
   </header>
   <main id="main">
-  <h1>Rainey Misty — Personal Portfolio</h1>
-  <nav aria-label="本页目录"><ul><li><a href="#biography">Biography</a></li><li><a href="#education">Education</a></li><li><a href="#technical-skills">Technical Skills</a></li><li><a href="#experience">Experience</a></li><li><a href="#resume">Resume</a></li><li><a href="#interests">Interests</a></li><li><a href="#social-links">Social Links</a></li><li><a href="#achievements">Achievements</a></li></ul></nav>
-  <section id="biography" aria-labelledby="biography-heading"><h2 id="biography-heading">Biography · 个人介绍</h2><dl><dt>姓名</dt><dd>Tingxu Chen</dd>
+    <header class="profile-intro page-width">
+      <div><p class="eyebrow">PROFILE · A LIVING PORTRAIT</p><h1>Rainey Misty.</h1><p class="identity">Tingxu Chen / Personal Portfolio</p></div>
+      <p class="intro-note">走过街区，走近我的故事。<br>点击建筑、行人与地层，探索个人档案。</p>
+    </header>
+
+    <nav class="topic-nav page-width" aria-label="个人资料导航">
+      <a href="#biography">个人介绍</a><a href="#education">教育</a><a href="#technical-skills">技能</a><a href="#experience">经历</a><a href="#resume">简历</a><a href="#interests">兴趣</a><a href="#social-links">联系</a><a href="#achievements">成就</a>
+    </nav>
+
+    <section class="world-section" aria-label="个人档案交互场景">
+      <div class="world-viewport" data-world-viewport>
+        <svg class="world-svg" data-world-svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1120" aria-labelledby="world-title world-description">
+          <title id="world-title">Rainey Misty 的二维个人世界</title>
+          <desc id="world-description">建筑是学习与经历，树木是兴趣，行人带来介绍和联系，地下地层展开技能与成长记录。可点击或用 Tab 和回车探索，也可拖动画面。</desc>
+        </svg>
+        <noscript><img class="scene-reference" src="assets/backgrounds/reference.png" alt="建筑、树木、行人与多彩地下地层组成的纸质拼贴景观"></noscript>
+        <div class="world-tooltip" data-world-tooltip hidden></div>
+        <p class="scene-hint">拖动画面探索 · 点击对象阅读</p>
+      </div>
+      <div class="world-toolbar page-width" data-world-controls hidden>
+        <div class="view-controls"><button type="button" data-overview>回到全景</button><button type="button" data-earth-toggle aria-expanded="false">展开地层</button></div>
+        <div class="playback-controls"><button type="button" data-play-toggle aria-pressed="false">暂停场景</button><label for="world-speed">节奏</label><select id="world-speed" data-world-speed><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></div>
+      </div>
+    </section>
+
+    <details class="profile-library page-width" data-profile-library open>
+      <summary>完整个人资料</summary>
+<!-- PROFILE_CONTENT_START -->
+<section id="biography" aria-labelledby="biography-heading"><h2 id="biography-heading">Biography · 个人介绍</h2><dl><dt>姓名</dt><dd>Tingxu Chen</dd>
 <dt>创作名</dt><dd>Rainey Misty</dd>
 <dt>个人介绍</dt><dd></dd></dl></section>
-  <section id="education" aria-labelledby="education-heading"><h2 id="education-heading">Education · 教育经历</h2><div class="table-wrap"><table><caption>院校与双学位经历</caption><thead><tr><th scope="col">院校 / 经历</th><th scope="col">专业</th><th scope="col">时间</th><th scope="col">详情</th></tr></thead><tbody><tr><td>University of Pittsburgh</td><td>Computer Science</td><td></td><td></td></tr><tr><td>四川大学</td><td></td><td></td><td></td></tr><tr><td>双学位经历</td><td></td><td></td><td></td></tr></tbody></table></div></section>
-  <section id="technical-skills" aria-labelledby="technical-skills-heading"><h2 id="technical-skills-heading">Technical Skills · 技术技能</h2><div class="table-wrap"><table><caption>技能分类</caption><thead><tr><th scope="col">领域</th><th scope="col">具体技能 / 语言 / 工具</th><th scope="col">相关作品</th></tr></thead><tbody><tr><td>编程语言</td><td></td><td></td></tr><tr><td>计算机系统</td><td></td><td></td></tr><tr><td>云计算</td><td></td><td></td></tr><tr><td>机器人</td><td></td><td></td></tr><tr><td>AI</td><td></td><td></td></tr></tbody></table></div></section>
-  <section id="experience" aria-labelledby="experience-heading"><h2 id="experience-heading">Experience · 项目与实践经历</h2><article id="experience-1"><h3>RoboMaster</h3><dl><dt>时间</dt><dd></dd>
+<section id="education" aria-labelledby="education-heading"><h2 id="education-heading">Education · 教育经历</h2><div class="table-wrap"><table><caption>院校与双学位经历</caption><thead><tr><th scope="col">院校 / 经历</th><th scope="col">专业</th><th scope="col">时间</th><th scope="col">详情</th></tr></thead><tbody><tr><td>University of Pittsburgh</td><td>Computer Science</td><td></td><td></td></tr><tr><td>四川大学</td><td></td><td></td><td></td></tr><tr><td>双学位经历</td><td></td><td></td><td></td></tr></tbody></table></div></section>
+<section id="technical-skills" aria-labelledby="technical-skills-heading"><h2 id="technical-skills-heading">Technical Skills · 技术技能</h2><div class="table-wrap"><table><caption>技能分类</caption><thead><tr><th scope="col">领域</th><th scope="col">具体技能 / 语言 / 工具</th><th scope="col">相关作品</th></tr></thead><tbody><tr><td>编程语言</td><td></td><td></td></tr><tr><td>计算机系统</td><td></td><td></td></tr><tr><td>云计算</td><td></td><td></td></tr><tr><td>机器人</td><td></td><td></td></tr><tr><td>AI</td><td></td><td></td></tr></tbody></table></div></section>
+<section id="experience" aria-labelledby="experience-heading"><h2 id="experience-heading">Experience · 项目与实践经历</h2><article id="experience-1"><h3>RoboMaster</h3><dl><dt>时间</dt><dd></dd>
 <dt>角色</dt><dd></dd>
 <dt>经历介绍</dt><dd></dd>
 <dt>成果 / 资料</dt><dd></dd></dl></article><article id="experience-2"><h3>Capstone</h3><dl><dt>时间</dt><dd></dd>
@@ -58,15 +59,37 @@
 <dt>角色</dt><dd></dd>
 <dt>经历介绍</dt><dd></dd>
 <dt>成果 / 资料</dt><dd></dd></dl></article></section>
-  <section id="resume" aria-labelledby="resume-heading"><h2 id="resume-heading">Resume · 简历</h2><h3>简历预览</h3><div class="placeholder" role="img" aria-label="简历预览待补充"></div><p>简历文件待补充。</p><button type="button" disabled>下载简历（待补充）</button></section>
-  <section id="interests" aria-labelledby="interests-heading"><h2 id="interests-heading">Interests · 学术、技术与个人兴趣</h2><ul><li>Robotics</li><li>Computer Systems</li><li>Game Design</li><li>AI</li><li>文学创作</li></ul><dl><dt>其他学术兴趣</dt><dd></dd>
+<section id="resume" aria-labelledby="resume-heading"><h2 id="resume-heading">Resume · 简历</h2><h3>简历预览</h3><div class="placeholder" role="img" aria-label="简历预览待补充"></div><p>简历文件待补充。</p><button type="button" disabled>下载简历（待补充）</button></section>
+<section id="interests" aria-labelledby="interests-heading"><h2 id="interests-heading">Interests · 学术、技术与个人兴趣</h2><ul><li>Robotics</li><li>Computer Systems</li><li>Game Design</li><li>AI</li><li>文学创作</li></ul><dl><dt>其他学术兴趣</dt><dd></dd>
 <dt>其他技术兴趣</dt><dd></dd>
 <dt>其他个人兴趣</dt><dd></dd></dl></section>
-  <section id="social-links" aria-labelledby="social-links-heading"><h2 id="social-links-heading">Social Links · 社交与联系</h2><dl><dt>GitHub</dt><dd><a href="https://github.com/RaineyMisty">RaineyMisty</a></dd>
+<section id="social-links" aria-labelledby="social-links-heading"><h2 id="social-links-heading">Social Links · 社交与联系</h2><dl><dt>GitHub</dt><dd><a href="https://github.com/RaineyMisty">RaineyMisty</a></dd>
 <dt>LinkedIn</dt><dd></dd>
 <dt>Email</dt><dd></dd></dl></section>
-  <section id="achievements" aria-labelledby="achievements-heading"><h2 id="achievements-heading">Achievements · 比赛、项目与个人成就</h2><div class="table-wrap"><table><caption>仅填写有实际依据的成就</caption><thead><tr><th scope="col">名称</th><th scope="col">时间</th><th scope="col">内容</th><th scope="col">依据 / 证明</th></tr></thead><tbody><tr><td></td><td></td><td></td><td></td></tr></tbody></table></div></section>
-</main>
-  <footer><p>RaineyMisty &amp; Co.</p><a href="#main">返回顶部</a></footer>
+<section id="achievements" aria-labelledby="achievements-heading"><h2 id="achievements-heading">Achievements · 比赛、项目与个人成就</h2><div class="table-wrap"><table><caption>仅填写有实际依据的成就</caption><thead><tr><th scope="col">名称</th><th scope="col">时间</th><th scope="col">内容</th><th scope="col">依据 / 证明</th></tr></thead><tbody><tr><td></td><td></td><td></td><td></td></tr></tbody></table></div></section>
+<!-- PROFILE_CONTENT_END -->
+    </details>
+  </main>
+  <footer class="site-footer page-width"><p>RaineyMisty &amp; Co. / Profile</p><p>每一层，都是故事的一部分。</p></footer>
+
+  <aside class="profile-sheet" data-profile-sheet role="dialog" aria-modal="false" aria-labelledby="sheet-title" hidden>
+    <header class="sheet-header"><p class="eyebrow" data-sheet-eyebrow></p><button type="button" class="sheet-close" data-sheet-close aria-label="关闭个人资料">关闭</button></header>
+    <h2 id="sheet-title" data-sheet-title tabindex="-1"></h2>
+    <div class="sheet-body" data-sheet-body></div>
+  </aside>
+  <script defer src="assets/vendor/gsap.min.js?v=3.15.1"></script>
+  <script defer src="scene/core.js?v=world-1"></script>
+  <script defer src="scene/landscape/objects.js?v=world-1"></script>
+  <script defer src="scene/underground/objects.js?v=world-1"></script>
+  <script defer src="scene/buildings/objects.js?v=world-1"></script>
+  <script defer src="scene/vegetation/objects.js?v=world-1"></script>
+  <script defer src="scene/community/objects.js?v=world-1"></script>
+  <script defer src="assets/characters/silhouettes.js?v=world-1"></script>
+  <script defer src="scene/render.js?v=world-1"></script>
+  <script defer src="animations/engine.js?v=world-1"></script>
+  <script defer src="animations/camera.js?v=world-1"></script>
+  <script defer src="interactions/content.js?v=world-1"></script>
+  <script defer src="interactions/explore.js?v=world-1"></script>
+  <script defer src="app.js?v=world-1"></script>
 </body>
 </html>

@@ -1,0 +1,5 @@
+{
+  "id": "experience",
+  "title": "Experience · 项目与实践经历",
+  "html": "<article id=\"experience-1\"><h3>RoboMaster</h3><dl><dt>时间</dt><dd></dd>\n<dt>角色</dt><dd></dd>\n<dt>经历介绍</dt><dd></dd>\n<dt>成果 / 资料</dt><dd></dd></dl></article><article id=\"experience-2\"><h3>Capstone</h3><dl><dt>时间</dt><dd></dd>\n<dt>角色</dt><dd></dd>\n<dt>经历介绍</dt><dd></dd>\n<dt>成果 / 资料</dt><dd></dd></dl></article><article id=\"experience-3\"><h3>Hackathon</h3><dl><dt>时间</dt><dd></dd>\n<dt>角色</dt><dd></dd>\n<dt>经历介绍</dt><dd></dd>\n<dt>成果 / 资料</dt><dd></dd></dl></article>"
+}

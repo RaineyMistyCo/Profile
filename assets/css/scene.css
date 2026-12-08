@@ -1,0 +1,33 @@
+.world-section { margin-top: .25rem; }
+.world-viewport { position: relative; width: 100%; height: clamp(38rem, 70vw, 76rem); overflow: hidden; }
+.world-svg { display: none; width: 100%; height: 100%; touch-action: pan-y; user-select: none; }
+.is-enhanced .world-svg { display: block; }
+.world-viewport.is-panning { cursor: grabbing; }
+.scene-reference { display: block; width: 100%; height: auto; }
+.scene-object[data-topic] { cursor: pointer; outline: none; }
+.scene-object .object-art { transition: filter .2s ease; }
+.scene-object[data-topic]:hover .object-art, .scene-object[data-topic]:focus-visible .object-art, .scene-object.is-selected .object-art { filter: brightness(1.06) saturate(1.08); }
+.scene-hit { fill: transparent; stroke: none; }
+.scene-label { font: 400 21px/1.3 var(--sans); fill: #435242; paint-order: stroke; stroke: var(--paper); stroke-width: 4px; opacity: 0; pointer-events: none; }
+.scene-object:hover .scene-label, .scene-object:focus-visible .scene-label, .scene-object.is-selected .scene-label { opacity: 1; }
+.scene-focus { fill: none; stroke: #9d5a41; stroke-width: 2; stroke-dasharray: 6 7; opacity: 0; pointer-events: none; }
+.scene-object:focus-visible .scene-focus { opacity: 1; }
+.world-tooltip { position: absolute; z-index: 10; max-width: 15rem; padding: .45rem .75rem; background: #f9f7eee8; border: 1px solid #d0d2c0; border-radius: 2px; color: var(--ink); font-size: .875rem; pointer-events: none; }
+.scene-hint { display: none; position: absolute; left: var(--gutter); bottom: 1rem; font-size: .875rem; color: var(--muted); pointer-events: none; }
+.is-enhanced .scene-hint { display: block; }
+.world-toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; padding-block: 1rem; }
+.view-controls, .playback-controls { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem; }
+.world-toolbar button, .world-toolbar select { padding: .5rem .8rem; background: transparent; color: var(--ink); border: 1px solid #bac3af; border-radius: 2px; font-size: .875rem; }
+.world-toolbar button:hover, .world-toolbar button[aria-expanded="true"] { background: #e0e6d7; }
+.world-toolbar label { font-size: .875rem; color: var(--muted); margin-left: .5rem; }
+.world-toolbar select { padding-right: 1.25rem; }
+.is-enhanced .profile-library { display: none; }
+@media (max-width: 700px) {
+  .world-viewport { height: clamp(36rem, 88svh, 54rem); }
+  .scene-label { font-size: 24px; }
+  .scene-hint { bottom: .75rem; }
+  .world-toolbar { align-items: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene-object .object-art { transition: none; }
+}

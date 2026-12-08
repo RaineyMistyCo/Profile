@@ -1,0 +1,5 @@
+{
+  "id": "technical-skills",
+  "title": "Technical Skills · 技术技能",
+  "html": "<div class=\"table-wrap\"><table><caption>技能分类</caption><thead><tr><th scope=\"col\">领域</th><th scope=\"col\">具体技能 / 语言 / 工具</th><th scope=\"col\">相关作品</th></tr></thead><tbody><tr><td>编程语言</td><td></td><td></td></tr><tr><td>计算机系统</td><td></td><td></td></tr><tr><td>云计算</td><td></td><td></td></tr><tr><td>机器人</td><td></td><td></td></tr><tr><td>AI</td><td></td><td></td></tr></tbody></table></div>"
+}
