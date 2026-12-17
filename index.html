@@ -1,95 +1,86 @@
 <!doctype html>
-<html lang="zh-CN">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Rainey Misty / Tingxu Chen 的个人档案。在建筑、行人与地层构成的二维世界中探索学习、经历、技能和兴趣。">
-  <meta name="theme-color" content="#f1eee2">
-  <title>Rainey Misty — Personal Portfolio</title>
-  <link rel="stylesheet" href="assets/css/profile.css?v=world-1">
-</head>
-<body>
-  <a class="skip-link" href="#main">跳至主要内容</a>
-  <header class="site-header page-width">
-    <a class="brand" href="https://www.raineymisty.com">RaineyMisty <span>&amp; Co.</span></a>
-    <nav class="estate-nav" aria-label="跨站导航"><a href="https://www.raineymisty.com">Hall</a><a href="https://profile.raineymisty.com" aria-current="page">Profile</a><a href="https://museum.raineymisty.com">Museum</a></nav>
-    <span class="construction">Under Construction</span>
-  </header>
-  <main id="main">
-    <header class="profile-intro page-width">
-      <div><p class="eyebrow">PROFILE · A LIVING PORTRAIT</p><h1>Rainey Misty.</h1><p class="identity">Tingxu Chen / Personal Portfolio</p></div>
-      <p class="intro-note">走过街区，走近我的故事。<br>点击建筑、行人与地层，探索个人档案。</p>
-    </header>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Living Atlas · Rainey Misty</title>
+<meta name="description" content="一个人的世界全图。沿着七处地标，探索 Tingxu Chen 的个人档案、知识、风味与想象。">
+<link rel="icon" href="./assets/plates/rose.svg">
+<link rel="stylesheet" href="./assets/css/atlas.css">
 
-    <nav class="topic-nav page-width" aria-label="个人资料导航">
-      <a href="#biography">个人介绍</a><a href="#education">教育</a><a href="#technical-skills">技能</a><a href="#experience">经历</a><a href="#resume">简历</a><a href="#interests">兴趣</a><a href="#social-links">联系</a><a href="#achievements">成就</a>
-    </nav>
+<script defer src="./interactions/atlas.js"></script>
 
-    <section class="world-section" aria-label="个人档案交互场景">
-      <div class="world-viewport" data-world-viewport>
-        <svg class="world-svg" data-world-svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1120" aria-labelledby="world-title world-description">
-          <title id="world-title">Rainey Misty 的二维个人世界</title>
-          <desc id="world-description">建筑是学习与经历，树木是兴趣，行人带来介绍和联系，地下地层展开技能与成长记录。可点击或用 Tab 和回车探索，也可拖动画面。</desc>
-        </svg>
-        <noscript><img class="scene-reference" src="assets/backgrounds/reference.png" alt="建筑、树木、行人与多彩地下地层组成的纸质拼贴景观"></noscript>
-        <div class="world-tooltip" data-world-tooltip hidden></div>
-        <p class="scene-hint">拖动画面探索 · 点击对象阅读</p>
-      </div>
-      <div class="world-toolbar page-width" data-world-controls hidden>
-        <div class="view-controls"><button type="button" data-overview>回到全景</button><button type="button" data-earth-toggle aria-expanded="false">展开地层</button></div>
-        <div class="playback-controls"><button type="button" data-play-toggle aria-pressed="false">暂停场景</button><label for="world-speed">节奏</label><select id="world-speed" data-world-speed><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></div>
-      </div>
-    </section>
-
-    <details class="profile-library page-width" data-profile-library open>
-      <summary>完整个人资料</summary>
-<!-- PROFILE_CONTENT_START -->
-<section id="biography" aria-labelledby="biography-heading"><h2 id="biography-heading">Biography · 个人介绍</h2><dl><dt>姓名</dt><dd>Tingxu Chen</dd>
-<dt>创作名</dt><dd>Rainey Misty</dd>
-<dt>个人介绍</dt><dd></dd></dl></section>
-<section id="education" aria-labelledby="education-heading"><h2 id="education-heading">Education · 教育经历</h2><div class="table-wrap"><table><caption>院校与双学位经历</caption><thead><tr><th scope="col">院校 / 经历</th><th scope="col">专业</th><th scope="col">时间</th><th scope="col">详情</th></tr></thead><tbody><tr><td>University of Pittsburgh</td><td>Computer Science</td><td></td><td></td></tr><tr><td>四川大学</td><td></td><td></td><td></td></tr><tr><td>双学位经历</td><td></td><td></td><td></td></tr></tbody></table></div></section>
-<section id="technical-skills" aria-labelledby="technical-skills-heading"><h2 id="technical-skills-heading">Technical Skills · 技术技能</h2><div class="table-wrap"><table><caption>技能分类</caption><thead><tr><th scope="col">领域</th><th scope="col">具体技能 / 语言 / 工具</th><th scope="col">相关作品</th></tr></thead><tbody><tr><td>编程语言</td><td></td><td></td></tr><tr><td>计算机系统</td><td></td><td></td></tr><tr><td>云计算</td><td></td><td></td></tr><tr><td>机器人</td><td></td><td></td></tr><tr><td>AI</td><td></td><td></td></tr></tbody></table></div></section>
-<section id="experience" aria-labelledby="experience-heading"><h2 id="experience-heading">Experience · 项目与实践经历</h2><article id="experience-1"><h3>RoboMaster</h3><dl><dt>时间</dt><dd></dd>
-<dt>角色</dt><dd></dd>
-<dt>经历介绍</dt><dd></dd>
-<dt>成果 / 资料</dt><dd></dd></dl></article><article id="experience-2"><h3>Capstone</h3><dl><dt>时间</dt><dd></dd>
-<dt>角色</dt><dd></dd>
-<dt>经历介绍</dt><dd></dd>
-<dt>成果 / 资料</dt><dd></dd></dl></article><article id="experience-3"><h3>Hackathon</h3><dl><dt>时间</dt><dd></dd>
-<dt>角色</dt><dd></dd>
-<dt>经历介绍</dt><dd></dd>
-<dt>成果 / 资料</dt><dd></dd></dl></article></section>
-<section id="resume" aria-labelledby="resume-heading"><h2 id="resume-heading">Resume · 简历</h2><h3>简历预览</h3><div class="placeholder" role="img" aria-label="简历预览待补充"></div><p>简历文件待补充。</p><button type="button" disabled>下载简历（待补充）</button></section>
-<section id="interests" aria-labelledby="interests-heading"><h2 id="interests-heading">Interests · 学术、技术与个人兴趣</h2><ul><li>Robotics</li><li>Computer Systems</li><li>Game Design</li><li>AI</li><li>文学创作</li></ul><dl><dt>其他学术兴趣</dt><dd></dd>
-<dt>其他技术兴趣</dt><dd></dd>
-<dt>其他个人兴趣</dt><dd></dd></dl></section>
-<section id="social-links" aria-labelledby="social-links-heading"><h2 id="social-links-heading">Social Links · 社交与联系</h2><dl><dt>GitHub</dt><dd><a href="https://github.com/RaineyMisty">RaineyMisty</a></dd>
-<dt>LinkedIn</dt><dd></dd>
-<dt>Email</dt><dd></dd></dl></section>
-<section id="achievements" aria-labelledby="achievements-heading"><h2 id="achievements-heading">Achievements · 比赛、项目与个人成就</h2><div class="table-wrap"><table><caption>仅填写有实际依据的成就</caption><thead><tr><th scope="col">名称</th><th scope="col">时间</th><th scope="col">内容</th><th scope="col">依据 / 证明</th></tr></thead><tbody><tr><td></td><td></td><td></td><td></td></tr></tbody></table></div></section>
-<!-- PROFILE_CONTENT_END -->
-    </details>
-  </main>
-  <footer class="site-footer page-width"><p>RaineyMisty &amp; Co. / Profile</p><p>每一层，都是故事的一部分。</p></footer>
-
-  <aside class="profile-sheet" data-profile-sheet role="dialog" aria-modal="false" aria-labelledby="sheet-title" hidden>
-    <header class="sheet-header"><p class="eyebrow" data-sheet-eyebrow></p><button type="button" class="sheet-close" data-sheet-close aria-label="关闭个人资料">关闭</button></header>
-    <h2 id="sheet-title" data-sheet-title tabindex="-1"></h2>
-    <div class="sheet-body" data-sheet-body></div>
-  </aside>
-  <script defer src="assets/vendor/gsap.min.js?v=3.15.1"></script>
-  <script defer src="scene/core.js?v=world-1"></script>
-  <script defer src="scene/landscape/objects.js?v=world-1"></script>
-  <script defer src="scene/underground/objects.js?v=world-1"></script>
-  <script defer src="scene/buildings/objects.js?v=world-1"></script>
-  <script defer src="scene/vegetation/objects.js?v=world-1"></script>
-  <script defer src="scene/community/objects.js?v=world-1"></script>
-  <script defer src="assets/characters/silhouettes.js?v=world-1"></script>
-  <script defer src="scene/render.js?v=world-1"></script>
-  <script defer src="animations/engine.js?v=world-1"></script>
-  <script defer src="animations/camera.js?v=world-1"></script>
-  <script defer src="interactions/content.js?v=world-1"></script>
-  <script defer src="interactions/explore.js?v=world-1"></script>
-  <script defer src="app.js?v=world-1"></script>
-</body>
-</html>
+</head><body class="home">
+<header class="mast">
+ <a class="brand" href="./"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-50 -50 100 100" class="rose" aria-hidden="true" fill="none" stroke="#906637" stroke-width="1.35">
+<circle r="33"/><circle r="38" stroke-dasharray="1 4.97" stroke-width="4"/><circle r="41"/>
+<g transform="rotate(45) scale(0.72)"><path d="M0 -49 8 -8 0 0 -8 -8Z" fill="#fcf5df"/><path fill="#23504b" d="M0 -49 0 0 -8 -8Z"/></g><g transform="rotate(90) scale(1)"><path d="M0 -49 8 -8 0 0 -8 -8Z" fill="#fcf5df"/><path fill="#23504b" d="M0 -49 0 0 -8 -8Z"/></g><g transform="rotate(135) scale(0.72)"><path d="M0 -49 8 -8 0 0 -8 -8Z" fill="#fcf5df"/><path fill="#23504b" d="M0 -49 0 0 -8 -8Z"/></g><g transform="rotate(180) scale(1)"><path d="M0 -49 8 -8 0 0 -8 -8Z" fill="#fcf5df"/><path fill="#23504b" d="M0 -49 0 0 -8 -8Z"/></g><g transform="rotate(225) scale(0.72)"><path d="M0 -49 8 -8 0 0 -8 -8Z" fill="#fcf5df"/><path fill="#23504b" d="M0 -49 0 0 -8 -8Z"/></g><g transform="rotate(270) scale(1)"><path d="M0 -49 8 -8 0 0 -8 -8Z" fill="#fcf5df"/><path fill="#23504b" d="M0 -49 0 0 -8 -8Z"/></g><g transform="rotate(315) scale(0.72)"><path d="M0 -49 8 -8 0 0 -8 -8Z" fill="#fcf5df"/><path fill="#23504b" d="M0 -49 0 0 -8 -8Z"/></g><g transform="rotate(360) scale(1)"><path d="M0 -49 8 -8 0 0 -8 -8Z" fill="#fcf5df"/><path fill="#23504b" d="M0 -49 0 0 -8 -8Z"/></g>
+<circle r="7" fill="#f9f2df"/><circle r="3" fill="#8f5f29"/></svg>Rainey Misty</a>
+ <nav aria-label="庄园导航"><a href="https://www.raineymisty.com">Hall</a><a href="./" aria-current="page">Profile</a><a href="https://museum.raineymisty.com">Museum</a></nav>
+ <div class="actions"><button id="audio" type="button" title="环境音" aria-label="环境音"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon sound" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M2 10v4M7 6v12M12 2v20M17 8v8M22 10v4"/></svg><span>环境音</span></button><i></i><a href="./identity/resume/">简历 <svg aria-hidden="true" viewBox="0 0 24 24" class="icon diagonal" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+</header>
+<main id="viewport" aria-label="世界全图">
+ <div id="plate">
+  <img src="assets/plates/islands.webp" fetchpriority="high" alt="钟楼、学院、天文台与港口环绕的手绘群岛" draggable="false">
+  <svg class="life" viewBox="0 0 1672 941" preserveAspectRatio="none" aria-hidden="true">
+   <g id="gulls"><path transform="translate(361,109) scale(1)" d="M-14 -3Q-4 -5 0 0Q5 -8 16 -8Q5 -5 0 4Q-5 -2 -14 -3"/><path transform="translate(392,134) scale(0.65)" d="M-14 -3Q-4 -5 0 0Q5 -8 16 -8Q5 -5 0 4Q-5 -2 -14 -3"/><path transform="translate(423,126) scale(1)" d="M-14 -3Q-4 -5 0 0Q5 -8 16 -8Q5 -5 0 4Q-5 -2 -14 -3"/><path transform="translate(454,99) scale(0.65)" d="M-14 -3Q-4 -5 0 0Q5 -8 16 -8Q5 -5 0 4Q-5 -2 -14 -3"/><path transform="translate(485,114) scale(1)" d="M-14 -3Q-4 -5 0 0Q5 -8 16 -8Q5 -5 0 4Q-5 -2 -14 -3"/></g>
+   <g class="sloop"><path d="M-27 3h53l-9 7h-35Z" fill="#67422a"/><path d="M0 -41V2M-3 -36Q-6 -18 -27 -1H-3ZM3 -31Q12 -21 23 -2H3Z" fill="#fff4d7" stroke="#654631"/><path d="M-40 11h80m-66 4h44" stroke="white"/></g>
+   <defs><linearGradient id="beam"><stop stop-color="#fffbd5" stop-opacity="0"/><stop offset="1" stop-color="#fff2ae"/></linearGradient></defs><g class="beacon"><circle cx="323" cy="575" r="10" fill="#ffed98"/><path d="M323 575 21 552V610Z" fill="url(#beam)" opacity=".8"/></g>
+   <path class="glint" style="animation-delay:-0s" fill="#fffce6" d="M1160 600l2 7 11 2-11 2-2 7-2-7-11-2 11-2Z"/><path class="glint" style="animation-delay:-0.79s" fill="#fffce6" d="M534 685l2 7 11 2-11 2-2 7-2-7-11-2 11-2Z"/><path class="glint" style="animation-delay:-1.58s" fill="#fffce6" d="M310 808l2 7 11 2-11 2-2 7-2-7-11-2 11-2Z"/><path class="glint" style="animation-delay:-2.37s" fill="#fffce6" d="M424 669l2 7 11 2-11 2-2 7-2-7-11-2 11-2Z"/><path class="glint" style="animation-delay:-3.16s" fill="#fffce6" d="M1220 427l2 7 11 2-11 2-2 7-2-7-11-2 11-2Z"/><path class="glint" style="animation-delay:-3.95s" fill="#fffce6" d="M1388 260l2 7 11 2-11 2-2 7-2-7-11-2 11-2Z"/><path class="glint" style="animation-delay:-4.74s" fill="#fffce6" d="M1138 869l2 7 11 2-11 2-2 7-2-7-11-2 11-2Z"/><path class="glint" style="animation-delay:-5.53s" fill="#fffce6" d="M1200 808l2 7 11 2-11 2-2 7-2-7-11-2 11-2Z"/><path class="glint" style="animation-delay:-6.32s" fill="#fffce6" d="M105 706l2 7 11 2-11 2-2 7-2-7-11-2 11-2Z"/><path class="glint" style="animation-delay:-7.11s" fill="#fffce6" d="M700 895l2 7 11 2-11 2-2 7-2-7-11-2 11-2Z"/><path class="glint" style="animation-delay:-7.9s" fill="#fffce6" d="M1570 503l2 7 11 2-11 2-2 7-2-7-11-2 11-2Z"/><path class="glint" style="animation-delay:-8.690000000000001s" fill="#fffce6" d="M906 588l2 7 11 2-11 2-2 7-2-7-11-2 11-2Z"/>
+  </svg>
+  <section class="title">
+    <div class="flourish"><i></i>✦<i></i></div>
+    <h1>The Living<br><em>Atlas</em></h1>
+    <p>一个人的世界全图</p>
+    <button id="openIndex"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon book" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>图册索引<svg aria-hidden="true" viewBox="0 0 24 24" class="icon arrow" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M3 12h18m-6-6 6 6-6 6"/></svg></button>
+    <span class="swipe">←　滑动探索　→</span>
+  </section>
+  <nav aria-label="七个区域"><a class="pin" style="left:50.6%;top:41%" href="identity/" data-id="identity" aria-label="身份之塔 · Identity">
+ <span class="hit"></span><span class="ticket"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon identity" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M5 22h14M7 22V10H6L12 2l6 8h-1v12M6 10h12M10 22v-4h4v4M12 2V0M5 16h14 M14 13a2 2 0 1 1-4 0 2 2 0 1 1 4 0"/></svg><span>Identity<small>身份之塔</small></span></span><i></i>
+ <template><b>01　身份之塔</b><p>从姓名、求学经历到创作兴趣。</p><small>选读　Tingxu Chen · 个人档案 ↗</small></template></a>
+<a class="pin" style="left:69%;top:25%" href="academia/" data-id="academia" aria-label="知识研究院 · Academia">
+ <span class="hit"></span><span class="ticket"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon academia" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M2 9h20L12 3 2 9Zm2 2h16M5 11v8m4.5-8v8m5-8v8m4.5-8v8M3 19h18M1 22h22M11 6.5h2"/></svg><span>Academia<small>知识研究院</small></span></span><i></i>
+ <template><b>02　知识研究院</b><p>在公式、系统和机械之间穿行。</p><small>选读　两节机械臂能伸到哪里？ ↗</small></template></a>
+<a class="pin" style="left:18.7%;top:77%" href="atlas/" data-id="atlas" aria-label="世界地图馆 · Atlas">
+ <span class="hit"></span><span class="ticket"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon atlas" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M20 11a8 8 0 1 0-16 0 8 8 0 1 0 16 0M4 11h16M12 3q-7 8 0 16 7-8 0-16M2 8a10.5 10.5 0 0 0 20 6M12 21v2M8 23h8"/></svg><span>Atlas<small>世界地图馆</small></span></span><i></i>
+ <template><b>03　世界地图馆</b><p>循着经纬线，查阅城市与群岛。</p><small>选读　南太平洋 · 瓦努阿图 ↗</small></template></a>
+<a class="pin" style="left:47.5%;top:81%" href="press/" data-id="press" aria-label="私人出版社 · Press">
+ <span class="hit"></span><span class="ticket"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon press" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M3 22 18 6M6 19Q4 6 22 2q-1 6-4 8l-4 1 3 1q-4 6-11 7Z"/></svg><span>Press<small>私人出版社</small></span></span><i></i>
+ <template><b>04　私人出版社</b><p>钟楼下印刷的故事与随笔。</p><small>选读　创刊号 · 不存在的岛 ↗</small></template></a>
+<a class="pin" style="left:83.8%;top:78%" href="taste/" data-id="taste" aria-label="风味研究所 · Taste">
+ <span class="hit"></span><span class="ticket"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon taste" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M12 22V11M12 15Q1 15 2 6q8 0 10 9ZM12 13Q11 3 22 2q0 11-10 11ZM12 20q1-6 9-5-1 7-9 5ZM12 20q-6 2-9-4 6-1 9 4Z"/></svg><span>Taste<small>风味研究所</small></span></span><i></i>
+ <template><b>05　风味研究所</b><p>从植物标本读到餐桌上的香气。</p><small>选读　标本 01 · 可可 ↗</small></template></a>
+<a class="pin" style="left:87%;top:47%" href="gaming/" data-id="gaming" aria-label="战术研究中心 · Gaming">
+ <span class="hit"></span><span class="ticket"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon gaming" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M3 2l4 1 12 13-3 3L4 6ZM14 21l7-7m-3 4 4 4M14 8l4-5 4-1-1 4-5 5m-6 4-4 4-3-3 4-4m-6 2 8 8m-5-4-3 4"/></svg><span>Gaming<small>战术研究中心</small></span></span><i></i>
+ <template><b>06　战术研究中心</b><p>用关系图拆解双人路的配合。</p><small>选读　双人路 · 技能衔接 ↗</small></template></a>
+<a class="pin" style="left:91%;top:18%" href="universe/" data-id="universe" aria-label="私人宇宙 · Universe">
+ <span class="hit"></span><span class="ticket"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon universe" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M12 1q1 10 9 11-8 1-9 11Q11 13 3 12 11 11 12 1ZM19 2v6m-3-3h6M4 16v5m-2.5-2.5h5"/></svg><span>Universe<small>私人宇宙</small></span></span><i></i>
+ <template><b>07　私人宇宙</b><p>在虚构的夜空里寻找人物和地点。</p><small>选读　雾海星系 · 制图师 ↗</small></template></a></nav>
+ </div>
+ <div id="peek" hidden></div>
+</main>
+<footer class="console">
+ <div class="clock"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon sun" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" class="icon moon" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M19 16A9 9 0 0 1 8 3a9.5 9.5 0 1 0 11 13Zm-2-14v8m-4-4h8"/></svg><time></time><small>LOCAL TIME</small><i></i><button id="motion" type="button" title="暂停动态" aria-label="暂停动态"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon pause" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M8 5v14m8-14v14"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" class="icon play" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M7 4v16l13-8Z"/></svg></button></div>
+ <div class="hint"><svg width="16" height="19" viewBox="0 0 16 22" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="1.5" y="1" width="13" height="20" rx="6.5"/><path d="M8 5v5"/></svg>拖动地图　·　滚轮缩放　·　点击地标进入</div>
+ <div class="scale"><button id="labels" type="button" title="地图标注" aria-label="地图标注"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon layers" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M2 8l10-5 10 5-10 5ZM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span>标注</span></button><i></i><button id="minus" type="button" title="缩小" aria-label="缩小"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon minus" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M5 12h14"/></svg></button><output>100%</output><button id="plus" type="button" title="放大" aria-label="放大"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon plus" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M5 12h14M12 5v14"/></svg></button><button id="reset" type="button" title="恢复全景" aria-label="恢复全景"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon center" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m6 0h6v-6M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg></button></div>
+</footer>
+<dialog id="directory" aria-labelledby="indexTitle">
+  <header><h2 id="indexTitle">图册索引</h2><button id="dismiss" type="button" title="关闭索引" aria-label="关闭索引"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon close" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button></header>
+  <label><svg aria-hidden="true" viewBox="0 0 24 24" class="icon search" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6"/></svg><input type="search" placeholder="搜索名称或条目" aria-label="搜索名称或条目"></label>
+  <nav><a href="./identity/" data-keywords="从姓名、求学经历到创作兴趣。"><small>01</small><svg aria-hidden="true" viewBox="0 0 24 24" class="icon identity" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M5 22h14M7 22V10H6L12 2l6 8h-1v12M6 10h12M10 22v-4h4v4M12 2V0M5 16h14 M14 13a2 2 0 1 1-4 0 2 2 0 1 1 4 0"/></svg><div>Identity <span>身份之塔</span><small>Tingxu Chen · 个人档案</small></div><svg aria-hidden="true" viewBox="0 0 24 24" class="icon diagonal" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+<a href="./academia/" data-keywords="在公式、系统和机械之间穿行。"><small>02</small><svg aria-hidden="true" viewBox="0 0 24 24" class="icon academia" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M2 9h20L12 3 2 9Zm2 2h16M5 11v8m4.5-8v8m5-8v8m4.5-8v8M3 19h18M1 22h22M11 6.5h2"/></svg><div>Academia <span>知识研究院</span><small>两节机械臂能伸到哪里？</small></div><svg aria-hidden="true" viewBox="0 0 24 24" class="icon diagonal" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+<a href="./atlas/" data-keywords="循着经纬线，查阅城市与群岛。"><small>03</small><svg aria-hidden="true" viewBox="0 0 24 24" class="icon atlas" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M20 11a8 8 0 1 0-16 0 8 8 0 1 0 16 0M4 11h16M12 3q-7 8 0 16 7-8 0-16M2 8a10.5 10.5 0 0 0 20 6M12 21v2M8 23h8"/></svg><div>Atlas <span>世界地图馆</span><small>南太平洋 · 瓦努阿图</small></div><svg aria-hidden="true" viewBox="0 0 24 24" class="icon diagonal" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+<a href="./press/" data-keywords="钟楼下印刷的故事与随笔。"><small>04</small><svg aria-hidden="true" viewBox="0 0 24 24" class="icon press" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M3 22 18 6M6 19Q4 6 22 2q-1 6-4 8l-4 1 3 1q-4 6-11 7Z"/></svg><div>Press <span>私人出版社</span><small>创刊号 · 不存在的岛</small></div><svg aria-hidden="true" viewBox="0 0 24 24" class="icon diagonal" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+<a href="./taste/" data-keywords="从植物标本读到餐桌上的香气。"><small>05</small><svg aria-hidden="true" viewBox="0 0 24 24" class="icon taste" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M12 22V11M12 15Q1 15 2 6q8 0 10 9ZM12 13Q11 3 22 2q0 11-10 11ZM12 20q1-6 9-5-1 7-9 5ZM12 20q-6 2-9-4 6-1 9 4Z"/></svg><div>Taste <span>风味研究所</span><small>标本 01 · 可可</small></div><svg aria-hidden="true" viewBox="0 0 24 24" class="icon diagonal" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+<a href="./gaming/" data-keywords="用关系图拆解双人路的配合。"><small>06</small><svg aria-hidden="true" viewBox="0 0 24 24" class="icon gaming" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M3 2l4 1 12 13-3 3L4 6ZM14 21l7-7m-3 4 4 4M14 8l4-5 4-1-1 4-5 5m-6 4-4 4-3-3 4-4m-6 2 8 8m-5-4-3 4"/></svg><div>Gaming <span>战术研究中心</span><small>双人路 · 技能衔接</small></div><svg aria-hidden="true" viewBox="0 0 24 24" class="icon diagonal" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+<a href="./universe/" data-keywords="在虚构的夜空里寻找人物和地点。"><small>07</small><svg aria-hidden="true" viewBox="0 0 24 24" class="icon universe" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M12 1q1 10 9 11-8 1-9 11Q11 13 3 12 11 11 12 1ZM19 2v6m-3-3h6M4 16v5m-2.5-2.5h5"/></svg><div>Universe <span>私人宇宙</span><small>雾海星系 · 制图师</small></div><svg aria-hidden="true" viewBox="0 0 24 24" class="icon diagonal" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  <a hidden data-secondary data-keywords="" href="./identity/resume/"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon identity" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M5 22h14M7 22V10H6L12 2l6 8h-1v12M6 10h12M10 22v-4h4v4M12 2V0M5 16h14 M14 13a2 2 0 1 1-4 0 2 2 0 1 1 4 0"/></svg><span>个人简历 · Resume</span><svg aria-hidden="true" viewBox="0 0 24 24" class="icon diagonal" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+<a hidden data-secondary data-keywords="" href="./academia/#graph"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon academia" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M2 9h20L12 3 2 9Zm2 2h16M5 11v8m4.5-8v8m5-8v8m4.5-8v8M3 19h18M1 22h22M11 6.5h2"/></svg><span>数学 · 图论与有向图</span><svg aria-hidden="true" viewBox="0 0 24 24" class="icon diagonal" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+<a hidden data-secondary data-keywords="" href="./atlas/#chengdu"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon atlas" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M20 11a8 8 0 1 0-16 0 8 8 0 1 0 16 0M4 11h16M12 3q-7 8 0 16 7-8 0-16M2 8a10.5 10.5 0 0 0 20 6M12 21v2M8 23h8"/></svg><span>成都 · Chengdu</span><svg aria-hidden="true" viewBox="0 0 24 24" class="icon diagonal" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+<a hidden data-secondary data-keywords="" href="./atlas/#pittsburgh"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon atlas" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M20 11a8 8 0 1 0-16 0 8 8 0 1 0 16 0M4 11h16M12 3q-7 8 0 16 7-8 0-16M2 8a10.5 10.5 0 0 0 20 6M12 21v2M8 23h8"/></svg><span>匹兹堡 · Pittsburgh</span><svg aria-hidden="true" viewBox="0 0 24 24" class="icon diagonal" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+<a hidden data-secondary data-keywords="" href="./taste/#whisky"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon taste" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M12 22V11M12 15Q1 15 2 6q8 0 10 9ZM12 13Q11 3 22 2q0 11-10 11ZM12 20q1-6 9-5-1 7-9 5ZM12 20q-6 2-9-4 6-1 9 4Z"/></svg><span>威士忌 · Whisky</span><svg aria-hidden="true" viewBox="0 0 24 24" class="icon diagonal" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+<a hidden data-secondary data-keywords="" href="./taste/#pepper"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon taste" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M12 22V11M12 15Q1 15 2 6q8 0 10 9ZM12 13Q11 3 22 2q0 11-10 11ZM12 20q1-6 9-5-1 7-9 5ZM12 20q-6 2-9-4 6-1 9 4Z"/></svg><span>花椒 · Sichuan pepper</span><svg aria-hidden="true" viewBox="0 0 24 24" class="icon diagonal" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+<a hidden data-secondary data-keywords="" href="./universe/#island"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon universe" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M12 1q1 10 9 11-8 1-9 11Q11 13 3 12 11 11 12 1ZM19 2v6m-3-3h6M4 16v5m-2.5-2.5h5"/></svg><span>无名岛</span><svg aria-hidden="true" viewBox="0 0 24 24" class="icon diagonal" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+<a hidden data-secondary data-keywords="" href="./universe/#window"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon universe" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M12 1q1 10 9 11-8 1-9 11Q11 13 3 12 11 11 12 1ZM19 2v6m-3-3h6M4 16v5m-2.5-2.5h5"/></svg><span>第四十封信</span><svg aria-hidden="true" viewBox="0 0 24 24" class="icon diagonal" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></nav>
+  <p hidden>没有找到匹配的条目。</p><footer><a href="./">世界全图</a><a href="./identity/resume/">个人简历</a><a href="./street.html">旧街区</a></footer><footer><a href="https://www.raineymisty.com">Hall ↗</a><a href="https://museum.raineymisty.com">Museum ↗</a></footer>
+</dialog>
+</body></html>

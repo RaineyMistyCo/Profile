@@ -1,4 +1,23 @@
-# Profile：二维交互拼贴场景
+# Profile · The Living Atlas
+
+首页是独立的静态导航图。七个区域各有自己的 index.html，支持直接访问和从子目录部署。文件可以直接双击预览，使用 HTTP 时保留目录网址。页面、字体、插画与世界海岸线全部随站点部署。
+
+## 编辑与生成
+
+- 在 content/*.json 维护原始个人资料。身份页和简历读取姓名、教育表格、项目标题、兴趣与 GitHub 链接，不推断空白字段。变更原有表格结构时同步检查 scripts/chapters.mjs 的读取逻辑。
+- 在 scripts/build-atlas.mjs 的 places 中维护图签坐标、名称与选读，topics 维护索引内的二级链接。图签以百分比定位在群岛图上。
+- scripts/chapters.mjs 定义各页版式与条目。风味、地理、星图的 data-entry 对应 URL 片段。扩展条目时可以沿用这些结构，使用普通链接建立跨区关系。scripts/ornaments.mjs 管理罗盘及图标。
+- 在 Profile 下执行 `node scripts/sync-content.mjs` 刷新旧街区正文快照，执行 `node scripts/build-atlas.mjs` 重建首页、图标、七个区域和简历。两个脚本都只使用 Node 内置模块。直接编辑生成的 HTML 会在下次生成时被覆盖。
+- 样式在 assets/css/atlas.css 和 chapters.css。交互在 interactions/atlas.js 与 chapters.js。首页通过鼠标、触屏、键盘或图册索引进入各区。旧资料锚点自动转到 street.html。
+- 印刷插画上的飞鸟、帆船、灯光与图签分别绘制。海浪环境音由 Web Audio 生成，需主动开启。系统减少动态效果时停用自动动画和进入镜头。
+
+## 内容范围
+
+身份与简历仅引用已有个人资料。制图师、雾海星系和《不存在的岛》是为本版设计创作的虚构样稿。风味、地理、战术和教学内容为示例，不代表作者有过相应的旅行、品鉴、比赛或实验经历。正式发布前请按个人意愿审阅替换。
+
+## 旧街区 · street.html
+
+以下为原场景的分层说明。
 
 这版将个人档案变成可以探索的二维街区。参考图仅提供纸张、水彩、建筑和地下生态拼贴的美术方向。正式交互画面由独立 SVG 对象和透明 PNG 叠合，没有把一张背景图当作全部可交互内容。
 
@@ -39,7 +58,7 @@
 
 建筑和人物是想象的景观符号，不宣称是匹兹堡大学、四川大学的真实建筑或作者的真实人像。原有资料里的空白、待补充简历和未知日期继续保留，不补写不存在的成绩或经历。
 
-内容的主编辑入口是 `content/*.json`；`community.json` 对应 `social-links`。每个文件含 `id`、`title`、`html`。HTTP 网站按需读取 JSON。`index.html` 保留同源的发布快照，作为无脚本和直接打开本地文件时的阅读后备；不把它当作第二个内容编辑入口。
+内容的主编辑入口是 `content/*.json`；`community.json` 对应 `social-links`。每个文件含 `id`、`title`、`html`。HTTP 网站按需读取 JSON。`street.html` 保留同源的发布快照，作为无脚本和直接打开本地文件时的阅读后备；不把它当作第二个内容编辑入口。
 
 编辑 JSON 后，可用 `node scripts/sync-content.mjs` 同步静态快照。这个脚本只是编辑维护工具，网站部署和访问不依赖运行它。已知个人资料锚点和 experience 子条目锚点均保留；动态资料视图会清除复制内容中的重复 ID。
 
@@ -55,4 +74,4 @@ GSAP 固定为本地保存的 3.15.1 核心库，原始许可信息和来源保�
 
 样式从 `assets/css/profile.css` 进入；`base.css`、`scene.css`、`content.css` 分别管理基础排版、画面与阅读面板。部署整个 Profile 目录。资源版本为 `world-1`。不跨仓库引用 Hall 或 Museum 的文件。
 
-素材来源和完整提示词见 `ASSETS.md`。本轮按用户要求不创建备份、不运行测试、不提交、不发布，不操作 Cloudflare。
+素材来源和完整提示词见 `ASSETS.md`。

@@ -1,5 +1,15 @@
 # Profile artwork and library sources
 
+## The Living Atlas
+
+The four WebP plates in assets/plates were generated with the built-in image_gen tool for this edition and encoded locally. islands.webp is an imaginary engraved island chart with seven landmarks. keeper.webp shows a fictional cartographer seen from behind. specimens.webp is a botanical triptych of cacao, a whisky glass with barley and oak, and Sichuan pepper. night.webp is the imaginary observatory landscape. The illustrations are artistic interpretations. Logo, map pictograms, beacon, birds and sailing boat are local SVG drawings. Optional sea ambience uses synthesized filtered noise.
+
+The coastline in assets/plates/land.svg uses Natural Earth via world-atlas 2.0.2 land-50m.json (https://github.com/topojson/world-atlas), projected with d3-geo geoEquirectangular to a 1000 × 500 viewBox. License in land-LICENSE.txt. Atlas markers use longitude and latitude, with Port Vila marking Vanuatu.
+
+Latin typefaces are EB Garamond (regular and italic) and Cormorant Garamond (semibold) from Fontsource. The WOFF2 files and OFL licenses are bundled under assets/fonts/.
+
+## Original street scene
+
 Six cutout illustrations were created with the built-in image_gen tool, using the user's supplied image as an art-direction reference. Their alpha transparency is preserved in PNG files. These are imagined buildings and landscape elements, not actual university buildings or personal photographs. The supplied reference is used only for the no-script fallback; the interactive scene is assembled from independent objects.
 
 Reference supplied by the user: codex-clipboard-13351701-221f-4d91-9ad0-76cbad3d9662.png.
