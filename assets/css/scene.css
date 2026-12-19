@@ -1,33 +1,134 @@
-.world-section { margin-top: .25rem; }
-.world-viewport { position: relative; width: 100%; height: clamp(38rem, 70vw, 76rem); overflow: hidden; }
+.world-section { position: relative; }
+.world-viewport { position: relative; overflow: hidden; }
+.scene-reference { display: block; width: 100%; }
 .world-svg { display: none; width: 100%; height: 100%; touch-action: pan-y; user-select: none; }
 .is-enhanced .world-svg { display: block; }
-.world-viewport.is-panning { cursor: grabbing; }
-.scene-reference { display: block; width: 100%; height: auto; }
+.is-enhanced .world-section { padding-top: min(2vw, 2.5rem); }
+.is-enhanced .world-viewport { aspect-ratio: 1600 / 800; }
+.is-enhanced .is-expanded .world-viewport { aspect-ratio: 1600 / 1024; }
+.is-enhanced .profile-intro { position: absolute; z-index: 2; inset: 0 auto auto 0; transition: opacity .25s; }
+.is-enhanced .profile-library { display: none; }
+.world-viewport::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: url("../grain.svg");
+  mix-blend-mode: multiply;
+  opacity: .78;
+}
+.world-viewport.is-panning, .world-viewport.is-panning * { cursor: grabbing; }
+.scene-object:not([data-topic]) { pointer-events: none; }
 .scene-object[data-topic] { cursor: pointer; outline: none; }
 .scene-object .object-art { transition: filter .2s ease; }
-.scene-object[data-topic]:hover .object-art, .scene-object[data-topic]:focus-visible .object-art, .scene-object.is-selected .object-art { filter: brightness(1.06) saturate(1.08); }
-.scene-hit { fill: transparent; stroke: none; }
-.scene-label { font: 400 21px/1.3 var(--sans); fill: #435242; paint-order: stroke; stroke: var(--paper); stroke-width: 4px; opacity: 0; pointer-events: none; }
-.scene-object:hover .scene-label, .scene-object:focus-visible .scene-label, .scene-object.is-selected .scene-label { opacity: 1; }
-.scene-focus { fill: none; stroke: #9d5a41; stroke-width: 2; stroke-dasharray: 6 7; opacity: 0; pointer-events: none; }
-.scene-object:focus-visible .scene-focus { opacity: 1; }
-.world-tooltip { position: absolute; z-index: 10; max-width: 15rem; padding: .45rem .75rem; background: #f9f7eee8; border: 1px solid #d0d2c0; border-radius: 2px; color: var(--ink); font-size: .875rem; pointer-events: none; }
-.scene-hint { display: none; position: absolute; left: var(--gutter); bottom: 1rem; font-size: .875rem; color: var(--muted); pointer-events: none; }
-.is-enhanced .scene-hint { display: block; }
-.world-toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; padding-block: 1rem; }
-.view-controls, .playback-controls { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem; }
-.world-toolbar button, .world-toolbar select { padding: .5rem .8rem; background: transparent; color: var(--ink); border: 1px solid #bac3af; border-radius: 2px; font-size: .875rem; }
-.world-toolbar button:hover, .world-toolbar button[aria-expanded="true"] { background: #e0e6d7; }
-.world-toolbar label { font-size: .875rem; color: var(--muted); margin-left: .5rem; }
-.world-toolbar select { padding-right: 1.25rem; }
-.is-enhanced .profile-library { display: none; }
-@media (max-width: 700px) {
-  .world-viewport { height: clamp(36rem, 88svh, 54rem); }
-  .scene-label { font-size: 24px; }
-  .scene-hint { bottom: .75rem; }
-  .world-toolbar { align-items: flex-start; }
+.scene-object:is(:focus-visible, .is-selected) .object-art { filter: brightness(1.04) saturate(1.12); }
+@media (hover: hover) {
+  .scene-object[data-topic]:hover .object-art { filter: brightness(1.04) saturate(1.12); }
 }
-@media (prefers-reduced-motion: reduce) {
-  .scene-object .object-art { transition: none; }
+.scene-hit { fill: transparent; stroke: none; }
+.scene-focus { fill: none; stroke: var(--rust); stroke-width: 2; vector-effect: non-scaling-stroke; stroke-dasharray: 4 4; opacity: 0; pointer-events: none; }
+.scene-object:focus-visible .scene-focus { opacity: 1; }
+.has-selection .profile-intro { opacity: 0; transition: none; }
+.world-tooltip {
+  position: absolute;
+  z-index: 10;
+  max-width: min(15rem, 94%);
+  padding: .32rem .65rem;
+  border: 1px solid var(--line);
+  border-radius: .25rem;
+  background: #fcfaefed;
+  color: var(--ink);
+  font-size: .84rem;
+  box-shadow: 0 2px 6px #293c2c12;
+  pointer-events: none;
+}
+.world-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  row-gap: .6rem;
+  justify-content: space-between;
+  align-items: center;
+  position: absolute;
+  inset: auto var(--gutter) min(1.8vw, 2rem);
+  pointer-events: none;
+}
+.view-controls, .playback-controls { display: flex; align-items: center; gap: .65rem; pointer-events: auto; }
+.world-toolbar button, .speed select, .sheet-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55rem;
+  height: 2.65rem;
+  min-width: 2.65rem;
+  background: var(--paper);
+  border: 1px solid #34433955;
+  border-radius: 2rem;
+  font-size: .84rem;
+}
+[data-earth-toggle] { padding-inline: 1.05rem; }
+.world-toolbar button:hover, .world-toolbar button[aria-expanded="true"], .sheet-close:hover { background: var(--ink); color: var(--paper); }
+[data-play-toggle][aria-pressed="true"] .pause, [data-play-toggle][aria-pressed="false"] .play { display: none; }
+.speed { position: relative; }
+.speed .icon { position: absolute; right: .75rem; top: 50%; transform: translateY(-50%); pointer-events: none; width: .95rem; }
+.speed select { appearance: none; padding: 0 1.8rem 0 1rem; font-size: .95rem; }
+.speed select:hover { border-color: currentColor; }
+@media (max-width: 700px) {
+  .is-enhanced .world-viewport { height: min(60vw, 22rem); aspect-ratio: auto; cursor: grab; }
+  .is-enhanced .is-expanded .world-viewport { height: min(76.8vw, 28.16rem); aspect-ratio: auto; }
+  .view-controls, .playback-controls { gap: .38rem; }
+  .world-toolbar button, .speed select { height: 2.5rem; min-width: 2.5rem; }
+  .speed select { padding-left: .7rem; }
+  [data-earth-toggle] { padding-inline: .67rem; }
+}
+
+/* Let the header, index and footer size themselves. The illustration gets
+   the remaining desktop height, with a readable minimum and normal overflow. */
+@container page (min-width: 61rem) {
+  body.is-enhanced {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+  }
+  .is-enhanced .site-header { min-height: clamp(3.5rem, 8svh, 6rem); }
+  .is-enhanced #main {
+    display: grid;
+    grid-template-rows: minmax(28rem, 1fr) auto;
+  }
+  .is-enhanced .world-section { container-type: size; padding: 0; }
+  .is-enhanced .world-viewport {
+    height: 100%;
+    width: min(100%, 244cqh);
+    aspect-ratio: auto;
+    margin-inline: auto;
+  }
+  .is-enhanced .is-expanded .world-viewport {
+    width: min(100%, 191cqh);
+    aspect-ratio: auto;
+  }
+  .is-enhanced .profile-intro { padding-top: clamp(1rem, 4.5cqh, 3.5rem); }
+  .profile-intro .eyebrow { margin-bottom: min(1.45cqh, 1rem); }
+  .profile-intro h1 { font-size: clamp(3.4rem, min(6.8vw, 12.9cqh), 8.5rem); }
+  .identity { font-size: clamp(.94rem, min(1.38vw, 2.7cqh), 1.6rem); }
+  .intro-note { margin-top: min(2cqh, 1.6rem); font-size: clamp(.8rem, 2.2cqh, 1.12rem); }
+  .is-enhanced .is-expanded .profile-intro { padding-top: min(2cqh, 2rem); }
+  .is-expanded .eyebrow { margin-bottom: .8cqh; }
+  .is-expanded h1 { font-size: min(6.6vw, 10cqh, 8rem); margin-bottom: .05em; }
+  .is-expanded .intro-note { margin-top: .9cqh; }
+  .world-toolbar { bottom: min(2.8cqh, 1.8rem); }
+  .is-enhanced .topic-nav { padding-block: clamp(.55rem, 1.5svh, 1.8rem); }
+  .topic-nav a { gap: .2rem; font-size: clamp(.97rem, min(1.35vw, 2.15svh), 1.5rem); }
+  .topic-nav .icon { margin-bottom: .08em; }
+  .is-enhanced .site-footer { padding-block: clamp(.48rem, 1.1svh, 1.3rem); }
+  /* Fade the street edges only if the width cap leaves open margins. */
+  @container (aspect-ratio > 2.44) {
+    .world-viewport .world-svg { mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent); }
+  }
+  @container (aspect-ratio > 1.91) {
+    .is-expanded .world-viewport .world-svg { mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent); }
+  }
+}
+/* Text enlargement can make a physically wide device too narrow for an overlay. */
+@container page (width < 61rem) {
+  .is-enhanced .world-section { padding-top: 0; }
+  .is-enhanced .profile-intro { position: relative; opacity: 1; }
+  .world-toolbar { position: relative; inset: auto; margin: 1rem var(--gutter); }
 }

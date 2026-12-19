@@ -5,6 +5,8 @@
     const heading = sheet.querySelector('[data-sheet-title]');
     const body = sheet.querySelector('[data-sheet-body]');
     const library = root.querySelector('[data-profile-library]');
+    const links = [...root.querySelectorAll('.topic-nav a')];
+    const eyebrow = sheet.querySelector('[data-sheet-eyebrow]');
     const cache = new Map();
     let request = 0, returnFocus = null;
     const fallback = id => {
@@ -18,7 +20,7 @@
       if (!cache.has(id)) cache.set(id, (async () => {
         if (location.protocol !== 'file:') {
           try {
-            const response = await fetch(`content/${World.topics[id].file}.json?v=world-1`, { cache: 'no-store' });
+            const response = await fetch(`content/${World.topics[id].file}.json?v=world-3`, { cache: 'no-store' });
             if (response.ok) return await response.json();
           } catch { /* Direct local files and offline browsing retain the published HTML content. */ }
         }
@@ -26,6 +28,43 @@
       })());
       return cache.get(id);
     }
+    function updateNavigation(id) {
+      const index = links.findIndex(link => link.hash === '#' + id);
+      const number = i => String(i).padStart(2, '0');
+      eyebrow.textContent = `Personal archive  ·  ${number(index + 1)} / ${number(links.length)}`;
+      for (const [selector, offset] of [['[data-previous]', -1], ['[data-next]', 1]]) {
+        const target = links[(index + offset + links.length) % links.length];
+        const link = sheet.querySelector(selector);
+        link.href = target.hash;
+        link.querySelector('span').textContent = target.querySelector('small').textContent;
+      }
+    }
+
+    // Only omit empty fields in the reading copy. Keep the editable snapshot intact.
+    function prepareReadingCopy(fragment) {
+      fragment.querySelectorAll('[id]').forEach(node => node.removeAttribute('id'));
+      fragment.querySelectorAll('dd:empty').forEach(node => {
+        if (node.previousElementSibling?.matches('dt')) node.previousElementSibling.remove();
+        node.remove();
+      });
+      fragment.querySelectorAll('dl').forEach(list => {
+        if (!list.children.length) list.remove();
+      });
+      fragment.querySelectorAll('table').forEach(table => {
+        const rows = [...table.tBodies[0].rows];
+        for (let i = table.rows[0].cells.length - 1; i >= 0; i--) {
+          if (rows.every(row => !row.cells[i]?.hasChildNodes())) {
+            for (const row of table.rows) row.cells[i]?.remove();
+          }
+        }
+        if (!table.rows[0].cells.length) {
+          const note = document.createElement('p');
+          note.textContent = '成就记录待补充。';
+          table.replaceWith(note);
+        }
+      });
+    }
+
     function close(restoreFocus = true) {
       request++;
       sheet.hidden = true;
@@ -39,19 +78,26 @@
       async show(id, trigger) {
         if (!World.topics[id]) return;
         const token = ++request;
-        returnFocus = trigger || document.activeElement;
+        if (!sheet.contains(trigger)) returnFocus = trigger || document.activeElement;
+        updateNavigation(id);
         sheet.hidden = false;
-        sheet.querySelector('[data-sheet-eyebrow]').textContent = 'PERSONAL ARCHIVE';
+        sheet.querySelector('.sheet-scroll').scrollTop = 0;
         heading.textContent = World.topics[id].label;
         body.textContent = '正在展开档案…';
         World.animatePanel?.(sheet);
         heading.focus({ preventScroll: true });
         const content = await load(id);
         if (token !== request) return;
-        heading.textContent = content.title;
+        const [title, subtitle] = content.title.split(' · ');
+        heading.textContent = title;
+        if (subtitle) {
+          const description = document.createElement('span');
+          description.textContent = subtitle;
+          heading.append(description);
+        }
         const template = document.createElement('template');
         template.innerHTML = content.html;
-        template.content.querySelectorAll('[id]').forEach(node => node.removeAttribute('id'));
+        prepareReadingCopy(template.content);
         body.replaceChildren(template.content);
       }
     };

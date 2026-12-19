@@ -3,28 +3,51 @@
   World.createMotion = scene => {
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     const state = { speed: 1, paused: false, expansion: 0, pointerX: 0, pointerY: 0, scroll: 0 };
-    let clock = 0, expansionTarget = false;
+    let clock = 0, expansionTarget = false, lastExpansion = -1;
+    let visible = true, running = false, frame, last;
+    let lastX, lastY, streetClock = 0, readingPortrait = false;
+    function positionLayers() {
+      const dx = reduced.matches ? 0 : state.pointerX * 10;
+      const dy = reduced.matches ? 0 : state.pointerY * 3 + state.scroll * 4;
+      if (dx === lastX && dy === lastY) return;
+      lastX = dx;
+      lastY = dy;
+      World.layers.forEach(layer => {
+        const x = dx * layer.depth;
+        const y = layer.id === 'landscape' ? dy * layer.depth : 0;
+        scene.layers.get(layer.id).setAttribute('transform', `translate(${x} ${y})`);
+      });
+    }
+    const animated = [...scene.objects.values()].filter(({ definition }) => definition.motion || definition.expansion);
     const tween = (object, values, duration = .6) => {
-      if (window.gsap && !reduced.matches) return gsap.to(object, { ...values, duration, ease: 'power2.out', overwrite: 'auto' });
+      if (window.gsap && !reduced.matches) return gsap.to(object, {
+        ...values, duration, ease: 'power2.out', overwrite: 'auto',
+        onUpdate() { if (!running) render(0); }
+      });
       Object.assign(object, values);
       render(0);
       return null;
     };
-    function render(delta) {
-      if (!state.paused && !reduced.matches) clock += Math.min(delta, .05) * state.speed;
-      World.layers.forEach(layer => {
-        const x = reduced.matches ? 0 : state.pointerX * 12 * layer.depth;
-        const y = reduced.matches ? 0 : (state.pointerY * 4 + state.scroll * 9) * layer.depth;
-        scene.layers.get(layer.id).setAttribute('transform', `translate(${x.toFixed(3)} ${y.toFixed(3)})`);
-      });
-      scene.objects.forEach(record => {
+    function render(delta, force = false) {
+      if (running) {
+        const step = Math.min(delta, .05) * state.speed;
+        clock += step;
+        if (!readingPortrait) streetClock += step;
+      }
+      positionLayers();
+      const resizing = lastExpansion !== state.expansion;
+      lastExpansion = state.expansion;
+      if (!force && !resizing && !running) return;
+      animated.forEach(record => {
         const def = record.definition;
         const motion = def.motion;
-        let x = 0, y = (def.expansion || 0) * state.expansion, angle = 0;
+        if (!motion && (!def.expansion || !resizing)) return;
+        let x = 0, y = (def.expansion || 0) * state.expansion;
         if (motion?.type === 'walk' || motion?.type === 'ride') {
-          const phase = (clock / motion.duration + motion.phase) % 1;
+          if (readingPortrait) return;
+          const phase = (streetClock / motion.duration + motion.phase) % 1;
           x = motion.fromX + (motion.toX - motion.fromX) * phase;
-          const step = clock / motion.stride * Math.PI * 2;
+          const step = streetClock / motion.stride * Math.PI * 2;
           y += reduced.matches ? 0 : Math.sin(step) * .6;
           record.limbs.forEach(limb => {
             const name = limb.dataset.limb;
@@ -32,20 +55,55 @@
             const strength = motion.type === 'ride' ? (name.includes('arm') ? 0 : 13) : (name.includes('arm') ? 13 : 18);
             limb.setAttribute('transform', `rotate(${Math.sin(step) * sign * strength} ${limb.dataset.pivotX} ${limb.dataset.pivotY})`);
           });
-          record.wheels.forEach(wheel => wheel.setAttribute('transform', `rotate(${clock * 200} ${wheel.dataset.pivotX} ${wheel.dataset.pivotY})`));
-        } else if (motion?.type === 'sway' && !reduced.matches) angle = Math.sin(clock * .65 + motion.phase) * motion.amount;
-        record.offset = { x, y };
-        record.motion.setAttribute('transform', `translate(${x.toFixed(3)} ${y.toFixed(3)}) rotate(${angle.toFixed(3)} ${(def.width || 0) / 2} ${def.height || 0})`);
+          record.wheels.forEach(wheel => wheel.setAttribute('transform', `rotate(${streetClock * 200} ${wheel.dataset.pivotX} ${wheel.dataset.pivotY})`));
+        } else if (motion?.type === 'sway') {
+          // Round to 1/20 degree, less than 0.15 scene units at the tallest reed tip.
+          const angle = reduced.matches ? 0 : Math.round(Math.sin(clock * .65 + motion.phase) * motion.amount * 20) / 20;
+          if (angle === record.angle) return;
+          record.angle = angle;
+          record.motion.setAttribute('transform', `rotate(${angle} ${def.width / 2} ${def.height})`);
+          return;
+        }
+        record.offset.x = x;
+        record.offset.y = y;
+        if (record.clipWindow) {
+          const scale = def.windowHeight + (1 - def.windowHeight) * state.expansion;
+          record.clipWindow.setAttribute('transform', `scale(1 ${scale})`);
+          record.art.setAttribute('transform', `translate(0 ${(scale - 1) * def.height * .62})`);
+        }
+        record.motion.setAttribute('transform', `translate(${x.toFixed(3)} ${y.toFixed(3)})`);
       });
     }
-    if (window.gsap) gsap.ticker.add((time, deltaTime) => { if (!document.hidden) render(deltaTime / 1000); });
-    else {
-      let last = performance.now();
-      const loop = now => { if (!document.hidden) render((now - last) / 1000); last = now; requestAnimationFrame(loop); };
-      requestAnimationFrame(loop);
+    // Unsubscribe dormant scenes completely. Expansion and pointer tweens can
+    // still redraw the page independently of the walk and wind clock.
+    const tick = (time, delta) => render(delta / 1000);
+    function loop(now) {
+      render((now - last) / 1000);
+      last = now;
+      frame = requestAnimationFrame(loop);
     }
-    render(0);
-    reduced.addEventListener('change', () => render(0));
+    function syncClock() {
+      const active = visible && !document.hidden && !state.paused && !reduced.matches;
+      if (active === running) return;
+      running = active;
+      if (window.gsap) {
+        if (active) gsap.ticker.add(tick);
+        else gsap.ticker.remove(tick);
+      } else if (active) {
+        last = performance.now();
+        frame = requestAnimationFrame(loop);
+      } else cancelAnimationFrame(frame);
+    }
+    render(0, true);
+    syncClock();
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(entries => {
+        visible = entries[entries.length - 1].isIntersecting;
+        syncClock();
+      }).observe(scene.svg);
+    }
+    document.addEventListener('visibilitychange', syncClock);
+    reduced.addEventListener('change', () => { syncClock(); render(0, true); });
     World.animatePanel = panel => {
       if (window.gsap) gsap.killTweensOf(panel);
       if (window.gsap && !reduced.matches) gsap.fromTo(panel, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .35, ease: 'power2.out', overwrite: true });
@@ -53,10 +111,11 @@
     };
     return {
       state, reduced,
+      holdStreet(value) { readingPortrait = value; },
       setSpeed(value) { state.speed = World.clamp(value, .1, 3); },
-      setPaused(value) { state.paused = value; },
-      setPointer(x, y) { tween(state, { pointerX: x, pointerY: y }); },
-      setScroll(value) { state.scroll = value; },
+      setPaused(value) { state.paused = value; syncClock(); },
+      setPointer(x, y) { if (!reduced.matches) tween(state, { pointerX: x, pointerY: y }); },
+      setScroll(value) { state.scroll = value; positionLayers(); },
       expand(value) { expansionTarget = value; tween(state, { expansion: value ? 1 : 0 }, .9); },
       bounds(record) {
         const def = record.definition;

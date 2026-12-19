@@ -13,9 +13,9 @@
         wheel.append(n('circle', { cx: x, cy: 85, r: 24, fill: 'none', stroke: '#242a23', 'stroke-width': 2.5 }), n('path', { d: `M${x - 22} 85H${x + 22}M${x} 63V107`, stroke: '#242a23', 'stroke-width': 1 }));
         art.append(wheel);
       });
-      art.append(n('path', { d: 'M27 85L51 53L70 85H27M51 53H87L97 85M70 85L87 53L82 42H93M43 50H59', fill: 'none', stroke: '#242a23', 'stroke-width': 3, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }), limb('back-leg', 'M61 52L46 70L68 88', 61, 52, 5), n('path', { d: 'M62 26L45 48L65 58L75 49L65 39Z' }), n('circle', { cx: 70, cy: 16, r: 7 }), limb('front-arm', 'M64 31L76 45L87 46', 64, 31, 4), limb('front-leg', 'M65 56L79 73L68 88', 65, 56, 5));
+      art.append(n('path', { d: 'M27 85L51 53L70 85H27M51 53H87L97 85M70 85L87 53L82 42H93M43 50H59', fill: 'none', stroke: '#242a23', 'stroke-width': 3, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }), limb('back-leg', 'M61 52L74 66L62 86', 61, 52, 5), n('path', { d: 'M68 17L62 24Q55 24 44 47L47 54L65 60L74 50L64 40L69 28L73 21Z' }), n('circle', { cx: 70, cy: 16, r: 7 }), limb('front-arm', 'M64 31L76 45L87 46', 64, 31, 4), limb('front-leg', 'M65 56L79 73L68 88', 65, 56, 5));
     } else {
-      art.append(limb('back-arm', 'M19 31L10 48L7 59', 19, 31, 4), limb('back-leg', 'M23 57L31 77L35 97', 23, 57), n('circle', { cx: 22, cy: 12, r: 6.5 }), n('path', { d: 'M17 23L27 23L31 54L24 61L14 56Z' }), limb('front-arm', 'M24 30L31 45L34 53', 24, 30, 4), limb('front-leg', 'M18 56L13 77L7 97', 18, 56));
+      art.append(limb('back-arm', 'M19 31L10 48L7 59', 19, 31, 4), limb('back-leg', 'M23 57L31 77L35 97', 23, 57), n('circle', { cx: 22, cy: 12, r: 7.6 }), n('path', { d: 'M19 16L19 22Q14 24 14 33L13 56L25 61L31 54L27 28L24 22L24 16Z' }), limb('front-arm', 'M24 30L31 45L34 53', 24, 30, 4), limb('front-leg', 'M18 56L13 77L7 97', 18, 56));
     }
     return art;
   };

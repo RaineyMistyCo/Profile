@@ -1,5 +1,5 @@
 ProfileWorld.define('buildings', [
-  { id: 'academy', kind: 'image', asset: 'assets/buildings/academy.png', x: 140, y: 230, width: 450, height: 315, topic: 'education', label: 'Education · 教育', focus: { x: 110, y: 180, width: 570, height: 420 } },
-  { id: 'atelier', kind: 'image', asset: 'assets/buildings/atelier.png', x: 1050, y: 75, width: 235, height: 470, topic: 'experience', label: 'Experience · 经历', focus: { x: 980, y: 50, width: 440, height: 560 } },
-  { id: 'library', kind: 'image', asset: 'assets/buildings/library.png', x: 1250, y: 215, width: 240, height: 330, topic: 'resume', label: 'Resume · 简历', focus: { x: 1170, y: 170, width: 430, height: 430 } }
+  { id: 'academy', kind: 'image', asset: 'assets/buildings/academy.webp', x: 24, y: 283, width: 408, height: 272, topic: 'education', label: 'Education · 教育', hitPath: 'M86 15H176V62H200V72H247V112H377V258H30V160H52V140H86Z' },
+  { id: 'library', kind: 'image', asset: 'assets/buildings/library.webp', x: 1198, y: 251, width: 272, height: 320, topic: 'resume', label: 'Résumé · 简历', hitPath: 'M52 35H218V289H52Z' },
+  { id: 'atelier', kind: 'image', asset: 'assets/buildings/atelier.webp', x: 1073, y: 123, width: 216, height: 432, topic: 'experience', label: 'Experience · 经历', hitPath: 'M37 16H175V416H37Z' }
 ]);

@@ -8,11 +8,12 @@
   if (!viewport || !svg) return;
   const scene = World.renderScene(svg);
   const motion = World.createMotion(scene);
+  // The initial viewBox and deep links need the enhanced viewport dimensions.
+  root.body.classList.add('is-enhanced');
   const camera = World.createCamera(scene, viewport, motion);
   let explorer;
   const content = World.createContent(root, () => explorer?.clear());
   explorer = World.bindExploration({ root, viewport, scene, camera, motion, content });
-  root.body.classList.add('is-enhanced');
   root.querySelector('[data-world-controls]').hidden = false;
   explorer.route();
 })();

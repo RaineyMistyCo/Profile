@@ -4,6 +4,10 @@ Six cutout illustrations were created with the built-in image_gen tool, using th
 
 Reference supplied by the user: codex-clipboard-13351701-221f-4d91-9ad0-76cbad3d9662.png.
 
+## Runtime assets
+
+The six original PNGs are retained as masters. The interactive scene uses adjacent WebP encodings at the original dimensions with alpha transparency (Sharp, quality 87, effort 5). Regenerate the matching WebP when replacing a master. The scene also reuses the wetland illustration behind the foothills. The original compass rose from Profile commit a6ce129 (`assets/mark.svg`), paper texture (`assets/grain.svg`), and inline icons are drawn in SVG.
+
 ## assets/buildings/academy.png
 
 Final prompt:
@@ -47,4 +51,3 @@ Sky, sun, cloud shapes, road, geological strata and habitat mask are native SVG 
 ## GSAP
 
 Pinned runtime: GSAP 3.15.1, downloaded from https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js using npm registry metadata. It is served locally from assets/vendor/gsap.min.js. Original license information remains in the vendor file and source.json. License: https://gsap.com/standard-license . Official API references: https://gsap.com/docs/v3/GSAP/gsap.to()/ and https://gsap.com/docs/v3/GSAP/gsap.ticker/ . No ScrollTrigger, Three.js, WebGL or game engine is used.
-
