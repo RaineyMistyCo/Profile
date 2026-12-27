@@ -1,0 +1,37 @@
+.scene-reference { display: block; width: 100%; }
+.world-svg { display: none; width: 100%; height: 100%; touch-action: pan-y; user-select: none; }
+.is-enhanced .world-svg { display: block; }
+.world-viewport::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: url("../../assets/grain.svg");
+  mix-blend-mode: multiply;
+  opacity: .78;
+}
+.world-viewport.is-panning, .world-viewport.is-panning * { cursor: grabbing; }
+.scene-object:not([data-topic]) { pointer-events: none; }
+.scene-object[data-topic] { cursor: pointer; outline: none; }
+.scene-object .object-art { transition: filter .2s ease; }
+.scene-object:is(:focus-visible, .is-selected) .object-art { filter: brightness(1.04) saturate(1.12); }
+@media (hover: hover) {
+  .scene-object[data-topic]:hover .object-art { filter: brightness(1.04) saturate(1.12); }
+}
+.scene-hit { fill: transparent; stroke: none; }
+.scene-focus { fill: none; stroke: var(--rust); stroke-width: 2; vector-effect: non-scaling-stroke; stroke-dasharray: 4 4; opacity: 0; pointer-events: none; }
+.scene-object:focus-visible .scene-focus { opacity: 1; }
+.has-selection .profile-intro { opacity: 0; transition: none; }
+.world-tooltip {
+  position: absolute;
+  z-index: 10;
+  max-width: min(15rem, 94%);
+  padding: .32rem .65rem;
+  border: 1px solid var(--line);
+  border-radius: .25rem;
+  background: #fcfaefed;
+  color: var(--ink);
+  font-size: .84rem;
+  box-shadow: 0 2px 6px #293c2c12;
+  pointer-events: none;
+}

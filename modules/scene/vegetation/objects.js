@@ -1,0 +1,35 @@
+(World => {
+  'use strict';
+  World.define('vegetation', [
+    {"id":"tree-edge","kind":"image","asset":"assets/vegetation/tree.webp"},
+    {"id":"reeds-west","kind":"image","asset":"assets/vegetation/reeds.webp"},
+    {"id":"garden","kind":"image","asset":"assets/vegetation/tree.webp"},
+    {"id":"tree-west","kind":"image","asset":"assets/vegetation/tree.webp"},
+    {"id":"tree-east","kind":"image","asset":"assets/vegetation/tree.webp"},
+    {"id":"tree-small","kind":"image","asset":"assets/vegetation/tree.webp"},
+    {"id":"reeds-edge","kind":"image","asset":"assets/vegetation/reeds.webp"},
+    {"id":"grass-left","kind":"image","asset":"assets/vegetation/reeds.webp"},
+    {"id":"grass-center","kind":"image","asset":"assets/vegetation/reeds.webp"},
+    {"id":"grass-atelier","kind":"image","asset":"assets/vegetation/reeds.webp"},
+    {"id":"grass-library","kind":"image","asset":"assets/vegetation/reeds.webp"},
+    {"id":"grass-edge","kind":"image","asset":"assets/vegetation/reeds.webp"},
+    {"id":"tuft-0","kind":"image","asset":"assets/vegetation/reeds.webp"},
+    {"id":"tuft-1","kind":"image","asset":"assets/vegetation/reeds.webp"},
+    {"id":"tuft-2","kind":"image","asset":"assets/vegetation/reeds.webp"},
+    {"id":"tuft-3","kind":"image","asset":"assets/vegetation/reeds.webp"},
+    {"id":"tuft-4","kind":"image","asset":"assets/vegetation/reeds.webp"},
+    {"id":"tuft-5","kind":"image","asset":"assets/vegetation/reeds.webp"},
+    {"id":"tuft-6","kind":"image","asset":"assets/vegetation/reeds.webp"},
+    {"id":"tuft-7","kind":"image","asset":"assets/vegetation/reeds.webp"},
+    {"id":"tuft-8","kind":"image","asset":"assets/vegetation/reeds.webp"},
+    {"id":"tuft-9","kind":"image","asset":"assets/vegetation/reeds.webp"},
+    {"id":"tuft-10","kind":"image","asset":"assets/vegetation/reeds.webp"},
+    {"id":"tuft-11","kind":"image","asset":"assets/vegetation/reeds.webp"},
+    {"id":"tuft-12","kind":"image","asset":"assets/vegetation/reeds.webp"},
+    {"id":"tuft-13","kind":"image","asset":"assets/vegetation/reeds.webp"},
+    {"id":"tuft-14","kind":"image","asset":"assets/vegetation/reeds.webp"},
+    {"id":"tuft-15","kind":"image","asset":"assets/vegetation/reeds.webp"},
+    {"id":"tuft-16","kind":"image","asset":"assets/vegetation/reeds.webp"},
+    {"id":"tuft-17","kind":"image","asset":"assets/vegetation/reeds.webp"}
+  ]);
+})(window.ProfileWorld);

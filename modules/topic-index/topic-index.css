@@ -1,0 +1,7 @@
+.topic-nav { display: grid; grid-template-columns: repeat(8, 1fr); padding-block: clamp(1.4rem, 2.3vw, 3rem); border-block: 1px solid var(--line); }
+.topic-nav a { position: relative; display: grid; justify-items: center; align-content: center; gap: .3rem; text-decoration: none; font: 400 clamp(1rem, 1.35vw, 1.5rem)/1.18 var(--serif); }
+.topic-nav a + a::before { content: ""; position: absolute; inset: 14% auto 14% 0; border-left: 1px solid var(--line); }
+.topic-nav small { color: var(--muted); font: .77rem/1.4 var(--sans); letter-spacing: .12em; }
+.topic-nav .icon { width: 1.52em; height: 1.52em; stroke-width: 1.35; margin-bottom: .16em; transition: transform .25s; }
+.topic-nav a:is(:hover, :focus-visible, [aria-current]) { color: var(--rust); }
+.topic-nav a:is(:hover, :focus-visible) .icon { transform: translateY(-3px); }

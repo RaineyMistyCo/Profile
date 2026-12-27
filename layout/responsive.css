@@ -1,0 +1,107 @@
+@media (max-width: 1050px) {
+  .profile-intro .eyebrow { margin-bottom: .56rem; font-size: .65rem; }
+  .topic-nav { padding-inline: 1vw; }
+  .topic-nav a { font-size: .93rem; }
+}
+@container page (max-width: 53.125rem) {
+  .site-header { display: flex; flex-wrap: wrap; justify-content: space-between; }
+  .construction { display: none; }
+  .topic-nav { grid-template-columns: repeat(4, 1fr); row-gap: 1.5rem; }
+  .topic-nav a:nth-child(5)::before { display: none; }
+  .site-footer { flex-wrap: wrap; }
+}
+@container page (width < 19rem) {
+  .topic-nav { grid-template-columns: repeat(2, 1fr); }
+  .topic-nav a:nth-child(odd)::before { display: none; }
+  .site-header { justify-content: center; padding-block: .4rem; }
+}
+@media (max-width: 700px) {
+  .brand { font-size: clamp(1rem, 4.1vw, 1.35rem); }
+  .brand img { width: 1.85em; height: 1.85em; }
+  .estate-nav { font-size: clamp(.78rem, 3.2vw, .95rem); gap: 3.4vw; }
+  .site-header { min-height: 3.8rem; }
+  .profile-intro { padding-top: 1.8rem; text-align: center; }
+  .profile-intro h1 { font-size: clamp(2.8rem, 13vw, 4.4rem); }
+  .profile-intro .eyebrow, .intro-note { justify-content: center; }
+  .profile-intro .eyebrow::after { content: ""; width: 2.6em; height: 1px; background: currentColor; }
+  .identity { font-size: .9rem; }
+  .drag-note { display: inline; }
+  .click-note { display: none; }
+  .intro-note { margin-top: .85rem; font-size: .76rem; }
+  .topic-nav a { font-size: clamp(.76rem, 3.42vw, 1rem); }
+  .topic-nav .icon { width: 1.5rem; height: 1.5rem; }
+  .topic-nav small { font-size: .7rem; }
+  .site-footer { flex-wrap: wrap; justify-content: center; font-size: .75rem; gap: .25rem 1rem; }
+}
+@media (max-width: 365px) {
+  .brand span { display: none; }
+  .topic-nav a { font-size: .715rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+}
+
+html[data-light-motion], html[data-light-motion] *, html[data-light-motion] *::before, html[data-light-motion] *::after {
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+@media (max-width: 700px) {
+  .is-enhanced .world-viewport { height: min(60vw, 22rem); aspect-ratio: auto; cursor: grab; }
+  .is-enhanced .is-expanded .world-viewport { height: min(76.8vw, 28.16rem); aspect-ratio: auto; }
+  .view-controls, .playback-controls { gap: .38rem; }
+  .world-toolbar button, .speed select { height: 2.5rem; min-width: 2.5rem; }
+  .speed select { padding-left: .7rem; }
+  [data-earth-toggle] { padding-inline: .67rem; }
+}
+
+/* Let the header, index and footer size themselves. The illustration gets
+   the remaining desktop height, with a readable minimum and normal overflow. */
+@container page (min-width: 61rem) {
+  body.is-enhanced {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+  }
+  .is-enhanced .site-header { min-height: clamp(3.5rem, 8svh, 6rem); }
+  .is-enhanced #main {
+    display: grid;
+    grid-template-rows: minmax(28rem, 1fr) auto;
+  }
+  .is-enhanced .world-section { container-type: size; padding: 0; }
+  .is-enhanced .world-viewport {
+    height: 100%;
+    width: min(100%, 244cqh);
+    aspect-ratio: auto;
+    margin-inline: auto;
+  }
+  .is-enhanced .is-expanded .world-viewport {
+    width: min(100%, 191cqh);
+    aspect-ratio: auto;
+  }
+  .is-enhanced .profile-intro { padding-top: clamp(1rem, 4.5cqh, 3.5rem); }
+  .profile-intro .eyebrow { margin-bottom: min(1.45cqh, 1rem); }
+  .profile-intro h1 { font-size: clamp(3.4rem, min(6.8vw, 12.9cqh), 8.5rem); }
+  .identity { font-size: clamp(.94rem, min(1.38vw, 2.7cqh), 1.6rem); }
+  .intro-note { margin-top: min(2cqh, 1.6rem); font-size: clamp(.8rem, 2.2cqh, 1.12rem); }
+  .is-enhanced .is-expanded .profile-intro { padding-top: min(2cqh, 2rem); }
+  .is-expanded .eyebrow { margin-bottom: .8cqh; }
+  .is-expanded h1 { font-size: min(6.6vw, 10cqh, 8rem); margin-bottom: .05em; }
+  .is-expanded .intro-note { margin-top: .9cqh; }
+  .world-toolbar { bottom: min(2.8cqh, 1.8rem); }
+  .is-enhanced .topic-nav { padding-block: clamp(.55rem, 1.5svh, 1.8rem); }
+  .topic-nav a { gap: .2rem; font-size: clamp(.97rem, min(1.35vw, 2.15svh), 1.5rem); }
+  .topic-nav .icon { margin-bottom: .08em; }
+  .is-enhanced .site-footer { padding-block: clamp(.48rem, 1.1svh, 1.3rem); }
+  /* Fade the street edges only if the width cap leaves open margins. */
+  @container (aspect-ratio > 2.44) {
+    .world-viewport .world-svg { mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent); }
+  }
+  @container (aspect-ratio > 1.91) {
+    .is-expanded .world-viewport .world-svg { mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent); }
+  }
+}
+/* Text enlargement can make a physically wide device too narrow for an overlay. */
+@container page (width < 61rem) {
+  .is-enhanced .world-section { padding-top: 0; }
+  .is-enhanced .profile-intro { position: relative; opacity: 1; }
+  .world-toolbar { position: relative; inset: auto; margin: 1rem var(--gutter); }
+}

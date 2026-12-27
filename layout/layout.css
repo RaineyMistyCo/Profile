@@ -1,0 +1,9 @@
+.page-width, .world-section { width: min(100%, 125rem); margin-inline: auto; }
+.page-width { padding-inline: var(--gutter); }
+.world-section { position: relative; }
+.world-viewport { position: relative; overflow: hidden; }
+.is-enhanced .world-section { padding-top: min(2vw, 2.5rem); }
+.is-enhanced .world-viewport { aspect-ratio: 1600 / 800; }
+.is-enhanced .is-expanded .world-viewport { aspect-ratio: 1600 / 1024; }
+.is-enhanced .profile-intro { position: absolute; z-index: 2; inset: 0 auto auto 0; transition: opacity .25s; }
+.is-enhanced .profile-library { display: none; }

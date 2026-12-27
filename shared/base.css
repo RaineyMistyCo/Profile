@@ -1,0 +1,14 @@
+* { box-sizing: border-box; }
+body { min-height: 100svh; margin: 0; background: url("../assets/grain.svg"); }
+a { color: inherit; text-underline-offset: .3em; overflow-wrap: anywhere; }
+a:hover { color: var(--rust); }
+button, select { font: inherit; color: inherit; cursor: pointer; }
+button, a, select { -webkit-tap-highlight-color: transparent; }
+:disabled { opacity: .55; cursor: default; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid var(--rust); outline-offset: 3px; }
+h1, h2, h3, p { margin: 0 0 1rem; }
+h1, h2, h3 { font: 400 1.5rem/1.2 var(--serif); overflow-wrap: anywhere; }
+.icon { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.skip-link { position: fixed; top: -5rem; left: 1rem; z-index: 100; background: var(--ink); color: var(--paper); padding: .6rem 1rem; }
+.skip-link:focus { top: .75rem; }

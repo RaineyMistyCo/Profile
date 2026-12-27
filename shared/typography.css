@@ -1,0 +1,5 @@
+:root {
+  font: 100%/1.55 var(--sans);
+  background: var(--paper);
+  color: var(--ink);
+}

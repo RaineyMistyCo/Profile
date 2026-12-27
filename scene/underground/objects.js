@@ -1,7 +1,0 @@
-ProfileWorld.define('underground', [
-  { id: 'earth', kind: 'path', x: 0, y: 0, path: 'M-220 540H1820V610Q1570 670 1300 656T933 675L740 715Q543 663 390 633T-220 675Z', fill: 'url(#earth-wash)' },
-  { id: 'habitat', kind: 'image', asset: 'assets/backgrounds/wetland.webp', x: 447, y: 593, width: 706, height: 353, clip: 'url(#habitat-window)', topic: 'interests', label: 'Inner landscape · 兴趣', expansion: 52, windowHeight: .55, focus: { x: 447, y: 593, width: 706, height: 353 } },
-  { id: 'amber-stratum', kind: 'path', x: 0, y: 0, path: 'M335 643C532 673 635 544 775 556S937 649 1186 609Q1068 706 951 648C790 572 647 654 537 683Q406 705 335 643Z', fill: 'url(#amber-wash)', topic: 'experience', label: 'Experience · 实践积累', expansion: 34, bounds: { x: 445, y: 555, width: 575, height: 120 } },
-  { id: 'skills-stratum', kind: 'path', x: 0, y: 0, path: 'M-220 636C68 664 221 525 410 594S602 669 720 624C547 689 488 717 368 682S112 732 -220 678Z', fill: 'url(#sage-wash)', topic: 'technical-skills', label: 'Technical Skills · 技能', expansion: 107, bounds: { x: 10, y: 569, width: 650, height: 130 } },
-  { id: 'growth-stratum', kind: 'path', x: 0, y: 0, path: 'M842 611C1029 664 1070 560 1256 582S1451 675 1820 570V654C1530 681 1480 737 1277 680S1114 744 842 611Z', fill: 'url(#clay-wash)', topic: 'achievements', label: 'Achievements · 成就', expansion: 92, bounds: { x: 964, y: 580, width: 636, height: 135 } }
-]);

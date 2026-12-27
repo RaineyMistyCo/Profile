@@ -1,0 +1,30 @@
+.world-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  row-gap: .6rem;
+  justify-content: space-between;
+  align-items: center;
+  position: absolute;
+  inset: auto var(--gutter) min(1.8vw, 2rem);
+  pointer-events: none;
+}
+.view-controls, .playback-controls { display: flex; align-items: center; gap: .65rem; pointer-events: auto; }
+.world-toolbar button, .speed select, .sheet-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55rem;
+  height: 2.65rem;
+  min-width: 2.65rem;
+  background: var(--paper);
+  border: 1px solid #34433955;
+  border-radius: 2rem;
+  font-size: .84rem;
+}
+[data-earth-toggle] { padding-inline: 1.05rem; }
+.world-toolbar button:hover, .world-toolbar button[aria-expanded="true"], .sheet-close:hover { background: var(--ink); color: var(--paper); }
+[data-play-toggle][aria-pressed="true"] .pause, [data-play-toggle][aria-pressed="false"] .play { display: none; }
+.speed { position: relative; }
+.speed .icon { position: absolute; right: .75rem; top: 50%; transform: translateY(-50%); pointer-events: none; width: .95rem; }
+.speed select { appearance: none; padding: 0 1.8rem 0 1rem; font-size: .95rem; }
+.speed select:hover { border-color: currentColor; }

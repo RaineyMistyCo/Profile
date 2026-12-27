@@ -1,0 +1,12 @@
+:root {
+  color-scheme: light;
+  container: page / inline-size;
+  --paper: #f8f5ec;
+  --ink: #233d34;
+  --muted: #5d675e;
+  --line: #323b302b;
+  --rust: #a44729;
+  --gutter: min(5vw, 6.25rem);
+  --serif: "Times New Roman", "Songti SC", SimSun, serif;
+  --sans: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+}

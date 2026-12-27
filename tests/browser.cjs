@@ -1,0 +1,193 @@
+const { chromium } = require('playwright');
+const fs = require('node:fs');
+const path = require('node:path');
+const assert = require('node:assert/strict');
+const [mode, folder] = process.argv.slice(2);
+const capture = mode === 'capture';
+const url = 'http://profile.test/index.html';
+const git = require('node:child_process').execFileSync;
+const cache = new Map();
+function load(file) {
+  if (!cache.has(file)) cache.set(file, capture ?
+    git('git',['show','42ce4d3:'+file], {maxBuffer:32*1024*1024}) : fs.readFileSync(file));
+  return cache.get(file);
+}
+(async () => {
+  const browser = await chromium.launch({channel:'msedge',args:['--disable-gpu']});
+  try {
+    const errors = [];
+    const page = await browser.newPage({reducedMotion:'reduce'});
+    page.on('pageerror', e => errors.push(e.message));
+    await page.route('**/*', route => {
+      const target = new URL(route.request().url());
+      if(target.host !== 'profile.test') return route.abort();
+      const file = target.pathname.slice(1);
+      const type = {js:'application/javascript',html:'text/html; charset=utf-8',css:'text/css',json:'application/json',svg:'image/svg+xml',webp:'image/webp',png:'image/png'}[path.extname(file).slice(1)];
+      return route.fulfill({contentType:type,body:load(file)});
+    });
+    page.setDefaultTimeout(3500);
+    async function sample(name) {
+      await page.waitForTimeout(480);
+      // Flush dirty raster tiles after ticking a frozen timeline.
+      if (name.startsWith('motion')) {
+        await page.evaluate(async () => {
+          const svg=document.querySelector('[data-world-svg]');
+          svg.style.visibility='hidden';
+          await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+          svg.style.visibility='';
+        });
+        await page.waitForTimeout(150);
+      }
+      const frame = await page.locator('[data-world-svg]').evaluate(svg => [
+        svg.getAttribute('viewBox'),
+        ...[...svg.querySelectorAll('[transform]')].map(node => node.getAttribute('transform'))
+      ]);
+      const file = path.join(folder,name);
+      const png = await page.screenshot();
+      if (capture) {
+        fs.writeFileSync(file+'.json',JSON.stringify(frame),{flag:'wx'});
+        fs.writeFileSync(file+'.png',png,{flag:'wx'});
+      } else {
+        assert.deepEqual(frame,JSON.parse(fs.readFileSync(file+'.json')));
+        const ref = fs.readFileSync(file+'.png');
+        if (!ref.equals(png)) {
+          const result = await page.evaluate(async images => {
+            const c = document.createElement('canvas');
+            c.width = innerWidth; c.height = innerHeight;
+            const ctx = c.getContext('2d'), data = [];
+            for (const image of images) {
+              const img = new Image();
+              img.src = 'data:image/png;base64,'+image;
+              await img.decode();
+              ctx.drawImage(img,0,0);
+              data.push(ctx.getImageData(0,0,c.width,c.height).data);
+            }
+            let max=0,count=0;
+            data[0].forEach((v,i)=>{const d=Math.abs(v-data[1][i]); if(d) count++; max=Math.max(d,max)});
+            return {max,count};
+          }, [ref,png].map(b=>b.toString('base64')));
+          console.log(name,result);
+          assert(result.max<=2 && result.count<300);
+        } else console.log(name,'identical');
+      }
+    }
+    if (folder) {
+      fs.mkdirSync(folder,{recursive:true});
+      for(const [width,height] of [[1440,900],[390,844],[844,390]]) {
+        await page.setViewportSize({width,height});
+        await page.goto(url);
+        await page.waitForSelector('.scene-object');
+        await sample(width+'-street');
+        await page.locator('[data-earth-toggle]').evaluate(b=>b.click());
+        await sample(width+'-expanded');
+        await page.locator('.topic-nav [href="#education"]').evaluate(b=>b.click());
+        await sample(width+'-academy');
+      }
+      await page.emulateMedia({reducedMotion:'no-preference'});
+      await page.setViewportSize({width:1440,height:900});
+      await page.route('**/gsap.min.js*', async route => {
+        const code=load('assets/vendor/gsap.min.js').toString();
+        await route.fulfill({contentType:'application/javascript',body:code+'\n;gsap.ticker.add = fn => window.advance = fn;'});
+      });
+      await page.goto(url);
+      await page.waitForFunction(()=>typeof window.advance==='function');
+      for(const t of [1,20,60]) {
+        await page.evaluate(n=>{for(let i=0;i<n;i++)window.advance(0,1000/60)},t);
+        await sample('motion-'+t);
+      }
+      await page.unroute('**/gsap.min.js*');
+    }
+    if (!capture) {
+      await page.emulateMedia({reducedMotion:"no-preference"});
+      const open = '[data-profile-sheet]:visible';
+      await page.setViewportSize({width:1440,height:900});
+      await page.goto(url);
+      const academy = page.locator('[data-scene-object="academy"]');
+      await academy.focus();
+      await page.keyboard.press('Enter');
+      await page.waitForSelector(open);
+      await page.getByText('Education',{exact:true}).first().waitFor();
+      await page.keyboard.press('Escape');
+      assert(await academy.evaluate(n=>n===document.activeElement));
+      await page.locator('[data-play-toggle]').click();
+      assert.equal(await page.getAttribute('[data-play-toggle]','aria-pressed'),'true');
+      await page.locator('[data-play-toggle]').click();
+      await page.locator('[data-world-speed]').selectOption({index:0});
+      await page.goto(url+'#experience-2');
+      await page.waitForSelector(open);
+      await page.waitForSelector('.sheet-body article');
+      await page.keyboard.press('Escape');
+      for(const id of await page.locator('.topic-nav a').evaluateAll(links=>links.map(l=>l.hash))) {
+        await page.locator('.topic-nav a[href="'+id+'"]').evaluate(n=>n.click());
+        await page.waitForSelector(open);
+        await page.waitForFunction(()=>!document.querySelector('[data-sheet-body]').textContent.includes('正在展开'));
+        assert.equal(new URL(page.url()).hash,id);
+        await page.keyboard.press('Escape');
+      }
+      await page.route('**/gsap.min.js*',route=>route.abort());
+      await page.goto(url);
+      await page.waitForSelector('.scene-object');
+      assert(await page.evaluate(()=>!window.gsap));
+      await page.unroute('**/gsap.min.js*');
+      for (const name of ['scene','composition','buildings','vegetation','characters','camera','playback','underground','reading-panel']) {
+        await page.goto('http://profile.test/previews/'+name+'.html');
+        if(name==='reading-panel'){
+          await page.waitForSelector(open);
+          await page.locator('[data-next]').click();
+          await page.waitForSelector('[data-sheet-body] p');
+        } else {
+          assert.equal(await page.locator('.scene-object').count(),52);
+          if(name==='composition'){
+            for(const label of ['对象边界','坐标','点击范围']) await page.getByLabel(label).check();
+            assert.equal(await page.locator('[data-box]').count(),52);
+          }
+          if(name==='camera') await page.getByText('academy',{exact:true}).click();
+          if(name==='playback') await page.locator('[data-play-toggle]').click();
+        }
+      }
+      await page.goto('http://profile.test/previews/scene.html');
+      await page.evaluate(() => {
+        const parent = document.createElement('section');
+        const viewport = document.createElement('div');
+        viewport.innerHTML = '<svg data-world-svg></svg><div data-world-tooltip></div>';
+        parent.append(viewport);
+        document.body.append(parent);
+        for (let i=0; i<2; i++) {
+          const scene = ProfileWorld.createScene(viewport,{assetRoot:'../'});
+          if (viewport.querySelectorAll('.scene-object').length!==52) throw Error('mount');
+          scene.destroy();
+          if (viewport.querySelector('.scene-object')) throw Error('destroy');
+        }
+        parent.remove();
+      });
+      await page.unrouteAll();
+      await page.goto(require('node:url').pathToFileURL(path.resolve('index.html')).href+'#education');
+      await page.waitForSelector(open);
+      const plain = await browser.newPage({javaScriptEnabled:false});
+      await plain.goto(path.resolve('index.html'));
+      assert(await plain.locator('#experience-1').isVisible());
+      assert(await plain.locator('.scene-reference').evaluate(n=>n.naturalWidth>0));
+      const touch = await browser.newPage({viewport:{width:390,height:844},hasTouch:true,isMobile:true,reducedMotion:'reduce'});
+      touch.on('pageerror',e=>errors.push(e.message));
+      await touch.goto(path.resolve('index.html'));
+      const svg=touch.locator('[data-world-svg]');
+      const before=await svg.getAttribute('viewBox');
+      const box=await svg.boundingBox();
+      const cdp=await touch.context().newCDPSession(touch);
+      for(const [type,x] of [['touchStart',250],['touchMove',160],['touchMove',110],['touchEnd',0]]) {
+        await touch.waitForTimeout(110);
+        await cdp.send('Input.dispatchTouchEvent',{type,touchPoints:x?[{x,y:box.y+90}]:[]});
+      }
+      assert.notEqual(before,await svg.getAttribute('viewBox'));
+      await touch.waitForTimeout(750);
+      await touch.locator('[data-earth-toggle]').tap();
+      await touch.waitForTimeout(250);
+      assert.equal(await touch.getAttribute('[data-earth-toggle]','aria-expanded'),'true');
+      await touch.locator('.topic-nav [href="#technical-skills"]').tap();
+      await touch.waitForSelector(open);
+      console.log('Keyboard, topics, fallback, nine previews and touch passed');
+    }
+    assert.deepEqual(errors,[]);
+    console.log('OK');
+  } finally { await browser.close(); }
+})();
