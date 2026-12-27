@@ -1,24 +1,51 @@
 (World => {
   'use strict';
   World.createMotion = scene => {
-    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const reduced = window.siteMotion;
     const state = { speed: 1, paused: false, expansion: 0, pointerX: 0, pointerY: 0, scroll: 0 };
     let clock = 0, expansionTarget = false, lastExpansion = -1;
     let visible = true, running = false, frame, last;
-    let lastX, lastY, streetClock = 0, readingPortrait = false;
+    let streetClock = 0, readingPortrait = false;
+    // Keep live SVG transforms instead of parsing a new attribute per frame.
+    function transform(node) {
+      return node.transform.baseVal.initialize(scene.svg.createSVGTransform());
+    }
+    const layers = World.layers.map(({ id, depth }) => ({
+      depth, vertical: id === 'landscape', move: transform(scene.layers.get(id)), x: 0, y: 0
+    }));
+    let lastX, lastY;
     function positionLayers() {
       const dx = reduced.matches ? 0 : state.pointerX * 10;
       const dy = reduced.matches ? 0 : state.pointerY * 3 + state.scroll * 4;
       if (dx === lastX && dy === lastY) return;
       lastX = dx;
       lastY = dy;
-      World.layers.forEach(layer => {
-        const x = dx * layer.depth;
-        const y = layer.id === 'landscape' ? dy * layer.depth : 0;
-        scene.layers.get(layer.id).setAttribute('transform', `translate(${x} ${y})`);
-      });
+      for (const layer of layers) {
+        // Suppress the subpixel tail of a pointer tween on large image layers.
+        const x = Math.round(dx * layer.depth * 16) / 16;
+        const y = layer.vertical ? Math.round(dy * layer.depth * 16) / 16 : 0;
+        if (x === layer.x && y === layer.y) continue;
+        layer.move.setTranslate(x, y);
+        layer.x = x;
+        layer.y = y;
+      }
     }
     const animated = [...scene.objects.values()].filter(({ definition }) => definition.motion || definition.expansion);
+    function joint(node, strength = 1) {
+      const { pivotX, pivotY } = node.dataset;
+      return { rotation: transform(node), x: Number(pivotX), y: Number(pivotY), strength };
+    }
+    for (const record of animated) {
+      record.pose = transform(record.motion);
+      const ride = record.definition.motion?.type === 'ride';
+      record.joints = record.limbs.map(node => {
+        const name = node.dataset.limb;
+        const arm = name.includes('arm');
+        const strength = ride ? (arm ? 0 : 13) : (arm ? 13 : 18);
+        return joint(node, name.startsWith('back') ? -strength : strength);
+      }).filter(part => part.strength);
+      record.spokes = record.wheels.map(node => joint(node));
+    }
     const tween = (object, values, duration = .6) => {
       if (window.gsap && !reduced.matches) return gsap.to(object, {
         ...values, duration, ease: 'power2.out', overwrite: 'auto',
@@ -48,20 +75,16 @@
           const phase = (streetClock / motion.duration + motion.phase) % 1;
           x = motion.fromX + (motion.toX - motion.fromX) * phase;
           const step = streetClock / motion.stride * Math.PI * 2;
-          y += reduced.matches ? 0 : Math.sin(step) * .6;
-          record.limbs.forEach(limb => {
-            const name = limb.dataset.limb;
-            const sign = name.startsWith('back') ? -1 : 1;
-            const strength = motion.type === 'ride' ? (name.includes('arm') ? 0 : 13) : (name.includes('arm') ? 13 : 18);
-            limb.setAttribute('transform', `rotate(${Math.sin(step) * sign * strength} ${limb.dataset.pivotX} ${limb.dataset.pivotY})`);
-          });
-          record.wheels.forEach(wheel => wheel.setAttribute('transform', `rotate(${streetClock * 200} ${wheel.dataset.pivotX} ${wheel.dataset.pivotY})`));
+          const swing = Math.sin(step);
+          y += reduced.matches ? 0 : swing * .6;
+          for (const part of record.joints) part.rotation.setRotate(swing * part.strength, part.x, part.y);
+          for (const wheel of record.spokes) wheel.rotation.setRotate((streetClock * 200) % 360, wheel.x, wheel.y);
         } else if (motion?.type === 'sway') {
           // Round to 1/20 degree, less than 0.15 scene units at the tallest reed tip.
           const angle = reduced.matches ? 0 : Math.round(Math.sin(clock * .65 + motion.phase) * motion.amount * 20) / 20;
           if (angle === record.angle) return;
           record.angle = angle;
-          record.motion.setAttribute('transform', `rotate(${angle} ${def.width / 2} ${def.height})`);
+          record.pose.setRotate(angle, def.width / 2, def.height);
           return;
         }
         record.offset.x = x;
@@ -71,7 +94,7 @@
           record.clipWindow.setAttribute('transform', `scale(1 ${scale})`);
           record.art.setAttribute('transform', `translate(0 ${(scale - 1) * def.height * .62})`);
         }
-        record.motion.setAttribute('transform', `translate(${x.toFixed(3)} ${y.toFixed(3)})`);
+        record.pose.setTranslate(x, y);
       });
     }
     // Unsubscribe dormant scenes completely. Expansion and pointer tweens can
