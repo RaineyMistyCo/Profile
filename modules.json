@@ -82,9 +82,9 @@
   },
   "index.html": {
     "status": "preserve",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "files": {
-      "index.html": "eba63598fca661d27d6f4ab43ee405de84c8df79d84957329a0fabd155d7249f"
+      "index.html": "98a519f44dbe1743646e3b5fb808d04234ed083c7c67891614160af70bea450e"
     }
   },
   "layout": {
