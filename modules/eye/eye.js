@@ -11,7 +11,7 @@
     switch(id){
       case 'eye': return '<svg viewBox="591 95 800 800"><image width="1585" height="992" href="assets/atlas/eye.png"/></svg>';
       case 'whale': return art.whale(true);
-      case 'vines': return art.vines();
+      case 'vines': return art.vines(true);
       case 'desert': return art.dunes();
       default: return art.sky(id==='moon');
     }

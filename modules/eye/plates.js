@@ -15,16 +15,75 @@ window.EyePlates = (() => {
   const dunes = ()=>svg('0 0 1000 500',
     image('sun',160,160,592,140)+image('dunes',1000,400,0,122),'xMidYMax meet','dunes');
   const hills = ()=>svg('0 256 2172 268',image('horizon',2172,724),'none','hills');
-  const vines = ()=>svg('0 8 1902 819',image('canopy',1902,827),'none');
+  let vineId=0;
+  function vines(small=false){
+    if(small)return svg('0 8 1902 819',image('canopy',1902,827),'none');
+    const id='leaf-'+vineId++;
+    const wave=i=>(1+Math.sin(i*73.192))/2;
+    const colors=['#164241','#587141','#c28a34','#28605b','#96823b'];
+    // 一片叶只刻一次，沿弯曲的枝条左右交错排布。
+    const leaf=`<defs><g id="${id}">
+      <path d="M0 0Q-36 30 0 68Q33 29 0 0Z" stroke="#243421" stroke-width="1.4" fill="currentColor"/>
+      <path d="M0 0Q-36 30 0 68Q-5 30 0 0Z" fill="#08282f55"/>
+      <path fill="none" stroke="#ffe3a0" stroke-width=".86" d="M0 0Q-5 30 0 67
+        M-2 31Q-10 24 -13 16 M-2 40Q8 32 14 20 M-2 49Q-12 40 -16 31 M-1 55Q8 47 13 40"/>
+      <path fill="none" stroke="#ffd287" stroke-width=".56" d="${many(10,i=>
+        `M0 3 Q${(i-4.5)*6.7} 31 0 66`)}"/>
+    </g></defs>`;
+    const strands=back=>many(29,i=>{
+      const x=i*43;
+      // 让两侧挂坠周围露出纸色，近处叶串比后排垂得更低。
+      const gap=Math.max(0,1-Math.min(Math.abs(x-216),Math.abs(x-984))/113);
+      const length=back ? 57+wave(i*2.38)*113 :
+        100+wave(i*1.51)*182+Math.abs(i-14)*9-107*gap;
+      const bend=-30+wave(i*1.13+13)*60;
+      return `<g transform="translate(${x} 0)" color="${back?'#163834':colors[i%5]}">
+        <path d="M0 0 Q${bend*2} ${length/2} 0 ${length}" fill="none" stroke="#574222" stroke-width="2"/>
+        ${many(Math.floor(length/28)+3,j=>{
+          const y=(j-2)*28,t=Math.max(0,y/length);
+          const angle=(j%2?1:-1)*(34+wave(i*1.71+j)*27);
+          return `<use href="#${id}" transform="translate(${4*bend*t*(1-t)} ${y}) rotate(${angle}) scale(${.64+wave(i+j*1.41)*.48})"/>`;
+        })}
+      </g>`;
+    });
+    return svg('0 0 1200 500',leaf+'<g transform="translate(20 0)">'+strands(true)+'</g>'+strands(false),'none');
+  }
+
   const whale = (full=false)=>svg(full?'0 0 1881 836':'470 0 1411 836',image('whale',1881,836));
   const gear = ()=>svg('24 27 1192 1192',image('gear',1254,1254));
+
+  // 保留八只大小不同的眼睛。睁开的眼、闭合的眼和叶片沿用同一种尖梭轮廓。
+  function solarEngraving(){
+    const rings=[155,160,176,196,310,430,455,471,476,484];
+    const eye=i=>`<g transform="translate(0 310) scale(${.78+i*.052})">
+      <path d="M0 -87Q-69 -3 0 87Q69 -3 0 -87Z" fill="#ffe39ce0" stroke="#88330d" stroke-width="2"/>
+      <circle r="30" fill="#ee9131" stroke="#732d0e" stroke-width="2"/>
+      <path stroke="#792307" stroke-width="1.4" d="${many(40,j=>{
+        const a=j*Math.PI/20,x=Math.cos(a),y=Math.sin(a);
+        return `M${x*28} ${y*28}L${x*(13+j%5)} ${y*(13+j%5)}`;
+      })}"/>
+      <circle r="17" fill="#70250e" stroke="#ffd066" stroke-width="2"/>
+      <circle cx="-4" cy="-6" r="5" fill="#fff6ce"/>
+      <circle cx="5" cy="-10" r="2" fill="#fff6ce"/>
+    </g>`;
+    return `<g fill="none" stroke="#9d3b13">
+      ${rings.map(r=>`<circle r="${r}" opacity=".68"/>`).join('')}
+      ${many(32,i=>`<g transform="rotate(${11.25*i})">
+        <path d="M0 461 Q-${i%4?48:83} 356 0 166 Q${i%4?48:83} 356 0 461Z"
+          stroke-width="1.6" fill="${i%4?'#ffdb6754':'#ffed9680'}"/>
+        <path stroke="#a43a11" opacity=".74" d="${many(7,k=>`M0 460 Q${(k-3)*(i%4?12:24)} 356 0 168`)}"/>
+        ${i%4?'':eye(i/4)}
+        <circle cy="462" r="${i%4?3:7}" fill="${i%4?'#9d3b13':'#fff2b6'}"/>
+      </g>`)}
+    </g>`;
+  }
 
   let phaseId=0;
   function sky(night,graduated=false){
     const ticks=graduated ? many(144,i=>
       `<path transform="rotate(${i*2.5})" d="M0 504v${i%12?i%3?8:16:37}" stroke="#6f331e" stroke-width="${i%12?1.25:2}"/>`) : '';
     const box='-500 -500 1000 1000';
-    if(!night)return svg(box,ticks+image('sun',1000,1000,-500,-500));
+    if(!night)return svg(box,ticks+image('sun',1000,1000,-500,-500)+(graduated?solarEngraving():''));
     // 月影挖空，星轨、暮色仍能透过月相变化的部分。
     const id='eclipse-'+phaseId++;
     return svg(box,`<defs><mask id="${id}" maskUnits="userSpaceOnUse" x="-500" y="-500" width="1000" height="1000">
