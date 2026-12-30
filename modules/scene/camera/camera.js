@@ -13,9 +13,9 @@
     function overview(instant = false, onComplete) {
       const ratio = aspect();
       const height = expanded ? World.viewHeight.expanded : World.viewHeight.street;
-      // On desktop, show the full street. Only phones start with a pannable crop.
-      const phone = matchMedia('(max-width: 700px)').matches;
-      const width = phone ? Math.min(World.size.width, height * ratio) : Math.max(World.size.width, height * ratio);
+      // Use the same layout decision as CSS, including after rotating a phone.
+      const crop = getComputedStyle(viewport).getPropertyValue('--street-fit').trim() === 'crop';
+      const width = crop ? Math.min(World.size.width, height * ratio) : Math.max(World.size.width, height * ratio);
       go({ x: (World.size.width - width) / 2, y: (height - width / ratio) / 2, width, height: width / ratio }, instant, onComplete);
     }
     overview(true);

@@ -3,11 +3,16 @@
   const World = window.ProfileWorld;
   const viewport = document.querySelector('[data-world-viewport]');
   if (!viewport) return;
-  const { page, paper, viewHeight, frame } = World.geometry;
+  const { page, paper, viewHeight, frame, introReference } = World.geometry;
   const style = document.documentElement.style;
+  style.setProperty('--expansion-ratio', viewHeight.expanded / viewHeight.street);
   for (const [name, value] of Object.entries(page)) style.setProperty('--' + name, value);
   for (const [name, height] of Object.entries(viewHeight)) {
     style.setProperty('--ratio-' + name, paper.width + ' / ' + height);
+    // Convert the academy roof from scene units to the fitted desktop viewBox.
+    const scale = `min(100cqw / ${paper.width}, 100cqh / ${height})`;
+    const rise = height / 2 - World.placement[introReference].y;
+    style.setProperty('--roof-' + name, `calc(50cqh - ${rise} * ${scale})`);
   }
   const requested = new URLSearchParams(location.search).get('frame');
   const shape = ['circle', 'square', 'rectangle', 'street'].includes(requested) ? requested : frame.shape;

@@ -33,7 +33,7 @@ function load(file) {
         .replace('const ground = 535', 'const ground = 515')
         .replace('scale: { academy: 1,', 'scale: { academy: .75,')
         .replace('offset: {}', 'offset: { academy: [100, 0] }')
-        .replace("'gutter': 'min(5vw, 6.25rem)'", "'gutter': '32px'"));
+        .replace(/'gutter': '[^']+'/, "'gutter': '32px'"));
       await page.setViewportSize({width:1440, height:900});
       await page.goto(url);
       assert.equal(await page.locator('.site-header').evaluate(el=>getComputedStyle(el).paddingLeft),'32px');
@@ -64,7 +64,40 @@ function load(file) {
         }
       }
       assert.deepEqual(errors,[]);
-      console.log('Geometry, camera, hit testing and responsive frames passed');
+      // Rotate the same page with the layers both closed and open. The phone
+      // crop must not change the layout width or carry over to landscape.
+      await page.goto(url);
+      for (const expanded of [false, true]) {
+        if (expanded) {
+          await page.locator('.profile-index summary').click();
+          await page.locator('[data-earth-toggle]').click();
+        }
+        for (const [width,height] of [[320,568],[390,844],[768,1024],[568,320],[667,375],[844,390],[1440,900]]) {
+          await page.setViewportSize({width,height});
+          await page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done))));
+          const measurements = await page.evaluate(()=>{
+            const rect = sel => document.querySelector(sel).getBoundingClientRect();
+            const intro = rect('.profile-intro');
+            const street = rect('.world-viewport');
+            const roof = rect('[data-scene-object="academy"] image').top;
+            return {
+              width: document.documentElement.scrollWidth,
+              bottom: street.bottom,
+              gap: intro.top - rect('.site-header').bottom,
+              balance: (intro.top + intro.bottom) - (street.top + roof),
+              viewWidth: document.querySelector('[data-world-svg]').viewBox.baseVal.width
+            };
+          });
+          const label = JSON.stringify({width,height,expanded,measurements});
+          assert(measurements.width <= width && measurements.bottom <= height + 1, label);
+          assert(measurements.gap >= 0, label);
+          if (width > height) {
+            assert(Math.abs(measurements.balance) < 2, label);
+            assert(measurements.viewWidth >= 1599, label);
+          } else if (width < 700) assert(measurements.viewWidth < 1600, label);
+        }
+      }
+      console.log('Geometry, camera, hit testing, rotation and responsive frames passed');
       return;
     }
     async function sample(name) {

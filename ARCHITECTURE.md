@@ -36,7 +36,7 @@ ProfileWorld.createScene(viewport, { intro, assetRoot }) 创建实例。容器�
 - play、pause、setSpeed 控制街区时间。overview、focus(id)、selectTopic(id)、expandUnderground、collapseUnderground、resize 控制画面。
 - onSelect 回调接收 topic、trigger、updateAddress，onExpand 接收地层展开状态，onClear 通知外部关闭资料。destroy 解除场景事件，停止时钟和补间，移除生成的图层。
 - 按 ID 组合对象。新增建筑时，在 buildings/objects.js 录入美术，在 composition/canvas.js 定位。按需添加 interaction/targets.js 的栏目和命中区域，以及 motion/settings.js 的运动配置。保持定义和脚本顺序，避免改变遮挡和键盘顺序。
-- 坐标空间为 1600 × 1120，普通街区和展开地层的取景高度分别为 800、1024。相机和布局的断点分别决定取景与容器。
+- 坐标空间为 1600 × 1120，普通街区和展开地层的取景高度分别为 800、1024。相机读取布局的 `--street-fit`。窄屏竖排允许横向拖动，横排展示完整街道。
 
 基础字段为 `id`、`kind`、`x`、`y`、`width`、`height`。图片对象增加 `asset`。交互对象增加 `topic`、`label`。循环运动由 `motion` 描述。可选 `bounds` 描述非矩形地层的阅读区域，`focus` 描述镜头聚焦范围，`expansion` 描述地层展开的位移。
 

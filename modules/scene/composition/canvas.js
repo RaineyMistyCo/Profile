@@ -9,6 +9,7 @@
   World.geometry = {
     paper, ground,
     viewHeight: { street: 800, expanded: 1024 },
+    introReference: 'academy', // 标题下方的建筑，取它的顶边作为排版参照
     // street 保留横幅。circle / square / rectangle 共用同一套取景参数。
     // x、y 是画框在剩余空白中的位置，0 靠左/上，1 靠右/下。
     frame: { shape: 'street', x: .8, y: .5, size: .94, ratio: 1.5 },
@@ -17,15 +18,27 @@
       desktop: { x: .32, y: .5 }, mobile: { x: .5, y: .42 } },
     // 页面各区块的尺寸与间距。组件通过 var(--名称) 引用。
     page: {
-      'page-width': '125rem', 'gutter': 'min(5vw, 6.25rem)',
-      'header-height': 'clamp(3.5rem, 8svh, 6rem)', 'nav-gap': 'clamp(1.8rem, 3.1vw, 4rem)',
-      'scene-min-height': '28rem', 'intro-top': 'clamp(1rem, 4.5cqh, 3.5rem)',
-      'intro-left': 'var(--gutter)', 'intro-gap': '1.2rem',
+      // 横版以画幅的 1/16 为页边距，站标和署名共用左边线。
+      'page-width': '125rem', 'gutter': 'min(6.25vw, 7.8125rem)', 'compact-gutter': '4vw',
+      'header-height': 'clamp(3.5rem, 9svh, 6rem)', 'nav-gap': 'clamp(1.5rem, 3.125vw, 4rem)',
+      'scene-min-height': '16rem', 'intro-left': 'var(--gutter)',
+      // 署名中心在页头下沿到学院屋顶的中点。0 靠上，1 落在屋顶。
+      'intro-anchor': .5, 'intro-gap': 'clamp(1rem, 1.6vw, 2rem)',
+      'title-size': 'clamp(2.25rem, min(6.65cqw, 13cqh), 8rem)',
+      'expanded-title-size': 'clamp(2rem, min(6.25cqw, 10cqh), 7.5rem)',
+      'name-size': 'clamp(.94rem, min(1.35cqw, 2.75cqh), 1.5rem)',
+      // 竖版独立排字。画面上下余白按 3:4 分配。
+      'stack-title-size': 'clamp(2.75rem, 15vw, 6.5rem)',
+      'stack-name-size': 'clamp(1rem, 2.5vw, 1.375rem)',
+      'stack-gap': 'clamp(1.5rem, 7svh, 5rem)',
+      'stack-top': '3fr', 'stack-bottom': '4fr',
       'control-size': '2.65rem', 'control-gap': '.65rem',
       'index-width': '25rem', 'index-padding': '1.2rem', 'index-gap': '1.4rem',
       'sheet-width': 'min(28rem, 44vw)', 'sheet-edge': '1rem',
       'sheet-padding': 'clamp(1.35rem, 2.5vw, 2.25rem)', 'sheet-radius': '.65rem',
-      'phone-height': 'min(60vw, 22rem)', 'phone-expanded': 'min(76.8vw, 28.16rem)',
+      // 竖屏按黄金矩形取景。展开地层时同比例加高，维持街道的缩放。
+      'phone-height': 'min(61.8vw, 22rem)',
+      'phone-expanded': 'calc(var(--phone-height) * var(--expansion-ratio))',
       'phone-sheet': '56svh'
     },
     // 从远至近的绘制顺序。depth 决定视差幅度。
