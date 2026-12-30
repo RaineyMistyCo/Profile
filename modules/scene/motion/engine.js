@@ -63,7 +63,8 @@
       expand(value) { expansionTarget = value; World.expand(tween, state, value); },
       bounds(record) {
         const def = record.definition;
-        const box = def.focus || def.bounds || { x: def.x || 0, y: def.y || 0, width: def.width || 80, height: def.height || 80 };
+        const factor = World.geometry.scale[def.id] ?? 1;
+        const box = def.focus || def.bounds || { x: def.x || 0, y: def.y || 0, width: (def.width || 80) * factor, height: (def.height || 80) * factor };
         return { ...box, x: box.x + record.offset.x, y: box.y + record.offset.y - (def.expansion || 0) * state.expansion + (def.expansion || 0) * (expansionTarget ? 1 : 0) };
       }
     };

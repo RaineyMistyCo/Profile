@@ -1,14 +1,15 @@
 (World => {
   'use strict';
   World.frameObject = (record, bounds, ratio) => {
-    let width = Math.max(400, bounds.width + 120), height = Math.max(300, bounds.height + 120);
+    const { minWidth, minHeight, padding, mobile, desktop } = World.geometry.camera;
+    let width = Math.max(minWidth, bounds.width + 2*padding), height = Math.max(minHeight, bounds.height + 2*padding);
     if (width / height < ratio) width = height * ratio;
     else height = width / ratio;
-    const mobile = matchMedia('(max-width: 850px)').matches;
+    const anchor = matchMedia('(max-width: 850px)').matches ? mobile : desktop;
     if (record.definition.layer === 'community') {
       // A navigation link can be used even when its traveler is off the edge.
       bounds.x = World.clamp(bounds.x, 0, World.size.width - bounds.width);
     }
-    return { x: bounds.x + bounds.width / 2 - width * (mobile ? .5 : .32), y: bounds.y + bounds.height / 2 - height * (mobile ? .42 : .5), width, height };
+    return { x: bounds.x + bounds.width / 2 - width * anchor.x, y: bounds.y + bounds.height / 2 - height * anchor.y, width, height };
   };
 })(window.ProfileWorld);

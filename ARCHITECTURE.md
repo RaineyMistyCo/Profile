@@ -4,6 +4,14 @@
 
 ## 维护入口
 
+**调整构图从 [canvas.js](modules/scene/composition/canvas.js) 开始。** 直接编辑后刷新 index.html，无需构建。每个组件仍然负责自己的原画、局部路径、动画和交互。不要在 placement.js 或 layers.js 另存一份坐标。
+
+- `paper` 和 `viewHeight` 使用 SVG 单位。改 `ground` 联动街道、建筑、人物、植被、天幕和地层。改 `sky` 调整天空圆面，太阳以圆心为参照。
+- `frame` 控制整个场景的外框。默认 street。可在 index.html 后加 `?frame=circle`、`?frame=square` 或 `?frame=rectangle` 暂看不同裁切。size 是可用区域占比，ratio 是矩形宽高比。桌面 x、y 在余白中定位，窄屏随正文居中。
+- `page` 控制主要版面尺寸与间距。组件 CSS 保留无脚本时的默认值。新参数在这里声明，组件用同名 CSS 变量读取。
+- `objects` 描述原稿位置。给现有 `offset` 加上 `academy: [20, -5]` 右移 20、上移 5，把 `scale.academy` 改为 `0.9` 缩小一成。图像以底边中心为锚点。保留原始素材宽高，点击轮廓会随整体变换。图层顺序见 `layers`，地层展开位移见 `expansion`，阅读取景见 `camera`。
+- `node tests/browser.cjs geometry` 在内存中试改总控，检查几何、点击与镜头。原稿对照测试用于核对默认值，有意改构图后会报告差异。
+
 页面布局与插画构图分开维护。普通优化默认保留街区画面、点击范围、人物与植物运动、镜头以及资料原文。改动前先检查 modules.json 的范围与状态。
 
 | 需要调整的内容 | 入口 |
@@ -12,7 +20,7 @@
 | 顶栏、标题、页脚 | modules/navigation、intro、footer |
 | 栏目、锚点、阅读面板和播放控件 | modules/topic-index、reading-panel、playback |
 | 配色、排版和全局样式 | shared/，由 profile.css 导入 |
-| 画布、五层顺序与深度、52 个对象的位置尺寸 | modules/scene/composition/ |
+| 画布、五层顺序与深度、52 个对象的位置尺寸 | modules/scene/composition/canvas.js |
 | 美术定义 | modules/scene 下的 landscape、buildings、vegetation、characters、underground |
 | 坐标以外的运动参数、时钟、人物关节、植物、视差、地层 | modules/scene/motion/ |
 | 取景与过渡 | modules/scene/camera/ |
@@ -27,7 +35,7 @@ ProfileWorld.createScene(viewport, { intro, assetRoot }) 创建实例。容器�
 
 - play、pause、setSpeed 控制街区时间。overview、focus(id)、selectTopic(id)、expandUnderground、collapseUnderground、resize 控制画面。
 - onSelect 回调接收 topic、trigger、updateAddress，onExpand 接收地层展开状态，onClear 通知外部关闭资料。destroy 解除场景事件，停止时钟和补间，移除生成的图层。
-- 按 ID 组合对象。新增建筑时，在 buildings/objects.js 录入美术，在 composition/placement.js 定位。按需添加 interaction/targets.js 的栏目和命中区域，以及 motion/settings.js 的运动配置。保持定义和脚本顺序，避免改变遮挡和键盘顺序。
+- 按 ID 组合对象。新增建筑时，在 buildings/objects.js 录入美术，在 composition/canvas.js 定位。按需添加 interaction/targets.js 的栏目和命中区域，以及 motion/settings.js 的运动配置。保持定义和脚本顺序，避免改变遮挡和键盘顺序。
 - 坐标空间为 1600 × 1120，普通街区和展开地层的取景高度分别为 800、1024。相机和布局的断点分别决定取景与容器。
 
 基础字段为 `id`、`kind`、`x`、`y`、`width`、`height`。图片对象增加 `asset`。交互对象增加 `topic`、`label`。循环运动由 `motion` 描述。可选 `bounds` 描述非矩形地层的阅读区域，`focus` 描述镜头聚焦范围，`expansion` 描述地层展开的位移。

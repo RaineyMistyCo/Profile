@@ -8,14 +8,14 @@
   inset: auto var(--gutter) min(1.8vw, 2rem);
   pointer-events: none;
 }
-.view-controls, .playback-controls { display: flex; align-items: center; gap: .65rem; pointer-events: auto; }
+.view-controls, .playback-controls { display: flex; align-items: center; gap: var(--control-gap, .65rem); pointer-events: auto; }
 .world-toolbar button, .speed select, .sheet-close {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: .55rem;
-  height: 2.65rem;
-  min-width: 2.65rem;
+  height: var(--control-size, 2.65rem);
+  min-width: var(--control-size, 2.65rem);
   background: var(--paper);
   border: 1px solid #34433955;
   border-radius: 2rem;

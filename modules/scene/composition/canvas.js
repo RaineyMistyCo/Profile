@@ -1,5 +1,120 @@
+// Profile 空间总控。改这里，刷新 index.html 即可。坐标向右、向下为正。
+// 版面长度用 CSS 单位，场景使用 SVG 画纸单位。对象的画法和行为由组件负责。
 (World => {
   'use strict';
-  World.size = { width: 1600, height: 1120 };
-  World.viewHeight = { street: 800, expanded: 1024 };
+  const paper = { width: 1600, height: 1120 };
+  const ground = 535;
+  const sky = { x: 1014, y: ground, radius: 492 };
+
+  World.geometry = {
+    paper, ground,
+    viewHeight: { street: 800, expanded: 1024 },
+    // street 保留横幅。circle / square / rectangle 共用同一套取景参数。
+    // x、y 是画框在剩余空白中的位置，0 靠左/上，1 靠右/下。
+    frame: { shape: 'street', x: .8, y: .5, size: .94, ratio: 1.5 },
+    // 聚焦时，目标在视窗里的相对位置。留出阅读面板的空间。
+    camera: { minWidth: 400, minHeight: 300, padding: 60,
+      desktop: { x: .32, y: .5 }, mobile: { x: .5, y: .42 } },
+    // 页面各区块的尺寸与间距。组件通过 var(--名称) 引用。
+    page: {
+      'page-width': '125rem', 'gutter': 'min(5vw, 6.25rem)',
+      'header-height': 'clamp(3.5rem, 8svh, 6rem)', 'nav-gap': 'clamp(1.8rem, 3.1vw, 4rem)',
+      'scene-min-height': '28rem', 'intro-top': 'clamp(1rem, 4.5cqh, 3.5rem)',
+      'intro-left': 'var(--gutter)', 'intro-gap': 'min(2cqh, 1.6rem)',
+      'control-size': '2.65rem', 'control-gap': '.65rem', 'toolbar-bottom': 'min(2.8cqh, 1.8rem)',
+      'index-padding': 'clamp(.55rem, 1.5svh, 1.8rem)', 'index-gap': '.2rem',
+      'footer-padding': 'clamp(.48rem, 1.1svh, 1.3rem)',
+      'sheet-width': 'min(28rem, 44vw)', 'sheet-edge': '1rem',
+      'sheet-padding': 'clamp(1.35rem, 2.5vw, 2.25rem)', 'sheet-radius': '.65rem',
+      'phone-height': 'min(60vw, 22rem)', 'phone-expanded': 'min(76.8vw, 28.16rem)',
+      'phone-control': '2.5rem', 'phone-gap': '.38rem', 'phone-sheet': '56svh'
+    },
+    // 从远至近的绘制顺序。depth 决定视差幅度。
+    layers: [
+      { id: 'landscape', depth: .2 }, { id: 'underground', depth: .4 },
+      { id: 'buildings', depth: .65 }, { id: 'vegetation', depth: 1 }, { id: 'community', depth: .85 }
+    ],
+    // 在原稿基础上整体缩放一个对象，连同点击轮廓与镜头。未列出的默认为 1。
+    scale: { academy: 1, atelier: 1, library: 1, 'tree-west': 1 },
+    // 微调任何对象，例如 academy: [20, -5] 表示右移 20、上移 5。
+    offset: {},
+    // 人物轨迹两端在画纸以外的距离。
+    travel: { walker: 70, cyclist: 120, right: 80 },
+    expansion: { habitat: 52, 'amber-stratum': 34, 'skills-stratum': 107, 'growth-stratum': 92 }
+  };
+
+  // standing(左边距, 底边相对地面的偏移, 原宽, 原高, 水平翻转)
+  // 原宽高与手绘轮廓配套。调整成品尺寸用上面的 scale，可保留脚底位置。
+  const standing = (x, foot, width, height, mirror) => ({
+    x, y: ground + foot - height, width, height, ...(mirror === undefined ? {} : { mirror })
+  });
+  const delta = ground - 535; // 原画路径的地面基线
+  const path = (x = 0, y = 0) => ({ x, y: y + delta });
+  const stratum = (x, y, width, height) => ({
+    ...path(), bounds: { x, y: y + delta, width, height }
+  });
+
+  // 树、芦苇使用各自原画的宽高比，只需给出高度。
+  const tree = (x, foot, height, mirror) => standing(x, foot, height * .8, height, mirror);
+  const reeds = (x, foot, height, mirror) => standing(x, foot, height * (2/3), height, mirror);
+
+  World.geometry.objects = {
+    'sky-disc': sky,
+    sun: { x: sky.x - 199, y: sky.y - 324, radius: 74 },
+    'cloud-west': path(), 'cloud-east': path(), swifts: path(953, 205),
+    haze: path(), ridge: path(),
+    'far-trees': { ...path(314, 384), width: 866, height: 433 },
+    promenade: { x: -200, y: ground, width: paper.width + 400, height: 8 },
+
+    // 地下。stratum 的四个值定义原画中的阅读区域。
+    earth: path(),
+    habitat: { ...path(447, 593), width: 706, height: 353 },
+    'amber-stratum': stratum(445, 555, 575, 120),
+    'skills-stratum': stratum(10, 569, 650, 130),
+    'growth-stratum': stratum(964, 580, 636, 135),
+
+    // 建筑
+    'academy': standing(24, 20, 408, 272),
+    'library': standing(1198, 36, 272, 320),
+    'atelier': standing(1073, 20, 216, 432),
+
+    // 植被与草丛
+    'tree-edge': tree(-82, 8, 227, true),
+    'reeds-west': reeds(70, 6, 132, false),
+    'garden': tree(400, 6, 146, true),
+    'tree-west': tree(283, 7, 210, false),
+    'tree-east': tree(970, 6, 163, true),
+    'tree-small': tree(1362, 6, 168, false),
+    'reeds-edge': reeds(1413, 9, 319, false),
+    'grass-left': reeds(-14, 5, 116, true),
+    'grass-center': reeds(497, 5, 111, false),
+    'grass-atelier': reeds(1054, 7, 211, true),
+    'grass-library': reeds(1328, 5, 105, false),
+    'grass-edge': reeds(1530, 6, 171, true),
+    'tuft-0': reeds(102, 4, 40, true),
+    'tuft-1': reeds(151, 4, 69, false),
+    'tuft-2': reeds(287, 4, 46, true),
+    'tuft-3': reeds(343, 4, 75, false),
+    'tuft-4': reeds(401, 4, 52, true),
+    'tuft-5': reeds(465, 5, 81, false),
+    'tuft-6': reeds(560, 4, 58, true),
+    'tuft-7': reeds(603, 5, 87, false),
+    'tuft-8': reeds(910, 4, 64, true),
+    'tuft-9': reeds(964, 4, 41, false),
+    'tuft-10': reeds(1017, 4, 70, true),
+    'tuft-11': reeds(1075, 4, 47, false),
+    'tuft-12': reeds(1132, 5, 76, true),
+    'tuft-13': reeds(1215, 4, 53, false),
+    'tuft-14': reeds(1282, 5, 82, true),
+    'tuft-15': reeds(1312, 4, 59, false),
+    'tuft-16': reeds(1394, 5, 88, true),
+    'tuft-17': reeds(1452, 4, 65, false),
+
+    // 人物的 x 是相对行走轨迹的偏移
+    'walker-biography': standing(0, 3, 32, 78),
+    'cyclist-community': standing(0, 4, 92, 83),
+    'walker-east': standing(0, 3, 31, 77, true),
+    'walker-friend': standing(0, 3, 28, 72, true),
+    'cyclist-west': standing(0, 3, 76, 70, true),
+  };
 })(window.ProfileWorld);

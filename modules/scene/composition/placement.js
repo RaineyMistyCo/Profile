@@ -1,57 +1,39 @@
 (World => {
   'use strict';
-  World.placement = {
-    "sky-disc": {"x":1014,"y":535,"radius":492},
-    "sun": {"x":815,"y":211,"radius":74},
-    "cloud-west": {"x":0,"y":0},
-    "cloud-east": {"x":0,"y":0},
-    "swifts": {"x":953,"y":205},
-    "haze": {"x":0,"y":0},
-    "ridge": {"x":0,"y":0},
-    "far-trees": {"x":314,"y":384,"width":866,"height":433},
-    "promenade": {"x":-200,"y":535,"width":2000,"height":8},
-    "earth": {"x":0,"y":0},
-    "habitat": {"x":447,"y":593,"width":706,"height":353,"focus":{"x":447,"y":593,"width":706,"height":353}},
-    "amber-stratum": {"x":0,"y":0,"bounds":{"x":445,"y":555,"width":575,"height":120}},
-    "skills-stratum": {"x":0,"y":0,"bounds":{"x":10,"y":569,"width":650,"height":130}},
-    "growth-stratum": {"x":0,"y":0,"bounds":{"x":964,"y":580,"width":636,"height":135}},
-    "academy": {"x":24,"y":283,"width":408,"height":272},
-    "library": {"x":1198,"y":251,"width":272,"height":320},
-    "atelier": {"x":1073,"y":123,"width":216,"height":432},
-    "tree-edge": {"x":-82,"y":316,"width":181.60000000000002,"height":227,"mirror":true},
-    "reeds-west": {"x":70,"y":409,"width":88,"height":132,"mirror":false},
-    "garden": {"x":400,"y":395,"width":116.80000000000001,"height":146,"mirror":true},
-    "tree-west": {"x":283,"y":332,"width":168,"height":210,"mirror":false},
-    "tree-east": {"x":970,"y":378,"width":130.4,"height":163,"mirror":true},
-    "tree-small": {"x":1362,"y":373,"width":134.4,"height":168,"mirror":false},
-    "reeds-edge": {"x":1413,"y":225,"width":212.66666666666666,"height":319,"mirror":false},
-    "grass-left": {"x":-14,"y":424,"width":77.33333333333333,"height":116,"mirror":true},
-    "grass-center": {"x":497,"y":429,"width":74,"height":111,"mirror":false},
-    "grass-atelier": {"x":1054,"y":331,"width":140.66666666666666,"height":211,"mirror":true},
-    "grass-library": {"x":1328,"y":435,"width":70,"height":105,"mirror":false},
-    "grass-edge": {"x":1530,"y":370,"width":114,"height":171,"mirror":true},
-    "tuft-0": {"x":102,"y":499,"width":26.666666666666664,"height":40,"mirror":true},
-    "tuft-1": {"x":151,"y":470,"width":46,"height":69,"mirror":false},
-    "tuft-2": {"x":287,"y":493,"width":30.666666666666664,"height":46,"mirror":true},
-    "tuft-3": {"x":343,"y":464,"width":50,"height":75,"mirror":false},
-    "tuft-4": {"x":401,"y":487,"width":34.666666666666664,"height":52,"mirror":true},
-    "tuft-5": {"x":465,"y":459,"width":54,"height":81,"mirror":false},
-    "tuft-6": {"x":560,"y":481,"width":38.666666666666664,"height":58,"mirror":true},
-    "tuft-7": {"x":603,"y":453,"width":58,"height":87,"mirror":false},
-    "tuft-8": {"x":910,"y":475,"width":42.666666666666664,"height":64,"mirror":true},
-    "tuft-9": {"x":964,"y":498,"width":27.333333333333332,"height":41,"mirror":false},
-    "tuft-10": {"x":1017,"y":469,"width":46.666666666666664,"height":70,"mirror":true},
-    "tuft-11": {"x":1075,"y":492,"width":31.333333333333332,"height":47,"mirror":false},
-    "tuft-12": {"x":1132,"y":464,"width":50.666666666666664,"height":76,"mirror":true},
-    "tuft-13": {"x":1215,"y":486,"width":35.33333333333333,"height":53,"mirror":false},
-    "tuft-14": {"x":1282,"y":458,"width":54.666666666666664,"height":82,"mirror":true},
-    "tuft-15": {"x":1312,"y":480,"width":39.33333333333333,"height":59,"mirror":false},
-    "tuft-16": {"x":1394,"y":452,"width":58.666666666666664,"height":88,"mirror":true},
-    "tuft-17": {"x":1452,"y":474,"width":43.33333333333333,"height":65,"mirror":false},
-    "walker-biography": {"x":0,"y":460,"width":32,"height":78},
-    "cyclist-community": {"x":0,"y":456,"width":92,"height":83},
-    "walker-east": {"x":0,"y":461,"width":31,"height":77,"mirror":true},
-    "walker-friend": {"x":0,"y":466,"width":28,"height":72,"mirror":true},
-    "cyclist-west": {"x":0,"y":468,"width":76,"height":70,"mirror":true}
-  };
+  const { objects, scale, expansion, offset } = World.geometry;
+  for (const id of [...Object.keys(scale), ...Object.keys(expansion), ...Object.keys(offset)]) {
+    if (!objects[id]) throw Error('Unknown geometry object: ' + id);
+  }
+  World.placement = {};
+  for (const [id, source] of Object.entries(objects)) {
+    const item = { ...source };
+    if (source.bounds) item.bounds = { ...source.bounds };
+    if (id === 'habitat') item.focus = { ...source };
+    const factor = scale[id] ?? 1;
+    if (factor !== 1) {
+      if (!Number.isFinite(factor) || factor <= 0) throw Error('Invalid scale: ' + id);
+      // Keep the bottom of an image on the street. Paths use their reading box.
+      const box = item.bounds || item;
+      const anchorX = box.x + (box.width || 0) / 2;
+      const anchorY = box.y + (box.height || 0);
+      item.x = anchorX + (item.x - anchorX) * factor;
+      item.y = anchorY + (item.y - anchorY) * factor;
+      const bounds = item.focus || item.bounds;
+      if (bounds) {
+        bounds.x = anchorX + (bounds.x - anchorX) * factor;
+        bounds.y = anchorY + (bounds.y - anchorY) * factor;
+        bounds.width *= factor;
+        bounds.height *= factor;
+      }
+    }
+    if (id in offset) {
+      const [dx, dy] = offset[id];
+      if (![dx, dy].every(Number.isFinite)) throw Error('Invalid offset: ' + id);
+      for (const box of [item, item.focus, item.bounds]) {
+        if (box) { box.x += dx; box.y += dy; }
+      }
+    }
+    if (id in expansion) item.expansion = expansion[id];
+    World.placement[id] = item;
+  }
 })(window.ProfileWorld);

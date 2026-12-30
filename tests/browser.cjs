@@ -26,6 +26,47 @@ function load(file) {
       return route.fulfill({contentType:type,body:load(file)});
     });
     page.setDefaultTimeout(3500);
+    if (mode === 'geometry') {
+      // Change the master in memory only. Exercise the production renderer.
+      const master = 'modules/scene/composition/canvas.js';
+      cache.set(master, load(master).toString()
+        .replace('const ground = 535', 'const ground = 515')
+        .replace('scale: { academy: 1,', 'scale: { academy: .75,')
+        .replace('offset: {}', 'offset: { academy: [100, 0] }')
+        .replace("'gutter': 'min(5vw, 6.25rem)'", "'gutter': '32px'"));
+      await page.setViewportSize({width:1440, height:900});
+      await page.goto(url);
+      assert.equal(await page.locator('.site-header').evaluate(el=>getComputedStyle(el).paddingLeft),'32px');
+      const academy = page.locator('[data-scene-object="academy"]');
+      assert.equal(await academy.getAttribute('transform'),'translate(175 331)');
+      assert.equal(await page.locator('#street rect').getAttribute('height'),'918');
+      const hit = academy.locator('.scene-hit');
+      const scale = await hit.evaluate(el=>el.getCTM().a / el.ownerSVGElement.getCTM().a);
+      assert(Math.abs(scale - .75) < .001);
+      const point = await hit.evaluate(el=>{
+        const p = new DOMPoint(120, 120).matrixTransform(el.getScreenCTM());
+        return [p.x, p.y];
+      });
+      await page.mouse.click(...point);
+      await page.waitForSelector('[data-profile-sheet]:visible');
+      assert.equal(new URL(page.url()).hash, '#education');
+      const [x,,width] = (await page.locator('[data-world-svg]').getAttribute('viewBox')).split(' ').map(Number);
+      assert(Math.abs(x + width * .32 - 328) < .01);
+      for (const size of [{width:1440,height:900},{width:390,height:844}]) {
+        await page.setViewportSize(size);
+        for (const shape of ['circle','square','rectangle']) {
+          await page.goto(url+'?frame='+shape);
+          const frame = page.locator('[data-world-viewport]');
+          const box = await frame.boundingBox();
+          assert(Math.abs(box.width / box.height - (shape==='rectangle' ? 1.5 : 1)) < .001);
+          assert.equal(await frame.evaluate(el=>getComputedStyle(el).borderRadius==='50%'),shape==='circle');
+          assert(box.x >= 0 && box.x + box.width <= size.width + 1);
+        }
+      }
+      assert.deepEqual(errors,[]);
+      console.log('Geometry, camera, hit testing and responsive frames passed');
+      return;
+    }
     async function sample(name) {
       await page.waitForTimeout(480);
       // Flush dirty raster tiles after ticking a frozen timeline.

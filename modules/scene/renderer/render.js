@@ -3,6 +3,16 @@
     const n = World.node;
     const defs = n('defs');
     defs.innerHTML = World.materials + World.masks;
+    const { ground, objects: layout, scale } = World.geometry;
+    const street = defs.querySelector('#street rect');
+    street.setAttribute('height', ground + 403);
+    street.setAttribute('width', layout.promenade.width);
+    const sky = defs.querySelector('#above-ground rect');
+    const r = layout['sky-disc'].radius;
+    const w = Math.max(550, r), h = Math.max(540, r);
+    for (const [key, value] of Object.entries({ x: -w, y: -h, width: 2*w, height: h })) {
+      sky.setAttribute(key, value);
+    }
     svg.append(defs);
     const layers = new Map();
     World.layers.forEach(layer => { const group = n('g', { 'data-scene-layer': layer.id }); svg.append(group); layers.set(layer.id, group); });
@@ -46,6 +56,13 @@
         if (clipWindow) motion.append(n('use', { class: 'scene-focus', href: '#wetland-outline' }));
         else if (outline) motion.append(n('path', { class: 'scene-focus', d: outline }));
         else motion.append(n('rect', { class: 'scene-focus', ...box, rx: 5 }));
+      }
+      // Apply a single transform to art, hit area and focus outline, inside the motion layer.
+      const factor = scale[definition.id] ?? 1;
+      if (factor !== 1) {
+        const group = n('g', { transform: `scale(${factor})` });
+        group.append(...motion.childNodes);
+        motion.append(group);
       }
       outer.append(motion);
       layers.get(definition.layer).append(outer);

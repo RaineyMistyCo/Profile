@@ -8,7 +8,7 @@
 .brand { display: flex; align-items: center; gap: .21em; justify-self: start; font: 600 1.43rem/1 var(--serif); letter-spacing: -.045em; text-decoration: none; white-space: nowrap; }
 .brand img { margin-right: .24em; }
 .brand span { font-weight: 400; font-style: italic; }
-.estate-nav { display: flex; gap: clamp(1.8rem, 3.1vw, 4rem); font-size: .96rem; font-weight: 500; }
+.estate-nav { display: flex; gap: var(--nav-gap, clamp(1.8rem, 3.1vw, 4rem)); font-size: .96rem; font-weight: 500; }
 .estate-nav a { text-decoration: none; padding-block: .55rem; position: relative; }
 .estate-nav a[aria-current] { color: var(--rust); }
 .estate-nav a[aria-current]::after { content: ""; position: absolute; inset: auto 0 .15rem; border-bottom: 2px solid; }
