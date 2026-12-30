@@ -10,7 +10,7 @@ window.EyePlates = (() => {
   const ridge = (name,baseline) =>
     svg(`0 ${baseline-887} 1774 887`,image(name,1774,887),'xMidYMax meet',name);
   const volcano = ()=>ridge('volcano',846);
-  const woods = ()=>svg('0 -370 2021 1010',image('cedars',2021,778),'xMidYMax meet','woods');
+  const woods = ()=>svg('0 -227 1983 991.5',image('grove',1983,793),'xMidYMax meet','woods');
   const rocks = dry=>dry ? svg('0 274 2172 222',image('scree',2172,724),'none') :
     svg('0 372 2172 240',image('basalt',2172,724),'none');
   const skyline = ()=>ridge('town',873);
@@ -55,9 +55,9 @@ window.EyePlates = (() => {
   function portrait(id){
     const crops={
       land:['558 194 654 654','volcano',1774,887],
-      vines:['332 20 640 640','cedars',2021,778],
+      vines:['235 -15 790 790','grove',1983,793],
       house:['-8 52 775 775','town',1774,887],
-      whale:['378 -248 1332 1332','whale',1881,836]
+      whale:['62 -450 1780 1780','whale',1881,836]
     };
     const [box,name,w,h]=crops[id];
     return svg(box,image(name,w,h));

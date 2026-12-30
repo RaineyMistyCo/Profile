@@ -7,18 +7,19 @@ main, main > section { position:absolute; inset:0; overflow:hidden }
 .eye img { position:absolute; pointer-events:none }
 .eye button { position:absolute; transform:translate(-50%,-50%); border-radius:50%; min-width:36px; min-height:36px }
 .imprint { position:absolute; inset:0; pointer-events:none }
-.imprint.turning { will-change:transform,opacity }
-.imprint .cog-turn { clip-path:circle(53px at 1162px 695px); transform-origin:1162px 695px; transition:rotate 1.4s }
-.imprint :is(.sunbeams,.moonshine,.embers,.breath) { opacity:0; transition:opacity .35s }
-.imprint .breath { opacity:.7 }
+.imprint .cog-turn { transform-origin:1162px 695px; animation:revolve 6s linear infinite paused }
+.imprint :is(.sunbeams,.moonlight,.embers,.breath) { opacity:0; transition:opacity .35s }
+.imprint .drifter { animation:levitate 3.4s ease-in-out infinite paused }
+@keyframes levitate { 25% { translate:3px -9px } 75% { translate:-2px 5px } }
 .imprint .embers circle,.imprint .breath circle { animation:rise 3.6s var(--lag) linear infinite }
 .imprint .sunbeams { transform-origin:990px 194px; animation:revolve 32s linear infinite }
 .eye:has([data-go=sun]:is(:hover,:focus-visible)) .sunbeams,
-.eye:has([data-go=moon]:is(:hover,:focus-visible)) .moonshine,
+.eye:has([data-go=moon]:is(:hover,:focus-visible)) .moonlight,
 .eye:has([data-go=whale]:is(:hover,:focus-visible)) .breath,
 .eye:has([data-go=land]:is(:hover,:focus-visible)) .embers { opacity:1 }
 .eye:has([data-go=whale]:is(:hover,:focus-visible)) .breath circle { animation-duration:1.7s }
-.eye:has([data-go=strata]:is(:hover,:focus-visible)) .cog-turn { rotate:110deg }
+.eye:has([data-go=strata]:is(:hover,:focus-visible)) .cog-turn,
+.eye:has([data-go=whale]:is(:hover,:focus-visible)) .drifter { animation-play-state:running }
 .imprint .journey { transition:translate 1.25s }
 .eye:has([data-go=ride]:is(:hover,:focus-visible)) .journey { translate:31px -1px }
 .eye:has([data-go=ride]:is(:hover,:focus-visible)) .spokes { animation:revolve 1.1s linear infinite }
@@ -47,11 +48,11 @@ main svg:where(:not(svg svg)) { display:block; width:100%; height:100%; overflow
 .ridge { width:var(--span); aspect-ratio:2; position:absolute; left:50%; bottom:100%; transform:translateX(-50%) }
 .outcrop { position:absolute; left:-50%; width:200%; height:80%; overflow:hidden; z-index:2 }
 .strip::after { content:""; position:absolute; width:100%; top:-1px; border-top:2px solid #36251d; z-index:3; pointer-events:none }
-.outcrop { background:#a64420 url(../../assets/etchings/strata.webp) center/100% 100% }
-.outcrop canvas { display:block; width:102.5%; margin-left:-1.25%; height:100% }
-.strip:not(.printed) .outcrop { background:#a64420 url(../../assets/etchings/strata.webp) center/100% 100% }
-.outcrop .winding { top:42%; left:63%; clip-path:polygon(0 0,100% 0,100% 68%,78% 76%,55% 80%,32% 90%,0 96%) }
+.outcrop::before { content:""; position:absolute; inset:0; background:#a8431b url(../../assets/etchings/folds.webp) center / cover }
+.coast:nth-child(3) .outcrop::before { scale:-1 1 }
+.outcrop .winding { top:42%; left:63%; clip-path:polygon(0 0,100% 0,100% 66%,91% 68%,85% 71%,80% 72%,71% 77%,59% 79%,49% 81%,39% 85%,34% 89%,26% 91%,20% 94%,0 96%) }
 .coast:nth-child(3) .winding { left:38%; top:49% }
+.caravan { position:absolute; left:42%; top:60%; width:20%; height:17%; cursor:pointer }
 .gate { position:absolute; bottom:0; left:12%; width:76%; height:55% }
 .land .ridge .dunes { clip-path:polygon(0 100%,0 83%,4% 71%,7% 64%,11% 55%,15% 43%,19% 35%,25% 18%,91% 3%,96% 65%,100% 76%,100% 100%) }
 /* 每道近岩完整跨过两地之间的接缝，轮廓不在画幅边界截断。 */
@@ -85,7 +86,7 @@ main svg:where(:not(svg svg)) { display:block; width:100%; height:100%; overflow
 .panes [data-print] { background:#fff9ee }
 .panes [data-print=whale] { background:#003662 url(../../assets/etchings/depths.webp) 43% center/auto 100% }
 .panes [data-print=whale] svg { width:158%; margin-left:-54% }
-.panes [data-print=vines] { background:#fbefd2 url(../../assets/etchings/cedars.webp) 50% 128%/320% auto no-repeat }
+.panes [data-print=vines] { background:#fbefd2 url(../../assets/etchings/grove.webp) 50% 128%/320% auto no-repeat }
 .panes [data-print=vines] svg { width:220%; margin-left:-60%; height:56%; position:absolute; top:0 }
 .panes [data-print=desert] svg { width:290%; margin-left:-110% }
 .panes [data-print=eye] svg { translate:0 7% }

@@ -25,7 +25,7 @@ window.Cycles = (() => {
   function miniature(id){
     const mask='inset-'+inset++;
     const detail=['vines','house','land','whale'].includes(id);
-    const image=detail?art.portrait(id):id==='ride'?EyeRider.drawing():art.sky(id==='moon');
+    const image=detail?art.portrait(id):id==='ride'?EyeRider.drawing():id==='clock'?art.gear():art.sky(id==='moon');
     const size=detail?43:35;
     return dot(0,0,22,id==='whale'?'#003b63':'#fff5de','#7d4520')+
       `<defs><clipPath id="${mask}"><circle r="21.5"/></clipPath></defs>
@@ -134,45 +134,29 @@ window.Cycles = (() => {
     </div>`;
   }
   function viaduct(){
-    // 两侧各留半根桥墩，重复铺设后仍是一整排连续的券拱。
-    // 用拱券的外轮廓截断石缝，暗面用密排斜线刻出。
-    const courses=many(10,j=>{
-      const y=21+j*10;
-      const end=100-Math.sqrt(99**2-(119-y)**2);
-      return `M0 ${y}H${end} M200 ${y}H${200-end}`+
-        many(Math.floor(end/18),k=>`M${k*18+6+8*(j%2)} ${y}v-9 M${200-k*18-6-8*(j%2)} ${y}v-9`);
-    });
-    const arch=`<path fill="#f8e8cc" stroke="#302820" stroke-width="2" d="M-1 0H201V230H186V119a86 86 0 0 0 -172 0V230H-1Z"/>
-      <path d="${courses}" stroke="#935e39" stroke-width="1.2" fill="none"/>
-      <path fill="#4a382e" d="M14 230V119a86 86 0 0 1 172 0a77 80 0 0 0 -154 0V230Z"/>
-      <path stroke="#c58951" stroke-width="1.2" d="${many(16,i=>`M16 ${119+7*i}l14 6`)}"/>
-      <path d="M0 15H200M0 116H18M182 116H200" stroke="#7e492c" stroke-width="4"/>
-      <path d="M0 4H200" stroke="#b4794e" stroke-dasharray="17 1" stroke-width="4"/>
-      <path d="M10 119a90 90 0 0 1 180 0" stroke="#ce915d" stroke-width="9" fill="none"/>
-      <path d="M5 230V119a95 95 0 0 1 190 0V230 M1 230V119a99 99 0 0 1 198 0V230 M0 7H200M0 14H200" fill="none" stroke="#352b25" stroke-width="1.7"/>
-      <path stroke="#614e3f" stroke-width="5" stroke-dasharray="1 2" d="M0 10H200"/>
-      <path fill="none" stroke="#463831" stroke-width="1.4" d="${many(9,j=>`M0 ${121+j*13}H14 M186 ${121+j*13}H200`)}"/>
-      <path stroke="#38332d" stroke-width="12" stroke-dasharray="1 3" d="M9 122v110 M192 122v110"/>
-      <path fill="#ffefda" stroke="#2e251d" d="M0 113h17v9H0 M200 113h-17v9h17"/>
-      <g transform="translate(100 119)" stroke="#362c22" stroke-width="1.2">
-        ${many(40,j=>`<path transform="rotate(${j*4.5-90})" d="M0 -85L1 -79" stroke="#e6ab73"/>`)}
-        ${many(32,j=>`<path transform="rotate(${j*5.625-90})" d="M0 -86v-10m-2 2v6"/>`)}
-        <path d="M-8 -102H8L5 -84H-5Z" fill="#f6d4a0"/>
-      </g>`;
-    return svg('0 0 800 230',many(4,i=>`<g transform="translate(${i*200} 0)">${arch}</g>`),'none');
+    // 窄桥的拱脚消失在星空里。每个拱心垂一颗星，随近景经过。
+    const arch=`<path fill="#ffe7bb" stroke="#382b27" stroke-width="2" d="M0 0H200V188H194V111a94 94 0 0 0-188 0V188H0Z"/>
+      <path fill="#553828" d="M6 188V111a94 94 0 0 1 188 0a90 92 0 0 0-180 0V188Z"/>
+      <path fill="none" stroke="#67432b" stroke-width="1.4" d="M2 188V111a98 98 0 0 1 196 0V188M0 5H200M0 10H200"/>
+      <path stroke="#a96932" stroke-width="3" stroke-dasharray="1 3" d="M0 7H200"/>
+      <path stroke="#70482d" fill="none" d="${many(9,j=>`M0 ${18+j*9}h${Math.max(2,100-Math.sqrt(98**2-(93-j*9)**2))}`)}"/>
+      <g transform="translate(100 111)" stroke="#513425">
+        ${many(48,i=>`<path transform="rotate(${i*3.75-90})" d="M0 -98v6m2 -2v2"/>`)}
+        <path fill="#dc923e" d="M-5 -100H5L3 -88H-3Z"/>
+      </g>
+      <path d="M100 23V53" stroke="#be853e" stroke-width=".9"/>
+      ${star(100,56,5,'#db963d')}`;
+    return svg('0 0 800 188',many(4,i=>`<g transform="translate(${i*200} 0)">${arch}</g>`),'none');
   }
   function ride(){
     const length=plan.terrain.length;
     const panorama=[art.volcano(),art.woods(),art.dunes(false),art.skyline()];
-    return art.orbits()+`<div class="dusk">${stars(80)}</div>
+    return `<div class="dusk"></div>${art.orbits()}${stars(150)}
       <div class="heavens">${door('sun','east',art.sky(false))}${door('moon','west',art.sky(true))}</div>
-      <div class="ranges">${art.hills().repeat(2)}</div>
       <div class="views">${many(length,i=>`<div class="coast">
         <button class="ridge" data-view="${i}" aria-label="停在${plan.terrain[i]}">${panorama[i]}</button>
-        <div class="bluffs">${art.rocks(i===1||i===2)}</div>
       </div>`)}</div>
       <div class="viaduct">${viaduct().repeat(4)}</div>
-      <div class="river"></div>
       <button class="cyclist" aria-label="骑回圆中" data-go="eye">${EyeRider.drawing(false)}</button>
       ${door('whale','diver',art.whale(true))}`;
   }
@@ -324,11 +308,10 @@ window.Cycles = (() => {
       const distance=miles*span()*1.65;
       frame.style.setProperty('--distance',-((distance%width+width)%width)+'px');
       pedal(distance,bikeWidth);
-      frame.style.setProperty('--range',(-100*((miles*.18%1+1)%1))+'%');
       stops.forEach((stop,i)=>{
         const d=i-miles+stops.length*Math.round((miles-i)/stops.length);
-        stop.style.left=d*100+'%';
-        stop.inert=Math.abs(d)>1.25;
+        stop.style.transform='translateX('+d*100+'%)';
+        stop.inert=Math.abs(d)>.72;
       });
     }
     function tick(t){

@@ -4,8 +4,8 @@
 @import url("./layout/layout.css");
 @import url("./modules/navigation/navigation.css");
 @import url("./layout/responsive.css");
-@import url("./modules/eye/eye.css?v=0b98c1ee24");
-@import url("./modules/eye/cycles.css?v=90eb24d120");
+@import url("./modules/eye/eye.css?v=8e67baa825");
+@import url("./modules/eye/cycles.css?v=1435e66b5f");
 @import url("./map/reader.css");
 
 body {

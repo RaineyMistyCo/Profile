@@ -19,28 +19,6 @@
   let frame, size, drag;
   const state = () => stack.at(-1).data;
   const clamp = ProfileWorld.clamp;
-  // 让同一张画的几圈绕共同的轴心合拢。按钮留在原位，入场时就可以点。
-  function assemble(section){
-    if(reduce.matches)return;
-    const print=section.querySelector('.imprint');
-    const layers=[[-46,0,26],[68,25.9,43],[-92,42.9,72]];
-    const pieces=layers.map(([,inner,outer])=>{
-      const piece=print.cloneNode(true);
-      piece.classList.add('turning');
-      piece.style.maskImage=`radial-gradient(circle closest-side, transparent ${inner*2}%, black ${inner*2}% ${outer*2}%, transparent ${outer*2}%)`;
-      print.before(piece);
-      return piece;
-    });
-    print.style.visibility='hidden';
-    const motions=pieces.map((piece,i)=>animate(piece,
-      {rotate:layers[i][0]+'deg',scale:String(.81+i*.07),opacity:0},
-      {rotate:'0deg',scale:'1',opacity:1},800+i*185));
-    motions.forEach(a=>a.effect.updateTiming({fill:'forwards'}));
-    Promise.allSettled(motions.map(a=>a.finished)).then(()=>{
-      print.style.visibility='';
-      pieces.forEach(piece=>piece.remove());
-    });
-  }
   function eye() {
     const [w,h,x,y,d] = plan.eye.source;
     return `<div class="eye"><div class="imprint"><img alt="" src="assets/atlas/eye.png" style="width:${100*w/d}%;left:${50-100*x/d}%;top:${50-100*y/d}%">
@@ -48,14 +26,43 @@
         <path fill="#fff5e8" d="M828 508L829 498L841 484L851 483L860 501L860 507.5Z"/>
         <g class="journey"><svg x="826" y="476" width="37" height="32.2">${EyeRider.drawing()}</svg></g>
         <g class="embers">${motes(1121,365,7,'#c33e12')}</g>
-        <g class="breath">${motes(876,618,5,'#f9f2d7')}</g>
         <g class="sunbeams" transform="translate(990 194)" stroke="#bf5811">
           ${Array.from({length:36},(_,i)=>`<path transform="rotate(${10*i})" d="M0 -56v-${i%3?5:13}"/>`).join('')}
         </g>
-        <path class="moonshine" fill="#f6cb82" d="M1126 177A21 21 0 1 0 1144 209A19 19 0 0 1 1126 177Z"/>
-        <svg x="1108" y="641" width="108" height="108" viewBox="1108 641 108 108">
-          <image class="cog-turn" width="1585" height="992" href="assets/atlas/eye.png"/>
-        </svg>
+        <g class="moonlight" fill="#895827">
+          <path d="M1150 167l2 7 6 2-6 2-2 7-2-7-6-2 6-2Z M1100 211l1 4 4 1-4 1-1 4-1-4-4-1 4-1Z"/>
+          <circle cx="1142" cy="195" r="1.8"/>
+        </g>
+        <defs>
+          <clipPath id="deep-current">
+            <path d="M744 616Q810 611 866 615L866 632L835 644L821 658L805 657L808 646Q765 642 744 628"/>
+          </clipPath>
+          <clipPath id="surface-bubbles">
+            <path d="M869 629L874 600L883 595L895 596L896 611L883 626Z"/>
+          </clipPath>
+          <clipPath id="swimming">
+            <path d="M748 622L761 622L768 618L778 623L806 623L839 621Q865 615 865 624L861 628L842 638L831 641Q826 654 808 655L814 644Q787 641 769 630Q758 630 748 623"/>
+          </clipPath>
+          <clipPath id="rock-opening">
+            <path d="M1092 623H1232V708Q1214 717 1195 726Q1180 729 1162 727Q1136 725 1123 735L1092 751Z"/>
+          </clipPath>
+        </defs>
+        <g clip-path="url(#deep-current)">
+          <svg x="741" y="608" width="128" height="54" viewBox="741 595 128 22" preserveAspectRatio="none">
+            <image width="1585" height="992" href="assets/atlas/eye.png"/>
+          </svg>
+        </g>
+        <g clip-path="url(#surface-bubbles)">
+          <image x="-24" width="1585" height="992" href="assets/atlas/eye.png"/>
+        </g>
+        <g class="drifter">
+          <image clip-path="url(#swimming)" width="1585" height="992" href="assets/atlas/eye.png"/>
+        </g>
+        <g class="breath">${motes(876,618,5,'#f9f2d7')}</g>
+        <g clip-path="url(#rock-opening)">
+          <circle cx="1162" cy="695" r="64" fill="#361c18"/>
+          <g class="cog-turn"><svg x="1097" y="630" width="130" height="130">${art.gear()}</svg></g>
+        </g>
       </svg></div>`+
       Object.entries(plan.eye.doors).map(([id,[title,x,y,w,h]])=>
         `<button data-go="${id}" aria-label="${title}" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%"></button>`).join('')+'</div><div class="chart"></div><div class="messenger"></div>';
@@ -70,42 +77,14 @@
       `<button aria-label="${label}" data-window="${id}" data-print="${id}">${viewThrough(id)}</button>`:
       `<i data-print="${id}">${viewThrough(id)}</i>`).join('')+'</div>';
   }
-  // 地层沿长卷铺两次，交界处逐渐放平横向采样，再让同一条起伏线穿过去。
-  // 只在画稿加载后绘一次，拖动时整层平移，不逐帧重绘。
-  function paintStrata(section){
-    const source=new Image();
-    source.onload=()=>{
-      if(!section.isConnected)return;
-      const {naturalWidth:w,naturalHeight:h}=source;
-      section.querySelectorAll('.outcrop canvas').forEach((canvas,i)=>{
-        const ctx=canvas.getContext('2d');
-        // 两端各多画 1.25%，消除非整数缩放时的细线。
-        const width=1920, bleed=24;
-        canvas.width=width+2*bleed;
-        const height=canvas.height=880;
-        const edge=t=>t<.12 ? t*t/.24 : t-.06;
-        const project=t=>(t<.5?edge(t):.88-edge(1-t))/.88;
-        for(let col=-bleed;col<width+bleed;col++){
-          const t=(col+.5)/width;
-          const u=project(t);
-          const sx=(.12+.8*(i?1-u:u))*w-.5;
-          const angle=Math.PI*(i+t);
-          const wave=.056*Math.sin(3*angle)+.027*Math.sin(8*angle);
-          ctx.drawImage(source,sx,(.09+wave)*h,1,.82*h,col+bleed,0,1,height);
-        }
-      });
-      section.querySelector('.strip').classList.add('printed');
-    };
-    source.src='assets/etchings/strata.webp';
-  }
   function land(){
     const scenes = [
       art.volcano()+'<button class="crater" data-go="clock" aria-label="探入火山口"></button>',
       art.woods()+'<button class="gate" data-go="vines" aria-label="进入森林"></button>',
-      art.dunes()+'<button class="dune-sun" data-go="sun" aria-label="转动太阳"></button>',
+      art.dunes()+'<button class="caravan" data-go="ride" aria-label="跟随驼队走上长桥"></button><button class="dune-sun" data-go="sun" aria-label="转动太阳"></button>',
       art.skyline()+'<button class="tower" data-go="house" aria-label="打开楼房">'+panes(false)+'</button>'
     ];
-    const ground=`<div class="outcrop"><canvas aria-hidden="true"></canvas><button class="winding" data-go="clock" aria-label="地下齿轮">${art.gear()}</button></div>`;
+    const ground=`<div class="outcrop"><button class="winding" data-go="clock" aria-label="地下齿轮">${art.gear()}</button></div>`;
     const belt=scenes.map((scene,i)=>`<div class="coast">
       <div class="ridge">${scene}</div>
       <div class="bluffs">${art.rocks(i===1||i===2)}</div>
@@ -275,13 +254,12 @@
     stack.push({frame,data,trigger});
     if(name!=='eye'&&name!=='ark')visited.add(name);
     if(name==='land'){
-      paintStrata(frame);
       translate(data);
     }
     if(name==='sun') solar(frame.querySelector('.sun'));
     cycles.mount(frame,name,go,reduce);
     updateChart();
-    if(!below)return assemble(frame);
+    if(!below)return;
     frame.focus({preventScroll:true});
     const [x,y]=plan.entrance[name];
     const start={transform:`translate(${x*100}%,${y*100}%)`};
@@ -322,7 +300,7 @@
       animate(dest,{translate:`${dx}px ${dy}px`,scale:String(a.width/b.width)},{translate:'0px 0px',scale:'1'});
     } else if(name==='land'){
       animate(frame,{opacity:0},{opacity:1},420);
-      animate(frame.querySelector('.strip'),{translate:'0 90%'},{translate:'0 0'},940);
+      animate(frame.querySelector('.strip'),{translate:'0 18%'},{translate:'0 0'},810);
     } else animate(frame,start,end);
   }
   function leave(at=stack.length-2){
@@ -350,6 +328,17 @@
     else if(d.window)go(d.window,b);
     if(d.view!=null)go('land',b,Number(d.view));
   });
+  // 滚轮沿长卷行进，连续滚动时从上一次的目标续走。
+  main.addEventListener('wheel',e=>{
+    if(!ProfileWorld.exploring()||state().name!=='land'||drag||e.ctrlKey||e.metaKey)return;
+    const delta=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;
+    if(!delta)return;
+    e.preventDefault();
+    const pitch=frame.querySelector('.terrain').clientWidth;
+    const unit=e.deltaMode===1?32:e.deltaMode===2?pitch:1;
+    const data=state();
+    move((data.target??data.position)+delta*unit*1.35/pitch,data.level,220);
+  },{passive:false});
   main.addEventListener('pointerdown',e=>{
     if(state().name!=='land'||e.button!==0||!e.isPrimary||!frame.contains(e.target))return;
     const data=state();

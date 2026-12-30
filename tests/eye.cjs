@@ -72,11 +72,14 @@ async function explore(browser, mobile) {
   });
   assert(Math.abs(scales[0]-scales[1])<.001,'distorted foliage');
   await checkMiniatures('.tendril button > svg > g[clip-path] > svg > svg',3);
+  assert.equal(await scene.locator('[data-pull="clock"] image').getAttribute('href'),'assets/etchings/gear.webp');
   await visit('[data-pull="sun"]','day');
   await visit('.sun','day');
   await page.waitForFunction(()=>document.querySelector('.sun svg')?.style.rotate);
   await visit('.sunship','ride');
-  assert.equal(await scene.locator('.views .bluffs').count(),4);
+  assert.equal(await scene.locator('.views .bluffs,.river,.ranges').count(),0);
+  assert((await scene.locator('.views').boundingBox()).width>page.viewportSize().width);
+  assert.equal(await scene.locator('.views .ridge').count(),4);
   assert.equal(await scene.locator('.dunes image').count(),1,'second sun in the desert');
   assert.equal(await scene.locator('.heavens').evaluate(el=>getComputedStyle(el).overflow),'hidden');
   assert.equal(await scene.locator('.views .town').evaluate(el=>getComputedStyle(el).maskImage),'none');
@@ -98,10 +101,19 @@ async function explore(browser, mobile) {
   await visit('[data-window="desert"]','land');
   const [width,height]=[page.viewportSize().width,page.viewportSize().height];
   // Start in the desert, pause halfway to the city, then complete a circuit.
-  await scene.locator('.strip.printed').waitFor();
+  await scene.locator('.strip').waitFor();
   const pitch=(await scene.locator('.terrain').boundingBox()).width;
   const xOf=async selector=>(await scene.locator(selector).boundingBox()).x;
   const sun=await xOf('.dune-sun');
+  if(!mobile){
+    await page.mouse.move(width/2,height*.55);
+    await page.mouse.wheel(0,140);
+    await page.waitForTimeout(330);
+    assert((await xOf('.dune-sun'))<sun-100,'wheel did not pan');
+    await page.mouse.wheel(0,-140);
+    await page.waitForTimeout(330);
+    assert(Math.abs(await xOf('.dune-sun')-sun)<2,'reverse scroll failed');
+  }
   for(let i=1;i<=10;i++){
     await drag(width*.75,height*.56,-pitch/2,0,95);
     if(i===1){
@@ -120,6 +132,7 @@ async function explore(browser, mobile) {
   assert(cross.includes('linear-gradient'),'missing window bars');
   await visit('[data-window="eye"]','overview');
   await page.waitForFunction(()=>document.querySelectorAll('main > section').length===1);
+  assert.equal(await scene.locator('.imprint').count(),1);
   await visit('.eye [data-go="strata"]','land');
   await visit('.coast:not([inert]) .winding','clock');
   await visit('.hub','overview');
