@@ -68,7 +68,11 @@
       map.hidden = true;
       atlas.inert = false;
       open.setAttribute('aria-expanded', 'false');
-      if (restore) open.focus({ preventScroll: true });
+      if (restore) {
+        if (location.hash === '#map') history.replaceState(history.state, '', '#home');
+        const target = current === 'home' ? atlas.querySelector('main') : open;
+        target.focus({ preventScroll: true });
+      }
     }
     function travel(id, guided = false) {
       if (!id) return;
@@ -121,7 +125,7 @@
       if (tour !== (history.state?.tour ?? null)) setTour(tour);
     };
     next.onclick = () => travel(nextId, !!selectedTour());
-    open.onclick = () => {
+    function show() {
       map.hidden = false;
       atlas.inert = true;
       open.setAttribute('aria-expanded', 'true');
@@ -131,7 +135,8 @@
       focus = null;
       draw();
       close.focus({ preventScroll: true });
-    };
+    }
+    open.onclick = show;
     function inspect(id) {
       if (focus === id || selectedTour() || tabs.offsetHeight) return;
       focus = id;
@@ -291,7 +296,7 @@
     }
     new ResizeObserver(draw).observe(field);
     return {
-      open,
+      open, show,
       close() {
         if (map.hidden) return false;
         hide(true);

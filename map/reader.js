@@ -62,6 +62,7 @@
     const home = current === 'home';
     map.arrive(current, state.tour);
     atlas.dataset.page = current;
+    atlas.querySelector('.atlas-route').hidden = home;
     page.hidden = home;
     eye.inert = !home;
     back.hidden = home;
@@ -71,7 +72,7 @@
     updateTour(state.tour);
     fit.reset();
     if (home) {
-      if (state.focus === 'map') map.open.focus({preventScroll:true});
+      if (hash === 'map') map.show();
       else if (token > 1) eye.querySelector('main').focus({preventScroll:true});
       return;
     }

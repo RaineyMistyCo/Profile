@@ -3,12 +3,6 @@ main::after { content:""; z-index:2; position:absolute; inset:0; background:url(
 main, main > section { position:absolute; inset:0; overflow:hidden }
 :where(.observation) button { font:inherit; color:inherit; padding:0; border:none; background:none; cursor:pointer; touch-action:manipulation }
 :where(.observation) button:focus-visible { outline:2px dashed #b35d26; outline-offset:3px }
-.atlas-route,.scene-tip { position:absolute; display:flex; align-items:center; gap:1em; font-size:14px; letter-spacing:.08em }
-.atlas-route { top:2cqh; left:3cqw }
-.atlas-route button,.scene-tip { background:#fffbf1ed; padding:9px 14px; border-radius:24px }
-.scene-tip { bottom:2cqh; left:50%; transform:translateX(-50%); white-space:nowrap; gap:.5em; font-size:clamp(12px,2.9cqw,14px) }
-.scene-tip button { min-width:32px; min-height:28px }
-.atlas-route button:hover,.scene-tip button:hover { color:#ad431f }
 .eye { position:absolute; width:var(--eye); aspect-ratio:1; left:var(--center); top:50%; transform:translate(-50%,-50%); border-radius:50%; overflow:hidden }
 .eye img { position:absolute; pointer-events:none }
 .eye button { position:absolute; transform:translate(-50%,-50%); border-radius:50%; min-width:36px; min-height:36px }
@@ -49,7 +43,6 @@ main svg { display:block; width:100%; height:100%; overflow:visible }
 .moon { width:var(--moon); right:-5%; top:50%; transform:translateY(-50%) }
 .night { background:#122738 }
 .ocean { background:linear-gradient(110deg,#d0e4df,#fdf9ef 81%) }
-@media(max-width:600px){.scene-tip { padding:6px 8px; gap:2px } .atlas-route { gap:4px }}
 @media(prefers-reduced-motion:no-preference){
  .whale svg { animation:float 8s ease-in-out infinite alternate }
  @keyframes float { to { transform:translateY(3%) rotate(-3deg) } }

@@ -4,13 +4,6 @@ main > section[inert] { pointer-events:none }
 main > section[inert] * { animation-play-state:paused!important }
 :where(button) { -webkit-tap-highlight-color:transparent }
 .observation button > svg { pointer-events:none }
-.atlas-route { z-index:4 }
-.atlas-route button,.scene-tip { background:#fffaf0e6; border:1px solid #80512130; color:#453928; backdrop-filter:blur(6px) }
-.atlas-route button { font-size:13px }
-.scene-tip { pointer-events:none; font-size:13px; letter-spacing:.13em; z-index:3 }
-.scene-tip button { pointer-events:auto }
-.scene-tip:not(:has(button)):not([hidden]) { animation:vanish 7s both }
-@keyframes vanish { 0%,100%{opacity:0} 12%,76%{opacity:1} }
 .stardust,.rays,.shoal,.fireflies,.afterglow,.dusk { position:absolute; inset:0; pointer-events:none; overflow:hidden }
 .stardust g:nth-child(3n+1) { animation:glisten 3.2s ease-in-out infinite alternate }
 .stardust g:nth-child(2n) { animation:glisten 2.3s -.9s ease-in-out infinite alternate-reverse }

@@ -10,7 +10,7 @@
 
 ## 地图与资料
 
-[地点](modules/atlas/pages.js) 和 [路线](map/routes.js) 是地图的数据源。[地图](map/map.js) 提供直达和环线，[阅读页](map/reader.js) 处理地址、历史记录与站点资料，[排版](modules/atlas/fit.js) 负责翻页。进入地图时暂停画面交互，退出后继续原来的探索。地址如 `#education` 仍然可以直接分享。
+[地点](modules/atlas/pages.js) 和 [路线](map/routes.js) 是地图的数据源。[地图](map/map.js) 提供直达和环线，[阅读页](map/reader.js) 处理地址、历史记录与站点资料，[排版](modules/atlas/fit.js) 负责翻页。进入地图时暂停画面交互，退出后继续原来的探索。地图从 [#map](index.html#map) 单独进入，画面上不放导航和提示。地址如 `#education` 仍然可以直接分享。
 
 [个人资料](content/) 是内容原稿。线上由 [资料读取器](modules/reading-panel/content.js) 读取 JSON。编辑后运行 `node scripts/sync-content.mjs`，更新本地打开或禁用脚本时使用的 HTML 副本。
 

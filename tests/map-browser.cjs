@@ -5,19 +5,17 @@ module.exports = async (page, url) => {
   const map = page.locator('.route-map');
   const mode = map.locator('.map-mode');
   const at = id => page.waitForSelector('[data-atlas][data-page="' + id + '"]:not([inert])');
-  await page.goto(url);
-  await open.click();
+  await page.goto(url+'#map');
   await map.locator('[data-stop="bookplate"]').hover();
   assert.ok((await map.locator('.map-preview').textContent()).includes('旧书票'));
   await map.locator('[data-stop="bookplate"]').click();
   await at('bookplate');
   await page.goBack();
-  await at('home');
-  assert.ok(await open.evaluate(el => el === document.activeElement));
-  await open.click();
+  await map.waitFor();
   await page.keyboard.press('Escape');
   await at('home');
-  await open.click();
+  assert(await open.isHidden());
+  await page.goto(url+'#map');
   await mode.selectOption('3');
   const stops = await page.evaluate(() => ProfileWorld.routes.tours[3].stops);
   for (const id of [...stops,stops[0]]) {

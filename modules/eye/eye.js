@@ -3,9 +3,6 @@
   const art = EyePlates;
   const cycles = window.Cycles;
   const main = document.querySelector('main');
-  const foot = document.querySelector('.scene-tip');
-  const back = document.querySelector('#back');
-  const home = document.querySelector('#home');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const stack = [];
   const visited = new Set();
@@ -48,21 +45,10 @@
     size = plan.fit(main.clientWidth,main.clientHeight);
     for(const [key,v] of Object.entries(size)) main.style.setProperty('--'+key,v+'px');
   }
-  function controls(){
-    const {name,index} = state();
-    home.hidden = back.hidden = name==='eye';
-    if(name==='eye'){
-      frame.querySelector('.chart').innerHTML=cycles.chart(visited);
-      if(visited.size>=3)frame.querySelector('.messenger').innerHTML=SkyWhale.invitation();
-    }
-    const hints={eye:visited.size?'':'轻触画里的光',house:'穿过一扇窗',sun:'轻点起转 · 沿圆弧拖动',
-      moon:'牵着月亮上下走',ride:'横拖 · 顺行或逆行',clock:'拨一拨星轨',vines:'试着拉下一盏灯',ark:'拖动天空，越过云层'};
-    const tips=['横拖换景 · 竖拖地平线','点树冠进入','点太阳','点红楼'];
-    foot.innerHTML=name==='land'?
-      `<button data-step="-1" aria-label="上一景">←</button>${terrain[index]} · ${tips[index]}<button data-step="1" aria-label="下一景">→</button>`:
-      hints[name]||'';
-    foot.hidden=!foot.innerHTML;
-    if(!foot.hidden)foot.getAnimations().forEach(animation=>animation.currentTime=0);
+  function updateChart(){
+    if(state().name!=='eye')return;
+    frame.querySelector('.chart').innerHTML=cycles.chart(visited);
+    if(visited.size>=3)frame.querySelector('.messenger').innerHTML=SkyWhale.invitation();
   }
   // The strip travels in either direction. Only reposition scenery outside the viewport.
   function translate(data, smooth=false){
@@ -82,7 +68,6 @@
     data.index=(index+terrain.length)%terrain.length;
     data.level=clamp(level,horizon.high,horizon.low);
     translate(data,true);
-    controls();
   }
   function animate(el, from, to, duration=770){
     return el.animate([from,to],{duration:reduce.matches?0:duration,easing:'cubic-bezier(.22,.78,.18,1)'});
@@ -192,7 +177,7 @@
     if(name==='land') translate(data);
     if(name==='sun') solar(frame.querySelector('.sun'));
     cycles.mount(frame,name,go,reduce);
-    controls();
+    updateChart();
     if(!below)return;
     frame.focus({preventScroll:true});
     const [x,y]=plan.entrance[name];
@@ -229,12 +214,10 @@
     const [x,y]=plan.entrance[old.data.name];
     animate(old.frame,{opacity:1},{opacity:0,transform:`translate(${x*70}%,${y*70}%)`},420).onfinish=()=>old.frame.remove();
     animate(frame,{opacity:0,scale:'.94'},{opacity:1,scale:'1'},480);
-    controls();
+    updateChart();
     (frame.contains(old.trigger)?old.trigger:frame).focus({preventScroll:true});
   }
-  back.onclick=()=>leave();
-  home.onclick=()=>leave(0);
-  document.addEventListener('click',e=>{
+  main.addEventListener('click',e=>{
     if(!ProfileWorld.exploring())return;
     const b=e.target.closest('button');
     if(!b)return;
@@ -243,7 +226,6 @@
     if(d.window==='desert')go('land',b,2);
     else if(d.window)go(d.window,b);
     if(d.view!=null)go('land',b,Number(d.view));
-    if(d.step)move(state().index+Number(d.step),state().level);
   });
   main.addEventListener('pointerdown',e=>{
     if(state().name!=='land'||e.button!==0||!e.isPrimary)return;
