@@ -17,7 +17,7 @@
 | 需要调整的内容 | 入口 |
 |---|---|
 | 页面网格、场景容器和断点 | layout/ |
-| 顶栏、标题、页脚 | modules/navigation、intro、footer |
+| 顶栏、标题 | modules/navigation、intro |
 | 栏目、锚点、阅读面板和播放控件 | modules/topic-index、reading-panel、playback |
 | 配色、排版和全局样式 | shared/，由 profile.css 导入 |
 | 画布、五层顺序与深度、52 个对象的位置尺寸 | modules/scene/composition/canvas.js |
@@ -31,7 +31,7 @@ app.js 装配各模块。保留普通 defer 脚本和独立静态部署。PNG、
 
 ## 场景组件
 
-ProfileWorld.createScene(viewport, { intro, assetRoot }) 创建实例。容器内需要 data-world-svg 和 data-world-tooltip。intro 可省略，assetRoot 默认空字符串，在 previews/ 下设为 ../。独立使用例见 previews/scene.html 和 previews/preview.js。每个页面使用一个活动场景，避免 SVG 渐变和遮罩的固定 ID 冲突。
+ProfileWorld.createScene(viewport, { intro, assetRoot }) 创建实例。容器内需要 data-world-svg。仅独立预览提供 data-world-tooltip 以检查对象标签。intro 可省略，assetRoot 默认空字符串，在 previews/ 下设为 ../。独立使用例见 previews/scene.html 和 previews/preview.js。每个页面使用一个活动场景，避免 SVG 渐变和遮罩的固定 ID 冲突。
 
 - play、pause、setSpeed 控制街区时间。overview、focus(id)、selectTopic(id)、expandUnderground、collapseUnderground、resize 控制画面。
 - onSelect 回调接收 topic、trigger、updateAddress，onExpand 接收地层展开状态，onClear 通知外部关闭资料。destroy 解除场景事件，停止时钟和补间，移除生成的图层。
@@ -67,11 +67,11 @@ ProfileWorld.createScene(viewport, { intro, assetRoot }) 创建实例。容器�
 
 GSAP 固定为本地保存的 3.15.1 核心库，原始许可信息和来源保留于 `assets/vendor/`。线上访问不需要连接 CDN。GSAP 的 ticker 驱动独立场景时钟，播放速度只影响世界运动。镜头和阅读面板不受暂停按钮阻塞。相机使用单独 tween，地层展开、视差、人物和植物各有独立状态。
 
-桌面布局使用纵向网格，页头、资料导航和页脚按内容确定高度。场景占用剩余空间并保持比例，窗口较矮或文字放大时可自然滚动。场景滚出屏幕、页面不可见、启用减少动态效果或手动暂停时，停止连续动画帧。植物摇摆角度按 0.05° 取整，只在角度变化时写入 SVG。
+桌面布局使用纵向网格，页头按内容确定高度。场景占用剩余空间并保持比例，窗口较矮或文字放大时可自然滚动。场景滚出屏幕、页面不可见、启用减少动态效果或手动暂停时，停止连续动画帧。植物摇摆角度按 0.05° 取整，只在角度变化时写入 SVG。
 
 移动端默认裁取适合阅读的街区范围，可以横向拖动探索。纵向手势仍用于页面滚动。直接点击场景对象，悬停或键盘聚焦时显示临时标签。建筑和树木通过 hitPath 限制点击范围。点击对象或资料导航时镜头聚焦，并打开独立资料侧页。桌面侧页在右侧，移动端在下方。面板按资料导航顺序切换栏目，仅在显示副本中隐藏空白字段和空列。阅读行人或骑行者的栏目时，街道上的人物暂停，关闭后继续。Tab / 回车可访问对象，Escape 关闭资料。系统减少动态效果时停止自动运动，并跳过镜头过渡。
 
-缺少 GSAP 时回退到原生时钟与即时镜头，不隐藏内容。无脚本时保留参考图及完整个人资料。暂停、速度、展开地层和回到全景位于页面底部。滚动视差不接入额外插件。
+缺少 GSAP 时回退到原生时钟与即时镜头，不隐藏内容。无脚本时保留参考图及完整个人资料。姓名旁的目录提供八个栏目、暂停或恢复、展开地层和回到全景。速度选择仅供播放预览使用。滚动视差不接入额外插件。
 
 ## 独立预览与保护
 

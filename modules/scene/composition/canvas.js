@@ -20,14 +20,13 @@
       'page-width': '125rem', 'gutter': 'min(5vw, 6.25rem)',
       'header-height': 'clamp(3.5rem, 8svh, 6rem)', 'nav-gap': 'clamp(1.8rem, 3.1vw, 4rem)',
       'scene-min-height': '28rem', 'intro-top': 'clamp(1rem, 4.5cqh, 3.5rem)',
-      'intro-left': 'var(--gutter)', 'intro-gap': 'min(2cqh, 1.6rem)',
-      'control-size': '2.65rem', 'control-gap': '.65rem', 'toolbar-bottom': 'min(2.8cqh, 1.8rem)',
-      'index-padding': 'clamp(.55rem, 1.5svh, 1.8rem)', 'index-gap': '.2rem',
-      'footer-padding': 'clamp(.48rem, 1.1svh, 1.3rem)',
+      'intro-left': 'var(--gutter)', 'intro-gap': '1.2rem',
+      'control-size': '2.65rem', 'control-gap': '.65rem',
+      'index-width': '25rem', 'index-padding': '1.2rem', 'index-gap': '1.4rem',
       'sheet-width': 'min(28rem, 44vw)', 'sheet-edge': '1rem',
       'sheet-padding': 'clamp(1.35rem, 2.5vw, 2.25rem)', 'sheet-radius': '.65rem',
       'phone-height': 'min(60vw, 22rem)', 'phone-expanded': 'min(76.8vw, 28.16rem)',
-      'phone-control': '2.5rem', 'phone-gap': '.38rem', 'phone-sheet': '56svh'
+      'phone-sheet': '56svh'
     },
     // 从远至近的绘制顺序。depth 决定视差幅度。
     layers: [

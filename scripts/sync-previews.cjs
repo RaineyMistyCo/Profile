@@ -2,9 +2,12 @@ const fs = require('node:fs');
 const html = fs.readFileSync('index.html','utf8').replaceAll('\r','');
 const extract = (from,to) => html.slice(html.indexOf(from),html.indexOf(to,html.indexOf(from)));
 const pages = { scene:'完整街区', composition:'构图', buildings:'建筑', vegetation:'植物', characters:'人物', underground:'地层', camera:'镜头', 'reading-panel':'阅读面板', playback:'播放控制' };
-const viewport = extract('<div class="world-viewport"', '<div class="world-toolbar"').replace('src="assets/', 'src="../assets/');
-const toolbar = extract('<div class="world-toolbar"', '</section>');
-const panel = extract('<nav class="topic-nav','<details class="profile-library') + '<details data-profile-library hidden></details>' + extract('<aside class="profile-sheet"', '</aside>')+'</aside>';
+const viewport = extract('<div class="world-viewport"', '</section>')
+  .replace('src="assets/', 'src="../assets/')
+  .replace('</noscript>', '</noscript>\n        <div class="world-tooltip" data-world-tooltip aria-hidden="true" hidden></div>') + '  ';
+const toolbar = extract('<div class="world-toolbar"', '</div>') +
+  '<select aria-label="播放速度" data-world-speed><option>0.5</option><option selected>1</option><option>1.5</option><option>2</option></select></div>';
+const panel = extract('<nav class="topic-nav','</nav>') + '</nav><details data-profile-library hidden></details>' + extract('<aside class="profile-sheet"', '</aside>')+'</aside>';
 const scripts = extract('<script defer src="assets/vendor','<script defer src="app.js').replaceAll('src="','src="../');
 for (const [id,label] of Object.entries(pages)) {
   const nav = Object.entries(pages).map(([key,title]) =>

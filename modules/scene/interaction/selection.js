@@ -8,7 +8,7 @@
       motion.holdStreet(record.definition.layer === 'community');
       if (record.definition.layer === 'underground' && !state.expanded) setExpanded(true, false);
       state.hovered = state.focused = null;
-      tooltip.hidden = true;
+      if (tooltip) tooltip.hidden = true;
       viewport.parentElement.classList.add('has-selection');
       state.current.outer.classList.add('is-selected');
       const id = record.definition.topic;

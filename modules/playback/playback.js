@@ -12,14 +12,13 @@
       earthButton.querySelector('span').textContent = value ? '收起地层' : '展开地层';
     });
     function updatePlayback() {
-      playButton.disabled = scene.reduced.matches;
-      speedSelect.disabled = scene.reduced.matches;
-      playButton.title = scene.reduced.matches ? '静态场景' : scene.paused ? '播放场景' : '暂停场景';
-      playButton.setAttribute('aria-label', playButton.title);
+      playButton.hidden = scene.reduced.matches;
+      if (speedSelect) speedSelect.disabled = scene.reduced.matches;
+      playButton.textContent = scene.paused ? '继续播放' : '暂停场景';
       playButton.setAttribute('aria-pressed', String(scene.paused || scene.reduced.matches));
     }
     playButton.addEventListener('click', () => { scene.paused ? scene.play() : scene.pause(); updatePlayback(); }, options);
-    speedSelect.addEventListener('change', () => scene.setSpeed(Number(speedSelect.value)), options);
+    speedSelect?.addEventListener('change', () => scene.setSpeed(Number(speedSelect.value)), options);
     scene.reduced.addEventListener('change', updatePlayback, options);
     updatePlayback();
     root.querySelector('[data-world-controls]').hidden = false;

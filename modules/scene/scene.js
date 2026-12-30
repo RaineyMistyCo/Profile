@@ -53,7 +53,7 @@
         camera.destroy();
         motion.destroy();
         viewport.parentElement.classList.remove('has-selection','is-expanded');
-        bindings.tooltip.hidden = true;
+        if (bindings.tooltip) bindings.tooltip.hidden = true;
         svg.querySelectorAll(':scope > defs, :scope > [data-scene-layer]').forEach(node => node.remove());
       }
     };

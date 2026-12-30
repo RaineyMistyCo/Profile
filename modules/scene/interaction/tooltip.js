@@ -7,6 +7,7 @@
       const object = state.hovered || state.focused;
       motion.holdStreet((state.current?.definition.layer === 'community') ||
         !!object?.closest('[data-scene-layer="community"]'));
+      if (!tooltip) return;
       tooltip.hidden = !object || !!state.current || !!state.dragging;
       if (tooltip.hidden) return;
       const frame = viewport.getBoundingClientRect();

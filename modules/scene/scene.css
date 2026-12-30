@@ -21,7 +21,7 @@
 .scene-hit { fill: transparent; stroke: none; }
 .scene-focus { fill: none; stroke: var(--rust); stroke-width: 2; vector-effect: non-scaling-stroke; stroke-dasharray: 4 4; opacity: 0; pointer-events: none; }
 .scene-object:focus-visible .scene-focus { opacity: 1; }
-.has-selection .profile-intro { opacity: 0; transition: none; }
+.has-selection .profile-intro { opacity: 0; visibility: hidden; transition: none; }
 .world-tooltip {
   position: absolute;
   z-index: 10;

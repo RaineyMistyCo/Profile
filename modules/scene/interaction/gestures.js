@@ -9,7 +9,7 @@
         if (!state.dragging.moved) { state.dragging.moved = true; state.suppressClick = true; viewport.setPointerCapture(state.dragging.id); viewport.classList.add('is-panning'); }
         camera.pan(dx, dy);
         state.dragging.x = event.clientX; state.dragging.y = event.clientY;
-        tooltip.hidden = true;
+        if (tooltip) tooltip.hidden = true;
         return;
       }
       if (event.pointerType === 'touch') return;
@@ -23,7 +23,7 @@
     });
     on(viewport, 'pointerdown', event => {
       if (!event.isPrimary || event.button !== 0) return;
-      tooltip.hidden = true;
+      if (tooltip) tooltip.hidden = true;
       state.dragging = { id: event.pointerId, x: event.clientX, y: event.clientY, startX: event.clientX, startY: event.clientY, moved: false };
     });
     function endDrag(event) {

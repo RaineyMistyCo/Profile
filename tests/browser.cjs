@@ -147,23 +147,33 @@ function load(file) {
       await academy.focus();
       await page.keyboard.press('Enter');
       await page.waitForSelector(open);
-      await page.getByText('Education',{exact:true}).first().waitFor();
+      await page.locator('[data-sheet-title]').filter({hasText:'Education'}).waitFor();
       await page.keyboard.press('Escape');
       assert(await academy.evaluate(n=>n===document.activeElement));
+      const directory = page.locator('.profile-index summary');
+      assert.equal(await page.locator('.topic-nav').isVisible(), false);
+      assert.equal(await page.locator('.world-toolbar').isVisible(), false);
+      assert.equal(await page.locator('.intro-note, .topic-nav svg, .site-footer, [data-world-tooltip], [data-world-speed]').count(), 0);
+      await directory.click();
+      await page.keyboard.press('Escape');
+      assert.equal(await page.locator('.topic-nav').isVisible(), false);
+      await directory.click();
       await page.locator('[data-play-toggle]').click();
       assert.equal(await page.getAttribute('[data-play-toggle]','aria-pressed'),'true');
+      await directory.click();
       await page.locator('[data-play-toggle]').click();
-      await page.locator('[data-world-speed]').selectOption({index:0});
       await page.goto(url+'#experience-2');
       await page.waitForSelector(open);
       await page.waitForSelector('.sheet-body article');
       await page.keyboard.press('Escape');
       for(const id of await page.locator('.topic-nav a').evaluateAll(links=>links.map(l=>l.hash))) {
-        await page.locator('.topic-nav a[href="'+id+'"]').evaluate(n=>n.click());
+        await directory.click();
+        await page.locator('.topic-nav a[href="'+id+'"]').click();
         await page.waitForSelector(open);
         await page.waitForFunction(()=>!document.querySelector('[data-sheet-body]').textContent.includes('正在展开'));
         assert.equal(new URL(page.url()).hash,id);
         await page.keyboard.press('Escape');
+        assert(await directory.evaluate(el=>el===document.activeElement));
       }
       await page.route('**/gsap.min.js*',route=>route.abort());
       await page.goto(url);
@@ -221,9 +231,11 @@ function load(file) {
       }
       assert.notEqual(before,await svg.getAttribute('viewBox'));
       await touch.waitForTimeout(750);
+      await touch.locator('.profile-index summary').tap();
       await touch.locator('[data-earth-toggle]').tap();
       await touch.waitForTimeout(250);
       assert.equal(await touch.getAttribute('[data-earth-toggle]','aria-expanded'),'true');
+      await touch.locator('.profile-index summary').tap();
       await touch.locator('.topic-nav [href="#technical-skills"]').tap();
       await touch.waitForSelector(open);
       console.log('Keyboard, topics, fallback, nine previews and touch passed');
