@@ -18,8 +18,8 @@ window.EyePlates = (() => {
     image('sun',160,160,592,140)+image('dunes',1000,400,0,122),'xMidYMax meet','dunes');
   const hills = ()=>svg('0 256 2172 268',image('horizon',2172,724),'none','hills');
   let vineId=0;
-  function vines(small=false){
-    if(small)return svg('0 8 1902 819',image('canopy',1902,827),'none');
+  function vines(small=false,width=1200){
+    if(small)return svg('0 8 1902 819',image('canopy',1902,827),'xMidYMin slice');
     const id='leaf-'+vineId++;
     const wave=i=>(1+Math.sin(i*73.192))/2;
     const colors=['#164241','#587141','#c28a34','#28605b','#96823b'];
@@ -32,12 +32,12 @@ window.EyePlates = (() => {
       <path fill="none" stroke="#ffd287" stroke-width=".56" d="${many(10,i=>
         `M0 3 Q${(i-4.5)*6.7} 31 0 66`)}"/>
     </g></defs>`;
-    const strands=back=>many(29,i=>{
+    const strands=back=>many(Math.ceil(width/43)+1,i=>{
       const x=i*43;
       // 让两侧挂坠周围露出纸色，近处叶串比后排垂得更低。
-      const gap=Math.max(0,1-Math.min(Math.abs(x-216),Math.abs(x-984))/113);
+      const gap=Math.max(0,1-Math.min(Math.abs(x-width*.18),Math.abs(x-width*.82))/Math.min(113,width*.13));
       const length=back ? 57+wave(i*2.38)*113 :
-        100+wave(i*1.51)*182+Math.abs(i-14)*9-107*gap;
+        100+wave(i*1.51)*182+Math.abs(x/width-.5)*252-107*gap;
       const bend=-30+wave(i*1.13+13)*60;
       return `<g transform="translate(${x} 0)" color="${back?'#163834':colors[i%5]}">
         <path d="M0 0 Q${bend*2} ${length/2} 0 ${length}" fill="none" stroke="#574222" stroke-width="2"/>
@@ -48,7 +48,7 @@ window.EyePlates = (() => {
         })}
       </g>`;
     });
-    return svg('0 0 1200 500',leaf+'<g transform="translate(20 0)">'+strands(true)+'</g>'+strands(false),'none');
+    return svg(`0 0 ${width} 500`,leaf+'<g transform="translate(20 0)">'+strands(true)+'</g>'+strands(false),'xMidYMin slice');
   }
 
   const whale = (full=false)=>svg(full?'0 0 1881 836':'470 0 1411 836',image('whale',1881,836));

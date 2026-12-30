@@ -177,6 +177,6 @@ main > section[inert] * { animation-play-state:paused!important }
   .island { rotate:-18deg }
   .island .ark-eye { width:4.5% }
   .island .hamlet { width:27%; left:55% }
-  .forest .vines { height:47%; width:142%; left:-21% }
+  .forest .vines { height:47% }
   .mist { height:min(19cqh,26cqw) }
 }

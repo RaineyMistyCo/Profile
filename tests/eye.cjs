@@ -66,6 +66,11 @@ async function explore(browser, mobile) {
   const dial = await point('.hub');
   await drag(dial[0],dial[1]-80,110,89);
   await visit('.planet[data-go="vines"]','forest');
+  const scales=await scene.locator('.vines > svg').evaluate(svg=>{
+    const m=svg.getScreenCTM();
+    return [Math.hypot(m.a,m.b),Math.hypot(m.c,m.d)];
+  });
+  assert(Math.abs(scales[0]-scales[1])<.001,'distorted foliage');
   await checkMiniatures('.tendril button > svg > svg > svg',3);
   await visit('[data-pull="sun"]','day');
   await visit('.sun','day');
@@ -102,6 +107,10 @@ async function explore(browser, mobile) {
     if(i===8)assert(Math.abs(await xOf('.dune-sun')-sun)<2,'landscape did not wrap');
   }
   assert(Math.abs(await xOf('.tower')-width/2)<pitch*.15);
+  const bars=await scene.locator('.tower .panes i').evaluateAll(windows=>
+    windows.map(el=>getComputedStyle(el,'::after').backgroundSize));
+  assert.equal(bars.length,6);
+  assert(bars.every(size=>size.includes('1px')),'no minimum width for miniature bars');
   await visit('.tower','house');
   const cross=await scene.locator('[data-window="eye"]').evaluate(el=>getComputedStyle(el,'::after').backgroundImage);
   assert(cross.includes('linear-gradient'),'missing window bars');

@@ -98,7 +98,7 @@ window.Cycles = (() => {
   function grove(){
     const swarm=many(44,i=>`<i style="left:${rand(i)*100}%;top:${rand(i+90)*95}%;animation-delay:-${rand(i)*8}s"></i>`);
     return `<div class="mist">${art.hills()}</div>
-      <div class="vines">${art.vines()}</div><div class="fireflies">${swarm}</div>`+
+      <div class="vines"></div><div class="fireflies">${swarm}</div>`+
       plan.pendants.map(([id,x,y],i)=>`<div class="tendril" style="--drop:${y*100}%;left:${x*100}%;--delay:-${i*2}s">
       <button aria-label="拉下${names[id]}" data-pull="${id}">${svg('-52 -70 104 140',
         path('M0 -67 Q-6 -48 -28 -40 C-57 -12 -29 28 0 58 C29 28 57 -12 28 -40 Q6 -48 0 -67','#e8a44d','#552e19',1.5)+
@@ -222,6 +222,17 @@ window.Cycles = (() => {
     };
   }
   function mountGrove(frame,go){
+    // 固定叶片比例，按整枝扩展画幅。两边各多画半枝以内。
+    const canopy=frame.querySelector('.vines');
+    let previous;
+    const watcher=new ResizeObserver(([{contentRect:{width,height}}])=>{
+      if(!frame.isConnected)return watcher.disconnect();
+      if(!height||!width)return;
+      const span=43*Math.ceil(width*500/height/43);
+      if(previous!==span)canopy.innerHTML=art.vines(false,span);
+      previous=span;
+    });
+    watcher.observe(canopy);
     for(const cord of frame.querySelectorAll('.tendril')){
       const fruit=cord.querySelector('button');
       const pull=y=>cord.style.setProperty('--pull',y+'px');
