@@ -224,10 +224,11 @@
     const below=frame;
     const data={name,position:i,level:horizon.initial};
     if(name==='strata') { data.name=name='land'; data.level=horizon.underground; }
+    const markup=scenes[name](i);
     if(below) below.inert=true;
     frame=document.createElement('section');
     frame.className=({eye:'overview',whale:'ocean',moon:'night',sun:'day',vines:'forest'})[name]||name;
-    frame.innerHTML=scenes[name](i);
+    frame.innerHTML=markup;
     frame.tabIndex=-1;
     frame.setAttribute('aria-label',cycles.names[name]||'观察之眼');
     main.append(frame);
