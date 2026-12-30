@@ -43,10 +43,11 @@
       fit(w, h) {
         const portrait = w < h * 1.2;
         const eye = Math.min(w * .89, h * (portrait ? .68 : .78));
+        const span = Math.min(w*.94,h*1.25);
         const building = Math.min(w * (portrait ? .65 : .45), h * .73);
         return {
           eye, center: portrait ? w / 2 : w * .62,
-          span: Math.min(w * .88, h * 1.19), building,
+          span, pitch: Math.max(.56*w,Math.min(.78*w,.92*span)), building,
           split: w - building, whale: Math.min(w * .91, h * 1.05),
           sun: Math.min(w * 1.35, h * 1.24), moon: Math.min(w * .92, h * .91),
           canopy: Math.min(w * .95, h * .67),

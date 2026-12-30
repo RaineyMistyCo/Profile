@@ -4,8 +4,8 @@
 
 [分层画稿](assets/etchings/) 以原图为风格参考，使用内置图像生成工具逐张绘制，由 Sharp 按原尺寸导出 WebP（quality 89、effort 5）。[景片](modules/eye/plates.js) 负责取景和对齐。替换画稿时要校对火山口、地平线和鲸眼的位置。
 
-- `horizon` 和 `basalt` 分别是远山和近岩。中间是 `volcano`、`woods`、`dunes` 或 `town`。
-- `strata` 是岩层，`gear` 单独转动。`depths` 是海底，`whale` 和鱼群单独游动。
+- `horizon` 是远山。`basalt` 和 `scree` 跨过相邻地形的交界。`volcano`、`cedars`、`dunes` 和 `town` 串成横向循环的长卷。`woods` 是旧版森林。
+- `strata` 在进入长卷时绘制为两段连续岩层，`gear` 单独转动。`depths` 是海底，`whale` 和鱼群单独游动。
 - `sun`、`moon` 和 `canopy` 也用于窗景。月相由 SVG 遮罩控制，星轨、桥和楼房立面由代码绘制。
 
 旧版[树木](assets/vegetation/tree.png) 保留透明背景的原稿与同尺寸的 [WebP](assets/vegetation/tree.webp)。原稿使用内置图像生成工具，WebP 由 Sharp 以 quality 87、effort 5 导出。

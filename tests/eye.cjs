@@ -48,10 +48,11 @@ async function explore(browser, mobile) {
     assert.equal(offsets.length,count);
     assert(offsets.every(distance=>distance<1),selector+' off center');
   };
-  const drag = async (x,y,dx,dy)=>{
+  const drag = async (x,y,dx,dy,hold=0)=>{
     await page.mouse.move(x,y);
     await page.mouse.down();
     await page.mouse.move(x+dx,y+dy,{steps:12});
+    if(hold)await page.waitForTimeout(hold);
     await page.mouse.up();
   };
   await visit('[data-go="moon"]','night');
@@ -76,11 +77,23 @@ async function explore(browser, mobile) {
   await visit('.hamlet','house');
   await visit('[data-window="desert"]','land');
   const [width,height]=[page.viewportSize().width,page.viewportSize().height];
-  for(let i=0;i<5;i++){
-    await drag(width*.7,height*.6,-width*.4,0);
-    await wait();
+  // Start in the desert, pause halfway to the city, then complete a circuit.
+  await scene.locator('.strip.printed').waitFor();
+  const pitch=(await scene.locator('.terrain').boundingBox()).width;
+  const xOf=async selector=>(await scene.locator(selector).boundingBox()).x;
+  const sun=await xOf('.dune-sun');
+  for(let i=1;i<=10;i++){
+    await drag(width*.75,height*.56,-pitch/2,0,95);
+    if(i===1){
+      await page.waitForTimeout(320);
+      assert(Math.abs(await xOf('.dune-sun')-sun+pitch/2)<2,'free pan snapped to a landmark');
+    }
+    if(i===8)assert(Math.abs(await xOf('.dune-sun')-sun)<2,'landscape did not wrap');
   }
+  assert(Math.abs(await xOf('.tower')-width/2)<pitch*.15);
   await visit('.tower','house');
+  const cross=await scene.locator('[data-window="eye"]').evaluate(el=>getComputedStyle(el,'::after').backgroundImage);
+  assert(cross.includes('linear-gradient'),'missing window bars');
   await visit('[data-window="eye"]','overview');
   await page.waitForFunction(()=>document.querySelectorAll('main > section').length===1);
   await visit('.eye [data-go="strata"]','land');

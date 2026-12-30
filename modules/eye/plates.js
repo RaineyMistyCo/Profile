@@ -10,7 +10,9 @@ window.EyePlates = (() => {
   const ridge = (name,baseline) =>
     svg(`0 ${baseline-887} 1774 887`,image(name,1774,887),'xMidYMax meet',name);
   const volcano = ()=>ridge('volcano',846);
-  const woods = ()=>ridge('woods',810);
+  const woods = ()=>svg('0 -370 2021 1010',image('cedars',2021,778),'xMidYMax meet','woods');
+  const rocks = dry=>dry ? svg('0 274 2172 222',image('scree',2172,724),'none') :
+    svg('0 372 2172 240',image('basalt',2172,724),'none');
   const skyline = ()=>ridge('town',873);
   const dunes = ()=>svg('0 0 1000 500',
     image('sun',160,160,592,140)+image('dunes',1000,400,0,122),'xMidYMax meet','dunes');
@@ -133,5 +135,5 @@ window.EyePlates = (() => {
       ${cornice(-6)+cornice(491)+cornice(964)}
       </g>`,'none','masonry');
   }
-  return { volcano, dunes, woods, skyline, hills, vines, whale, gear, sky, orbits, masonry };
+  return { volcano, dunes, woods, rocks, skyline, hills, vines, whale, gear, sky, orbits, masonry };
 })();

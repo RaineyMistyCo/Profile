@@ -15,41 +15,39 @@ main svg:where(:not(svg svg)) { display:block; width:100%; height:100%; overflow
 .land { touch-action:none; cursor:grab; user-select:none }
 .land:active { cursor:grabbing }
 .strip { position:absolute; width:100%; height:100%; will-change:transform }
-.coast { position:absolute; width:100%; height:100%; top:0 }
+.terrain,.hinterland { position:absolute; left:50%; width:var(--pitch); height:100% }
+.coast { position:absolute; width:100%; height:100%; top:0; pointer-events:none }
+.coast button { pointer-events:auto }
+.hinterland { display:flex; width:calc(var(--pitch)*2); bottom:100%; height:min(24cqw,25cqh); pointer-events:none }
+.hinterland svg { flex:none; transform:scaleX(1.002); overflow:hidden }
+.hinterland svg:first-child { margin-left:-250% }
+.hinterland svg:nth-child(even) { scale:-1 1 }
 .foothills { position:absolute; width:100%; bottom:100%; height:min(20cqw,24cqh); pointer-events:none }
 .ridge { width:var(--span); aspect-ratio:2; position:absolute; left:50%; bottom:100%; transform:translateX(-50%) }
-.outcrop { position:absolute; width:calc(100% + 1px); height:80%; overflow:hidden; border-top:2px solid #36251d }
-.outcrop::before,.outcrop::after {
-  content:""; position:absolute; inset:0; background:url(../../assets/etchings/strata.webp) 68.4% 0/100% 100%;
-  pointer-events:none
-}
-.outcrop::after { clip-path:polygon(0 100%,0 96%,22% 76%,47% 65%,59% 61%,65% 53%,69% 53%,73% 53%,78% 50%,83% 42%,100% 40%,100% 100%) }
-.coast:nth-child(even) :is(.outcrop,.foothills) { scale:-1 1 }
-.gate { position:absolute; bottom:0; left:0; width:100%; height:68% }
+.outcrop { position:absolute; left:-50%; width:200%; height:80%; overflow:hidden; z-index:2 }
+.strip::after { content:""; position:absolute; width:100%; top:-1px; border-top:2px solid #36251d; z-index:3; pointer-events:none }
+.outcrop { background:#a64420 url(../../assets/etchings/strata.webp) center/100% 100% }
+.outcrop canvas { display:block; width:102.5%; margin-left:-1.25%; height:100% }
+.strip:not(.printed) .outcrop { background:#a64420 url(../../assets/etchings/strata.webp) center/100% 100% }
+.outcrop .winding { top:42%; left:63%; clip-path:polygon(0 0,100% 0,100% 68%,78% 76%,55% 80%,32% 90%,0 96%) }
+.coast:nth-child(3) .winding { left:38%; top:49% }
+.gate { position:absolute; bottom:0; left:12%; width:76%; height:55% }
 .views :is(.woods,.town,.dunes) { mask-image:linear-gradient(90deg,transparent,#000 8% 92%,transparent) }
-.ridge .woods { mask-image:linear-gradient(90deg,transparent,#000 3% 97%,transparent) }
 .ridge .dunes { clip-path:polygon(0 100%,0 83%,4% 71%,7% 64%,11% 55%,15% 43%,19% 35%,25% 18%,91% 3%,96% 65%,100% 76%,100% 100%) }
-.bluffs { position:absolute; width:100%; bottom:100%; height:calc(var(--span)*.10); pointer-events:none }
-.bluffs::before,.bluffs::after {
-  content:""; position:absolute; bottom:0; height:100%; width:calc(50% - var(--span)*.21);
-  background:url(../../assets/etchings/basalt.webp) right 77.2% / max(115%,calc(var(--span)*.82)) 300% no-repeat
-}
-.bluffs::before { left:0 }
-.bluffs::after { right:0; scale:-1 1; width:calc(50% - var(--span)*.16); height:81%; background-size:max(110%,calc(var(--span)*.97)) 300% }
-.coast:has(.volcano) .bluffs { height:calc(var(--span)*.054) }
-.coast:has(.woods) .bluffs { height:calc(var(--span)*.075) }
-.coast:has(.dunes) .bluffs { height:calc(var(--span)*.145) }
-.coast:has(.dunes) .bluffs::after { height:98% }
+/* 每道近岩完整跨过两地之间的接缝，轮廓不在画幅边界截断。 */
+.bluffs { position:absolute; left:100%; bottom:100%; width:66%; height:calc(var(--span)*.061); translate:-59% 0; z-index:1 }
+.bluffs svg { overflow:hidden }
+.coast:nth-child(2) .bluffs { height:calc(var(--span)*.094); width:68%; translate:-55% 0 }
+.coast:nth-child(3) .bluffs { height:calc(var(--span)*.124); width:74%; translate:-52% 0; scale:-1 1 }
+.coast:nth-child(4) .bluffs { height:calc(var(--span)*.112); width:61%; translate:-40% 0; scale:-1 1 }
 @media(orientation:portrait) {
   .firmament { top:24%; height:54cqh; width:158cqw }
   .foothills { height:min(17cqh,29cqw); width:100% }
-  .outcrop::before,.outcrop::after { background-size:max(100%,98cqh) 100% }
-  .outcrop::after { clip-path:polygon(0 100%,64% 63%,74% 54%,84% 52%,100% 52%,100% 100%) }
 }
 
 /* 窗户独立于砖墙，放大立面后仍是同一组位置。 */
 .tower,.facade { position:absolute; aspect-ratio:1; width:29%; bottom:0; left:44% }
-.land .tower { cursor:zoom-in }
+.land .tower { cursor:zoom-in; z-index:1 }
 .facade { width:var(--building); right:0; bottom:48%; left:auto; transform:translateY(50%) }
 .house .foothills { bottom:0 }
 .house .firmament { left:66%; top:12% }
@@ -62,10 +60,10 @@ main svg:where(:not(svg svg)) { display:block; width:100%; height:100%; overflow
 .panes [data-print] { background:#fff9ee }
 .panes [data-print=whale] { background:#003662 url(../../assets/etchings/depths.webp) 43% center/auto 100% }
 .panes [data-print=whale] svg { width:158%; margin-left:-54% }
-.panes [data-print=vines] { background:#fbefd2 url(../../assets/etchings/woods.webp) 50% 100%/230% auto no-repeat }
+.panes [data-print=vines] { background:#fbefd2 url(../../assets/etchings/cedars.webp) 50% 128%/320% auto no-repeat }
 .panes [data-print=vines] svg { width:220%; margin-left:-60%; height:56%; position:absolute; top:0 }
 .panes [data-print=desert] svg { width:290%; margin-left:-110% }
-.panes [data-print=eye]::after { background:none }
+.panes [data-print=eye] svg { translate:0 7% }
 .panes [data-print=sun] svg,.panes [data-print=moon] svg { translate:0 7% }
 .panes button:focus-visible { outline:3px solid #fff4ae }
 .dune-sun { position:absolute; left:67.2%; top:44%; width:16%; aspect-ratio:1; border-radius:50%; transform:translate(-50%,-50%) }

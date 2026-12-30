@@ -30,6 +30,34 @@
       `<button aria-label="${label}" data-window="${id}" data-print="${id}">${viewThrough(id)}</button>`:
       `<i data-print="${id}">${viewThrough(id)}</i>`).join('')+'</div>';
   }
+  // 地层沿长卷铺两次，交界处逐渐放平横向采样，再让同一条起伏线穿过去。
+  // 只在画稿加载后绘一次，拖动时整层平移，不逐帧重绘。
+  function paintStrata(section){
+    const source=new Image();
+    source.onload=()=>{
+      if(!section.isConnected)return;
+      const {naturalWidth:w,naturalHeight:h}=source;
+      section.querySelectorAll('.outcrop canvas').forEach((canvas,i)=>{
+        const ctx=canvas.getContext('2d');
+        // 两端各多画 1.25%，消除非整数缩放时的细线。
+        const width=1920, bleed=24;
+        canvas.width=width+2*bleed;
+        const height=canvas.height=880;
+        const edge=t=>t<.12 ? t*t/.24 : t-.06;
+        const project=t=>(t<.5?edge(t):.88-edge(1-t))/.88;
+        for(let col=-bleed;col<width+bleed;col++){
+          const t=(col+.5)/width;
+          const u=project(t);
+          const sx=(.12+.8*(i?1-u:u))*w-.5;
+          const angle=Math.PI*(i+t);
+          const wave=.056*Math.sin(3*angle)+.027*Math.sin(8*angle);
+          ctx.drawImage(source,sx,(.09+wave)*h,1,.82*h,col+bleed,0,1,height);
+        }
+      });
+      section.querySelector('.strip').classList.add('printed');
+    };
+    source.src='assets/etchings/strata.webp';
+  }
   function land(){
     const scenes = [
       art.volcano()+'<button class="crater" data-go="clock" aria-label="探入火山口"></button>',
@@ -37,12 +65,16 @@
       art.dunes()+'<button class="dune-sun" data-go="sun" aria-label="转动太阳"></button>',
       art.skyline()+'<button class="tower" data-go="house" aria-label="打开楼房">'+panes(false)+'</button>'
     ];
-    return art.orbits()+'<div class="strip">'+scenes.map((scene,i)=>
-      `<div class="coast" style="left:${100*i}%">
-        <div class="outcrop"><button class="winding" data-go="clock" aria-label="地下齿轮">${art.gear()}</button></div>
-        <div class="foothills">${art.hills()}</div>
-        <div class="ridge">${scene}</div><div class="bluffs"></div>
-      </div>`).join('')+'</div>';
+    const ground=`<div class="outcrop"><canvas aria-hidden="true"></canvas><button class="winding" data-go="clock" aria-label="地下齿轮">${art.gear()}</button></div>`;
+    const belt=scenes.map((scene,i)=>`<div class="coast">
+      <div class="ridge">${scene}</div>
+      <div class="bluffs">${art.rocks(i===1||i===2)}</div>
+      ${i%2?'':ground}
+    </div>`).join('');
+    return art.orbits()+`<div class="strip">
+      <div class="hinterland">${art.hills().repeat(5)}</div>
+      <div class="terrain">${belt}</div>
+    </div>`;
   }
   const scenes = {
     eye, land, house:()=>art.orbits()+'<div class="foothills">'+art.hills()+'</div><div class="facade">'+panes(true)+'</div>',
@@ -57,24 +89,44 @@
     frame.querySelector('.chart').innerHTML=cycles.chart(visited);
     if(visited.size>=3)frame.querySelector('.messenger').innerHTML=SkyWhale.invitation();
   }
-  // The strip travels in either direction. Only reposition scenery outside the viewport.
-  function translate(data, smooth=false){
+  // 坐标以相邻地标的间距为单位。地标走完四段，远山恰好走完一对镜像。
+  function translate(data){
+    const {position,level}=data;
     const strip=frame.querySelector('.strip');
+    const track=strip.querySelector('.terrain');
     const n=terrain.length;
-    for (const [i,tile] of [...strip.children].entries()){
-      const slot=i+n*Math.round((data.position-i)/n);
-      tile.style.left=100*slot+'%';
-      tile.inert=i!==data.index;
+    strip.style.transform=`translateY(${level*100}%)`;
+    const phase=position-n*Math.round(position/n);
+    track.style.transform=`translateX(${-phase*100}%)`;
+    strip.querySelector('.hinterland').style.transform=`translateX(${-phase*2/n*100}%)`;
+    for(const [i,tile] of [...track.children].entries()){
+      const slot=i+n*Math.round((phase-i)/n);
+      tile.style.left=100*(slot-.5)+'%';
+      tile.inert=Math.abs(slot-phase)>1.4;
     }
-    strip.style.transition=smooth&&!reduce.matches?'transform .55s cubic-bezier(.2,.8,.2,1)':'none';
-    strip.style.transform='translate('+(-100*data.position)+'%,'+(data.level*100)+'%)';
   }
-  function move(index,level){
+  // 拖到哪里就能停在哪里。键盘仍可准确抵达地标。
+  function move(position,level,duration=490){
     const data=state();
-    data.position+=index-data.index;
-    data.index=(index+terrain.length)%terrain.length;
-    data.level=clamp(level,horizon.high,horizon.low);
-    translate(data,true);
+    cancelAnimationFrame(data.motion);
+    const x=data.position, y=data.level;
+    level=clamp(level,horizon.high,horizon.low);
+    const start=performance.now();
+    function tick(now){
+      if(data!==state()||frame.inert){
+        data.target=null;
+        return;
+      }
+      const progress=reduce.matches?1:clamp((now-start)/duration,0,1);
+      const t=1-(1-progress)**3;
+      data.position=x+(position-x)*t;
+      data.level=y+(level-y)*t;
+      translate(data);
+      if(progress<1)data.motion=requestAnimationFrame(tick);
+      else data.target=null;
+    }
+    data.target=position;
+    tick(start);
   }
   function animate(el, from, to, duration=770){
     return el.animate([from,to],{duration:reduce.matches?0:duration,easing:'cubic-bezier(.22,.78,.18,1)'});
@@ -155,8 +207,8 @@
     if(at<stack.length-1)leave(at);
     if(key==='land' && index!=null){
       const n=terrain.length;
-      const delta=index-state().index;
-      move(state().index+(Math.abs(delta)>n/2?delta-Math.sign(delta)*n:delta),horizon.initial);
+      const x=state().position;
+      move(index+n*Math.round((x-index)/n),horizon.initial);
       frame.focus({preventScroll:true});
     }
     if(key==='eye'&&origin){
@@ -170,7 +222,7 @@
   }
   function enter(name,i=0,trigger){
     const below=frame;
-    const data={name,index:i,position:i,level:horizon.initial};
+    const data={name,position:i,level:horizon.initial};
     if(name==='strata') { data.name=name='land'; data.level=horizon.underground; }
     if(below) below.inert=true;
     frame=document.createElement('section');
@@ -181,7 +233,10 @@
     main.append(frame);
     stack.push({frame,data,trigger});
     if(name!=='eye'&&name!=='ark')visited.add(name);
-    if(name==='land') translate(data);
+    if(name==='land'){
+      paintStrata(frame);
+      translate(data);
+    }
     if(name==='sun') solar(frame.querySelector('.sun'));
     cycles.mount(frame,name,go,reduce);
     updateChart();
@@ -198,15 +253,14 @@
       const circle=r=>'circle('+r+'px at '+cx+'px '+cy+'px)';
       animate(frame,{clipPath:circle(a.width*.44)},{clipPath:circle(Math.hypot(main.clientWidth,main.clientHeight))},970);
     } else if(name==='house'){
-      const dest=frame.firstElementChild;
+      const dest=frame.querySelector('.facade');
       const a=trigger.getBoundingClientRect(), b=dest.getBoundingClientRect();
       const dx=a.left+a.width/2-b.left-b.width/2, dy=a.top+a.height/2-b.top-b.height/2;
       animate(frame,{backgroundColor:'transparent',opacity:.3},{opacity:1});
       animate(dest,{translate:`${dx}px ${dy}px`,scale:String(a.width/b.width)},{translate:'0px 0px',scale:'1'});
     } else if(name==='land'){
       animate(frame,{opacity:0},{opacity:1},420);
-      animate(frame.querySelector('.coast:not([inert]) .ridge'),{translate:'0 115%'},{translate:'0 0'},970);
-      animate(frame.querySelector('.coast:not([inert])'),{translate:'0 90%'},{translate:'0 0'},620);
+      animate(frame.querySelector('.strip'),{translate:'0 90%'},{translate:'0 0'},940);
     } else animate(frame,start,end);
   }
   function leave(at=stack.length-2){
@@ -235,9 +289,12 @@
     if(d.view!=null)go('land',b,Number(d.view));
   });
   main.addEventListener('pointerdown',e=>{
-    if(state().name!=='land'||e.button!==0||!e.isPrimary)return;
-    if(!frame.contains(e.target))return;
-    drag={x:e.clientX,y:e.clientY,id:e.pointerId,...state()};
+    if(state().name!=='land'||e.button!==0||!e.isPrimary||!frame.contains(e.target))return;
+    const data=state();
+    cancelAnimationFrame(data.motion);
+    data.target=null;
+    drag={x:e.clientX,y:e.clientY,id:e.pointerId,position:data.position,level:data.level,
+      pitch:frame.querySelector('.terrain').getBoundingClientRect().width,time:e.timeStamp,speed:0};
   });
   main.addEventListener('pointermove',e=>{
     if(!drag||drag.id!==e.pointerId)return;
@@ -247,18 +304,22 @@
       drag.axis=Math.abs(x)>Math.abs(y)?'x':'y';
       main.setPointerCapture(e.pointerId);
     }
-    if(drag.axis==='x') {
-      drag.offset=clamp(-x/main.clientWidth,-1,1);
-      translate({...drag,position:drag.position+drag.offset});
-    } else {
-      state().level=clamp(drag.level+y/main.clientHeight,horizon.high,horizon.low);
-      translate(state());
-    }
+    const data=state();
+    if(drag.axis==='x'){
+      const next=drag.position-x/drag.pitch;
+      const v=(next-data.position)/Math.max(8,e.timeStamp-drag.time);
+      drag.speed=.55*drag.speed+.45*v;
+      drag.time=e.timeStamp;
+      data.position=next;
+    } else data.level=clamp(drag.level+y/main.clientHeight,horizon.high,horizon.low);
+    translate(data);
   });
   function release(e){
     if(!drag||drag.id!==e.pointerId)return;
-    const delta=Math.abs(drag.offset)>.12?Math.sign(drag.offset):0;
-    move(drag.index+delta,state().level);
+    if(drag.axis==='x'&&e.type==='pointerup'&&!reduce.matches&&e.timeStamp-drag.time<70){
+      const coast=clamp(drag.speed*90,-.32,.32);
+      move(state().position+coast,state().level,270);
+    }
     drag=null;
   }
   main.addEventListener('pointerup',release);
@@ -268,8 +329,11 @@
     if(e.key==='Escape')return leave();
     if(state().name!=='land'||!e.key.startsWith('Arrow'))return;
     e.preventDefault();
-    const {index,level}=state();
-    move(index+(e.key==='ArrowRight')-(e.key==='ArrowLeft'),level+.09*((e.key==='ArrowDown')-(e.key==='ArrowUp')));
+    const {position,target,level}=state();
+    const x=target??position;
+    const direction=(e.key==='ArrowRight')-(e.key==='ArrowLeft');
+    const next=direction>0?Math.floor(x+.01)+1:Math.ceil(x-.01)-1;
+    move(direction?next:position,level+.09*((e.key==='ArrowDown')-(e.key==='ArrowUp')));
   });
   new ResizeObserver(resize).observe(main);
   resize();
