@@ -1,0 +1,323 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1840" height="1720" viewBox="0 0 1840 1720" role="img" aria-labelledby="map-title map-desc">
+<title id="map-title">行径地图 · Rainey Misty</title><desc id="map-desc">二十一类内容分布在学院、工作室、住处、图书馆、海洋和港口。工作室作为初访起点。</desc>
+<style>text{font-family:"Noto Serif SC","Songti SC","SimSun",serif}.sans{font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif}.latin{font-family:Georgia,serif;font-style:italic}.fine{stroke-width:.86}path{stroke-linejoin:round;stroke-linecap:round}</style>
+<rect width="1840" height="1720" fill="#fcf9f1"/>
+<text x="62" y="83" text-anchor="start" font-size="49" fill="#153f3a" font-weight="700" class="" letter-spacing="5">行径地图</text>
+<text x="315" y="80" text-anchor="start" font-size="30" fill="#465f58" font-weight="400" class="latin" >Rainey Misty  /  Profile</text>
+<path d="M65 116H1775" stroke="#b3ad97" stroke-width="1.4" fill="none" />
+<path d="M958 71h56" stroke="#153f3a" stroke-width="6" fill="none" />
+<text x="1034" y="79" text-anchor="start" font-size="24" fill="#465f58" font-weight="400" class="sans" >主路</text>
+<path d="M1146 71h56" stroke="#465f58" stroke-width="2.7" fill="none" />
+<text x="1222" y="79" text-anchor="start" font-size="24" fill="#465f58" font-weight="400" class="sans" >区域内</text>
+<path d="M1360 71h56" stroke="#a13d20" stroke-width="3.3" fill="none" stroke-dasharray="10 9"/>
+<text x="1436" y="79" text-anchor="start" font-size="24" fill="#465f58" font-weight="400" class="sans" >跨区小路</text>
+<path d="M1605 71h56" stroke="#195975" stroke-width="3.8" fill="none" stroke-dasharray="2 10"/>
+<text x="1681" y="79" text-anchor="start" font-size="24" fill="#465f58" font-weight="400" class="sans" >暗道</text>
+<g id="walks">
+<path d="M920 855L542 479" stroke="#153f3a" stroke-width="6" fill="none" />
+<path d="M542 479L180 298" stroke="#41603a" stroke-width="2.5" fill="none" />
+<path d="M542 479L435 242" stroke="#41603a" stroke-width="2.5" fill="none" />
+<path d="M542 479L713 271" stroke="#41603a" stroke-width="2.5" fill="none" />
+<path d="M920 855L1298 479" stroke="#153f3a" stroke-width="6" fill="none" />
+<path d="M1298 479L1405 242" stroke="#a13d20" stroke-width="2.5" fill="none" />
+<path d="M1298 479L1127 271" stroke="#a13d20" stroke-width="2.5" fill="none" />
+<path d="M1298 479L1660 277" stroke="#a13d20" stroke-width="2.5" fill="none" />
+<path d="M1298 479L1660 525" stroke="#a13d20" stroke-width="2.5" fill="none" />
+<path d="M920 855L542 855" stroke="#153f3a" stroke-width="6" fill="none" />
+<path d="M542 855L369 1044" stroke="#774761" stroke-width="2.5" fill="none" />
+<path d="M542 855L369 666" stroke="#774761" stroke-width="2.5" fill="none" />
+<path d="M542 855L154 738" stroke="#774761" stroke-width="2.5" fill="none" />
+<path d="M542 855L154 972" stroke="#774761" stroke-width="2.5" fill="none" />
+<path d="M920 855L1298 855" stroke="#153f3a" stroke-width="6" fill="none" />
+<path d="M1298 855L1466 673" stroke="#80521d" stroke-width="2.5" fill="none" />
+<path d="M1298 855L1678 855" stroke="#80521d" stroke-width="2.5" fill="none" />
+<path d="M1298 855L1466 1037" stroke="#80521d" stroke-width="2.5" fill="none" />
+<path d="M920 855L542 1231" stroke="#153f3a" stroke-width="6" fill="none" />
+<path d="M542 1231L713 1439" stroke="#195975" stroke-width="2.5" fill="none" />
+<path d="M542 1231L435 1468" stroke="#195975" stroke-width="2.5" fill="none" />
+<path d="M542 1231L180 1412" stroke="#195975" stroke-width="2.5" fill="none" />
+<path d="M920 855L1298 1231" stroke="#153f3a" stroke-width="6" fill="none" />
+<path d="M1298 1231L1660 1185" stroke="#32605e" stroke-width="2.5" fill="none" />
+<path d="M1298 1231L1127 1439" stroke="#32605e" stroke-width="2.5" fill="none" />
+<path d="M1298 1231L1405 1468" stroke="#32605e" stroke-width="2.5" fill="none" />
+<path d="M1298 1231L1660 1433" stroke="#32605e" stroke-width="2.5" fill="none" />
+<path d="M713 271H1127" stroke="#a13d20" stroke-width="3.2" fill="none" stroke-dasharray="10 9"/>
+<text x="920" y="251" text-anchor="middle" font-size="23" fill="#a13d20" font-weight="500" class="sans" >从手稿到作品</text>
+<path d="M1660 525L1678 855" stroke="#a13d20" stroke-width="3.2" fill="none" stroke-dasharray="10 9"/>
+<text x="1696" y="688" text-anchor="middle" font-size="21" fill="#a13d20" font-weight="500" class="sans" transform="rotate(87 1696 688)">同伴来信</text>
+<path d="M154 972Q95 1196 180 1412" stroke="#195975" stroke-width="4.3" fill="none" stroke-dasharray="2 11"/>
+<text x="154" y="1198" text-anchor="middle" font-size="22" fill="#195975" font-weight="500" class="sans" transform="rotate(87 154 1198)">旧书票</text>
+</g>
+<g id="academy" transform="translate(542 479)"><title>学院</title>
+<circle cx="0" cy="0" r="118" fill="#fcf9f1" stroke="none" stroke-width="1" />
+<circle cx="0" cy="0" r="115" fill="#edf2e2" stroke="#41603a" stroke-width="3" />
+<circle cx="0" cy="0" r="108" fill="none" stroke="#41603a" stroke-width="1.05" />
+<g transform="translate(0 -42)" stroke="#41603a" color="#41603a" fill="none" stroke-width="1.8"><path d="M-42 23H42M-38 19H38M-32 17V-8H32V17M-36 -9V-13L0 -30L36 -13V-9ZM-28 -14H28L0 -26ZM-26 -9V17M-20 -9V17M20 -9V17M26 -9V17M-15 17V5A15 15 0 0 1 15 5V17M-11 17V5A11 11 0 0 1 11 5V17M-5 17L-2 9H2L5 17"/><path class="fine" d="M-24 -7V15M-22 -7V15M22 -7V15M24 -7V15M-39 -11H39M-31 -6H-20M20 -6H31M-14 4H-11M11 4H14M-12 -3L-9 -1M9 -1L12 -3M0 -8V-6M-7 17H7M-5 14H5M-3 12H3M-38 21H36"/><circle cy="-19" r="2.5"/></g>
+<text x="0" y="22" text-anchor="middle" font-size="38" fill="#41603a" font-weight="700" class="" >学院</text>
+<text x="0" y="61" text-anchor="middle" font-size="22" fill="#41603a" font-weight="400" class="sans" >我如何学习</text>
+</g>
+<g id="workshop" transform="translate(1298 479)"><title>工作室</title>
+<circle cx="0" cy="0" r="118" fill="#fcf9f1" stroke="none" stroke-width="1" />
+<circle cx="0" cy="0" r="115" fill="#fbeadd" stroke="#a13d20" stroke-width="3" />
+<circle cx="0" cy="0" r="108" fill="none" stroke="#a13d20" stroke-width="1.05" />
+<g transform="translate(0 -42)" stroke="#a13d20" color="#a13d20" fill="none" stroke-width="1.8"><path d="M-42 21H42M-33 20V-5L-11 -17V-5L11 -17V-5L33 -17V20M-12 20V7H12V20M-28 -4H-17V2H-28ZM-5 -4H6V2H-5ZM17 -4H28V2H17ZM15 -8L17 -26H24L25 -13M15 -23H25M19 -29C12 -35 8 -25 1 -32"/><path class="fine" d="M-31 18H-14M14 18H31M-12 10H12M-12 13H12M-12 16H12M-23 -3V2M0 -3V2M22 -3V2M-29 10H-22M-26 7H-18M17 11H23M23 14H29M-33 -2L-12 -14M-11 -2L10 -14M11 -2L32 -14M21 -19V-14"/></g>
+<text x="0" y="22" text-anchor="middle" font-size="38" fill="#a13d20" font-weight="700" class="" >工作室</text>
+<text x="0" y="61" text-anchor="middle" font-size="22" fill="#a13d20" font-weight="400" class="sans" >我做成了什么</text>
+</g>
+<g id="room" transform="translate(542 855)"><title>住处</title>
+<circle cx="0" cy="0" r="118" fill="#fcf9f1" stroke="none" stroke-width="1" />
+<circle cx="0" cy="0" r="115" fill="#f7eaf0" stroke="#774761" stroke-width="3" />
+<circle cx="0" cy="0" r="108" fill="none" stroke="#774761" stroke-width="1.05" />
+<g transform="translate(0 -42)" stroke="#774761" color="#774761" fill="none" stroke-width="1.8"><path d="M-43 23H43M-34 22V-6L-6 -27L24 -6V22M-41 -3L-6 -31L31 -3M-26 -20V-28H-19V-24M-23 22V0H-10V22M-1 -1H15V13H-1ZM7 -1V13M-1 6H15M35 22V-9M35 15Q17 2 35 -21Q52 4 35 15Z"/><circle cx="-6" cy="-12" r="5"/><path class="fine" d="M-17 2V20M-13 2V20M-4 16H18M-39 26H35M35 6L29 -2M35 10L40 3M-11 -12H-1M-6 -7V-17"/></g>
+<text x="0" y="22" text-anchor="middle" font-size="38" fill="#774761" font-weight="700" class="" >住处</text>
+<text x="0" y="61" text-anchor="middle" font-size="22" fill="#774761" font-weight="400" class="sans" >日常里的我</text>
+</g>
+<g id="resume" transform="translate(1298 855)"><title>图书馆</title>
+<circle cx="0" cy="0" r="118" fill="#fcf9f1" stroke="none" stroke-width="1" />
+<circle cx="0" cy="0" r="115" fill="#f7ecd1" stroke="#80521d" stroke-width="3" />
+<circle cx="0" cy="0" r="108" fill="none" stroke="#80521d" stroke-width="1.05" />
+<g transform="translate(0 -42)" stroke="#80521d" color="#80521d" fill="none" stroke-width="1.8"><path d="M0 20Q-11 12 -39 16V-18Q-14 -24 0 -13Q14 -24 39 -18V16Q11 12 0 20ZM0 -13V20M-39 -14L-44 -12V21Q-17 17 0 24Q17 17 44 21V-12L39 -14M17 -19V2L22 -4L27 1V-19"/><path class="fine" d="M-33 -12q15 -2 26 3M-33 -7q15 -2 26 3M-33 -2q15 -2 26 3M-33 3q15 -2 26 3M-33 8q15 -2 26 3M7 9Q19 6 33 8M7 4Q19 1 33 3M7 -1L12 -3M7 -6L12 -8"/></g>
+<text x="0" y="22" text-anchor="middle" font-size="38" fill="#80521d" font-weight="700" class="" >图书馆</text>
+<text x="0" y="61" text-anchor="middle" font-size="22" fill="#80521d" font-weight="400" class="sans" >我的公开记录</text>
+</g>
+<g id="interests" transform="translate(542 1231)"><title>海洋</title>
+<circle cx="0" cy="0" r="118" fill="#fcf9f1" stroke="none" stroke-width="1" />
+<circle cx="0" cy="0" r="115" fill="#e1f1f4" stroke="#195975" stroke-width="3" />
+<circle cx="0" cy="0" r="108" fill="none" stroke="#195975" stroke-width="1.05" />
+<g transform="translate(0 -42)" stroke="#195975" color="#195975" fill="none" stroke-width="1.8"><circle cx="11" cy="-11" r="12"/><path fill="#E1F0F4" d="M-45 6Q-31 3 -23 -13Q-16 -26 1 -19C-16 -16 -11 6 5 -1Q23 -9 43 3Q33 4 23 14Q14 22 -7 16T-45 6Z"/><path class="fine" d="M-39 7Q-28 4 -20 -10L-17 -14M-26 6Q-22 2 -17 -7Q-14 8 -6 7M-33 10Q-22 7 -18 0Q-10 17 6 6T35 2M-28 17Q-22 22 -15 20T1 22T19 21T36 16M-23 24H-14M13 25H25M-43 -15L-39 -12L-34 -16M-36 -22L-32 -19L-28 -22M3 11Q15 4 27 5M6 14Q14 10 20 10"/></g>
+<text x="0" y="22" text-anchor="middle" font-size="38" fill="#195975" font-weight="700" class="" >海洋</text>
+<text x="0" y="61" text-anchor="middle" font-size="22" fill="#195975" font-weight="400" class="sans" >兴趣与记忆</text>
+</g>
+<g id="port" transform="translate(1298 1231)"><title>港口</title>
+<circle cx="0" cy="0" r="118" fill="#fcf9f1" stroke="none" stroke-width="1" />
+<circle cx="0" cy="0" r="115" fill="#e0efea" stroke="#32605e" stroke-width="3" />
+<circle cx="0" cy="0" r="108" fill="none" stroke="#32605e" stroke-width="1.05" />
+<g transform="translate(0 -42)" stroke="#32605e" color="#32605e" fill="none" stroke-width="1.8"><path d="M-44 20Q-35 16 -23 20T1 20T24 20T45 20M-31 17L-25 -15H-12L-6 18M-31 -15H-6M-26 -16V-26H-11V-16M-30 -26L-19 -34L-7 -26ZM-20 17V8H-16V17M1 9H42L35 16H8ZM21 9V-24L39 4H21M17 -14L5 4H17Z"/><path class="fine" d="M-26 -4L-12 -9M-28 2L-11 -4M-23 -24V-17M-15 -24V-17M-6 -21L14 -24M-6 -19L9 -16M-45 24Q-32 21 -21 24T2 24T22 24T43 24M27 0V-10L34 0Z"/></g>
+<text x="0" y="22" text-anchor="middle" font-size="38" fill="#32605e" font-weight="700" class="" >港口</text>
+<text x="0" y="61" text-anchor="middle" font-size="22" fill="#32605e" font-weight="400" class="sans" >相遇与启程</text>
+</g>
+<g id="topic-01" transform="translate(369 1044)"><title>01 基本身份</title>
+<circle cx="0" cy="0" r="100" fill="#fcf9f1" stroke="none" stroke-width="1" />
+<circle cx="0" cy="0" r="96" fill="#fcf9f1" stroke="#774761" stroke-width="2" />
+<text x="0" y="-39" text-anchor="middle" font-size="21" fill="#774761" font-weight="500" class="latin" >01</text>
+<text x="0" y="9" text-anchor="middle" font-size="28" fill="#774761" font-weight="650" class="" >基本身份</text>
+<text x="0" y="50" text-anchor="middle" font-size="21" fill="#465f58" font-weight="400" class="sans" >镜子与署名</text>
+</g>
+<g id="topic-02" transform="translate(180 298)"><title>02 教育经历</title>
+<circle cx="0" cy="0" r="100" fill="#fcf9f1" stroke="none" stroke-width="1" />
+<circle cx="0" cy="0" r="96" fill="#fcf9f1" stroke="#41603a" stroke-width="2" />
+<text x="0" y="-39" text-anchor="middle" font-size="21" fill="#41603a" font-weight="500" class="latin" >02</text>
+<text x="0" y="9" text-anchor="middle" font-size="28" fill="#41603a" font-weight="650" class="" >教育经历</text>
+<text x="0" y="50" text-anchor="middle" font-size="21" fill="#465f58" font-weight="400" class="sans" >两所学校</text>
+</g>
+<g id="topic-03" transform="translate(1405 242)"><title>03 职业经历</title>
+<circle cx="0" cy="0" r="100" fill="#fcf9f1" stroke="none" stroke-width="1" />
+<circle cx="0" cy="0" r="96" fill="#fcf9f1" stroke="#a13d20" stroke-width="2" />
+<text x="0" y="-39" text-anchor="middle" font-size="21" fill="#a13d20" font-weight="500" class="latin" >03</text>
+<text x="0" y="9" text-anchor="middle" font-size="28" fill="#a13d20" font-weight="650" class="" >职业经历</text>
+<text x="0" y="50" text-anchor="middle" font-size="21" fill="#465f58" font-weight="400" class="sans" >工作年表</text>
+</g>
+<g id="topic-04" transform="translate(1127 271)"><title>04 项目与作品</title>
+<circle cx="0" cy="0" r="100" fill="#fcf9f1" stroke="none" stroke-width="1" />
+<circle cx="0" cy="0" r="96" fill="#fcf9f1" stroke="#a13d20" stroke-width="2" />
+<text x="0" y="-39" text-anchor="middle" font-size="21" fill="#a13d20" font-weight="500" class="latin" >04</text>
+<text x="0" y="9" text-anchor="middle" font-size="28" fill="#a13d20" font-weight="650" class="" >项目与作品</text>
+<text x="0" y="50" text-anchor="middle" font-size="21" fill="#465f58" font-weight="400" class="sans" >作品柜</text>
+</g>
+<g id="topic-05" transform="translate(1660 277)"><title>05 专业能力</title>
+<circle cx="0" cy="0" r="100" fill="#fcf9f1" stroke="none" stroke-width="1" />
+<circle cx="0" cy="0" r="96" fill="#fcf9f1" stroke="#a13d20" stroke-width="2" />
+<text x="0" y="-39" text-anchor="middle" font-size="21" fill="#a13d20" font-weight="500" class="latin" >05</text>
+<text x="0" y="9" text-anchor="middle" font-size="28" fill="#a13d20" font-weight="650" class="" >专业能力</text>
+<text x="0" y="50" text-anchor="middle" font-size="21" fill="#465f58" font-weight="400" class="sans" >工具墙</text>
+</g>
+<g id="topic-06" transform="translate(435 242)"><title>06 学术与研究</title>
+<circle cx="0" cy="0" r="100" fill="#fcf9f1" stroke="none" stroke-width="1" />
+<circle cx="0" cy="0" r="96" fill="#fcf9f1" stroke="#41603a" stroke-width="2" />
+<text x="0" y="-39" text-anchor="middle" font-size="21" fill="#41603a" font-weight="500" class="latin" >06</text>
+<text x="0" y="9" text-anchor="middle" font-size="28" fill="#41603a" font-weight="650" class="" >学术与研究</text>
+<text x="0" y="50" text-anchor="middle" font-size="21" fill="#465f58" font-weight="400" class="sans" >研究室</text>
+</g>
+<g id="topic-07" transform="translate(1466 673)"><title>07 成就与荣誉</title>
+<circle cx="0" cy="0" r="100" fill="#fcf9f1" stroke="none" stroke-width="1" />
+<circle cx="0" cy="0" r="96" fill="#fcf9f1" stroke="#80521d" stroke-width="2" />
+<text x="0" y="-39" text-anchor="middle" font-size="21" fill="#80521d" font-weight="500" class="latin" >07</text>
+<text x="0" y="9" text-anchor="middle" font-size="28" fill="#80521d" font-weight="650" class="" >成就与荣誉</text>
+<text x="0" y="50" text-anchor="middle" font-size="21" fill="#465f58" font-weight="400" class="sans" >陈列柜</text>
+</g>
+<g id="topic-08" transform="translate(1660 1185)"><title>08 社会参与</title>
+<circle cx="0" cy="0" r="100" fill="#fcf9f1" stroke="none" stroke-width="1" />
+<circle cx="0" cy="0" r="96" fill="#fcf9f1" stroke="#32605e" stroke-width="2" />
+<text x="0" y="-39" text-anchor="middle" font-size="21" fill="#32605e" font-weight="500" class="latin" >08</text>
+<text x="0" y="9" text-anchor="middle" font-size="28" fill="#32605e" font-weight="650" class="" >社会参与</text>
+<text x="0" y="50" text-anchor="middle" font-size="21" fill="#465f58" font-weight="400" class="sans" >来往的船</text>
+</g>
+<g id="topic-09" transform="translate(1678 855)"><title>09 他人评价</title>
+<circle cx="0" cy="0" r="100" fill="#fcf9f1" stroke="none" stroke-width="1" />
+<circle cx="0" cy="0" r="96" fill="#fcf9f1" stroke="#80521d" stroke-width="2" />
+<text x="0" y="-39" text-anchor="middle" font-size="21" fill="#80521d" font-weight="500" class="latin" >09</text>
+<text x="0" y="9" text-anchor="middle" font-size="28" fill="#80521d" font-weight="650" class="" >他人评价</text>
+<text x="0" y="50" text-anchor="middle" font-size="21" fill="#465f58" font-weight="400" class="sans" >来信匣</text>
+</g>
+<g id="topic-10" transform="translate(713 271)"><title>10 知识与思想</title>
+<circle cx="0" cy="0" r="100" fill="#fcf9f1" stroke="none" stroke-width="1" />
+<circle cx="0" cy="0" r="96" fill="#fcf9f1" stroke="#41603a" stroke-width="2" />
+<text x="0" y="-39" text-anchor="middle" font-size="21" fill="#41603a" font-weight="500" class="latin" >10</text>
+<text x="0" y="9" text-anchor="middle" font-size="28" fill="#41603a" font-weight="650" class="" >知识与思想</text>
+<text x="0" y="50" text-anchor="middle" font-size="21" fill="#465f58" font-weight="400" class="sans" >手稿室</text>
+</g>
+<g id="topic-11" transform="translate(713 1439)"><title>11 兴趣与爱好</title>
+<circle cx="0" cy="0" r="100" fill="#fcf9f1" stroke="none" stroke-width="1" />
+<circle cx="0" cy="0" r="96" fill="#fcf9f1" stroke="#195975" stroke-width="2" />
+<text x="0" y="-39" text-anchor="middle" font-size="21" fill="#195975" font-weight="500" class="latin" >11</text>
+<text x="0" y="9" text-anchor="middle" font-size="28" fill="#195975" font-weight="650" class="" >兴趣与爱好</text>
+<text x="0" y="50" text-anchor="middle" font-size="21" fill="#465f58" font-weight="400" class="sans" >浅海</text>
+</g>
+<g id="topic-12" transform="translate(435 1468)"><title>12 人生故事</title>
+<circle cx="0" cy="0" r="100" fill="#fcf9f1" stroke="none" stroke-width="1" />
+<circle cx="0" cy="0" r="96" fill="#fcf9f1" stroke="#195975" stroke-width="2" />
+<text x="0" y="-39" text-anchor="middle" font-size="21" fill="#195975" font-weight="500" class="latin" >12</text>
+<text x="0" y="9" text-anchor="middle" font-size="28" fill="#195975" font-weight="650" class="" >人生故事</text>
+<text x="0" y="50" text-anchor="middle" font-size="21" fill="#465f58" font-weight="400" class="sans" >记忆深处</text>
+</g>
+<g id="topic-13" transform="translate(369 666)"><title>13 性格与价值观</title>
+<circle cx="0" cy="0" r="100" fill="#fcf9f1" stroke="none" stroke-width="1" />
+<circle cx="0" cy="0" r="96" fill="#fcf9f1" stroke="#774761" stroke-width="2" />
+<text x="0" y="-39" text-anchor="middle" font-size="21" fill="#774761" font-weight="500" class="latin" >13</text>
+<text x="0" y="9" text-anchor="middle" font-size="25" fill="#774761" font-weight="650" class="" >性格与价值观</text>
+<text x="0" y="50" text-anchor="middle" font-size="21" fill="#465f58" font-weight="400" class="sans" >墙上的字条</text>
+</g>
+<g id="topic-14" transform="translate(1660 525)"><title>14 与我共事</title>
+<circle cx="0" cy="0" r="100" fill="#fcf9f1" stroke="none" stroke-width="1" />
+<circle cx="0" cy="0" r="96" fill="#fcf9f1" stroke="#a13d20" stroke-width="2" />
+<text x="0" y="-39" text-anchor="middle" font-size="21" fill="#a13d20" font-weight="500" class="latin" >14</text>
+<text x="0" y="9" text-anchor="middle" font-size="28" fill="#a13d20" font-weight="650" class="" >与我共事</text>
+<text x="0" y="50" text-anchor="middle" font-size="21" fill="#465f58" font-weight="400" class="sans" >共用工作台</text>
+</g>
+<g id="topic-15" transform="translate(154 738)"><title>15 生活与品味</title>
+<circle cx="0" cy="0" r="100" fill="#fcf9f1" stroke="none" stroke-width="1" />
+<circle cx="0" cy="0" r="96" fill="#fcf9f1" stroke="#774761" stroke-width="2" />
+<text x="0" y="-39" text-anchor="middle" font-size="21" fill="#774761" font-weight="500" class="latin" >15</text>
+<text x="0" y="9" text-anchor="middle" font-size="28" fill="#774761" font-weight="650" class="" >生活与品味</text>
+<text x="0" y="50" text-anchor="middle" font-size="21" fill="#465f58" font-weight="400" class="sans" >窗边与书桌</text>
+</g>
+<g id="topic-16" transform="translate(154 972)"><title>16 书单与推荐</title>
+<circle cx="0" cy="0" r="100" fill="#fcf9f1" stroke="none" stroke-width="1" />
+<circle cx="0" cy="0" r="96" fill="#fcf9f1" stroke="#774761" stroke-width="2" />
+<text x="0" y="-39" text-anchor="middle" font-size="21" fill="#774761" font-weight="500" class="latin" >16</text>
+<text x="0" y="9" text-anchor="middle" font-size="28" fill="#774761" font-weight="650" class="" >书单与推荐</text>
+<text x="0" y="50" text-anchor="middle" font-size="21" fill="#465f58" font-weight="400" class="sans" >私人书架</text>
+</g>
+<g id="topic-17" transform="translate(1127 1439)"><title>17 现在与未来</title>
+<circle cx="0" cy="0" r="100" fill="#fcf9f1" stroke="none" stroke-width="1" />
+<circle cx="0" cy="0" r="96" fill="#fcf9f1" stroke="#32605e" stroke-width="2" />
+<text x="0" y="-39" text-anchor="middle" font-size="21" fill="#32605e" font-weight="500" class="latin" >17</text>
+<text x="0" y="9" text-anchor="middle" font-size="28" fill="#32605e" font-weight="650" class="" >现在与未来</text>
+<text x="0" y="50" text-anchor="middle" font-size="21" fill="#465f58" font-weight="400" class="sans" >航海日志</text>
+</g>
+<g id="topic-18" transform="translate(1405 1468)"><title>18 求职与合作</title>
+<circle cx="0" cy="0" r="100" fill="#fcf9f1" stroke="none" stroke-width="1" />
+<circle cx="0" cy="0" r="96" fill="#fcf9f1" stroke="#32605e" stroke-width="2" />
+<text x="0" y="-39" text-anchor="middle" font-size="21" fill="#32605e" font-weight="500" class="latin" >18</text>
+<text x="0" y="9" text-anchor="middle" font-size="28" fill="#32605e" font-weight="650" class="" >求职与合作</text>
+<text x="0" y="50" text-anchor="middle" font-size="21" fill="#465f58" font-weight="400" class="sans" >出航计划</text>
+</g>
+<g id="topic-19" transform="translate(1466 1037)"><title>19 简历与资料</title>
+<circle cx="0" cy="0" r="100" fill="#fcf9f1" stroke="none" stroke-width="1" />
+<circle cx="0" cy="0" r="96" fill="#fcf9f1" stroke="#80521d" stroke-width="2" />
+<text x="0" y="-39" text-anchor="middle" font-size="21" fill="#80521d" font-weight="500" class="latin" >19</text>
+<text x="0" y="9" text-anchor="middle" font-size="28" fill="#80521d" font-weight="650" class="" >简历与资料</text>
+<text x="0" y="50" text-anchor="middle" font-size="21" fill="#465f58" font-weight="400" class="sans" >阅览桌</text>
+</g>
+<g id="topic-20" transform="translate(1660 1433)"><title>20 联系与账号</title>
+<circle cx="0" cy="0" r="100" fill="#fcf9f1" stroke="none" stroke-width="1" />
+<circle cx="0" cy="0" r="96" fill="#fcf9f1" stroke="#32605e" stroke-width="2" />
+<text x="0" y="-39" text-anchor="middle" font-size="21" fill="#32605e" font-weight="500" class="latin" >20</text>
+<text x="0" y="9" text-anchor="middle" font-size="28" fill="#32605e" font-weight="650" class="" >联系与账号</text>
+<text x="0" y="50" text-anchor="middle" font-size="21" fill="#465f58" font-weight="400" class="sans" >信号灯</text>
+</g>
+<g id="topic-21" transform="translate(180 1412)"><title>21 私藏与趣事</title>
+<circle cx="0" cy="0" r="100" fill="#fcf9f1" stroke="none" stroke-width="1" />
+<circle cx="0" cy="0" r="96" fill="#fcf9f1" stroke="#195975" stroke-width="2" />
+<text x="0" y="-39" text-anchor="middle" font-size="21" fill="#195975" font-weight="500" class="latin" >21</text>
+<text x="0" y="9" text-anchor="middle" font-size="28" fill="#195975" font-weight="650" class="" >私藏与趣事</text>
+<text x="0" y="50" text-anchor="middle" font-size="21" fill="#465f58" font-weight="400" class="sans" >沉船舱</text>
+</g>
+<g transform="translate(920 855)">
+<circle cx="0" cy="0" r="124" fill="#fcf9f1" stroke="none" stroke-width="1" />
+<circle cx="0" cy="0" r="120" fill="#153f3a" stroke="none" stroke-width="1" />
+<path d="M0 -111V-99" stroke="#fcf9f1" stroke-width="2" fill="none" transform="rotate(0)"/>
+<path d="M0 -111V-106" stroke="#fcf9f1" stroke-width="1" fill="none" transform="rotate(6)"/>
+<path d="M0 -111V-106" stroke="#fcf9f1" stroke-width="1" fill="none" transform="rotate(12)"/>
+<path d="M0 -111V-106" stroke="#fcf9f1" stroke-width="1" fill="none" transform="rotate(18)"/>
+<path d="M0 -111V-106" stroke="#fcf9f1" stroke-width="1" fill="none" transform="rotate(24)"/>
+<path d="M0 -111V-99" stroke="#fcf9f1" stroke-width="2" fill="none" transform="rotate(30)"/>
+<path d="M0 -111V-106" stroke="#fcf9f1" stroke-width="1" fill="none" transform="rotate(36)"/>
+<path d="M0 -111V-106" stroke="#fcf9f1" stroke-width="1" fill="none" transform="rotate(42)"/>
+<path d="M0 -111V-106" stroke="#fcf9f1" stroke-width="1" fill="none" transform="rotate(48)"/>
+<path d="M0 -111V-106" stroke="#fcf9f1" stroke-width="1" fill="none" transform="rotate(54)"/>
+<path d="M0 -111V-99" stroke="#fcf9f1" stroke-width="2" fill="none" transform="rotate(60)"/>
+<path d="M0 -111V-106" stroke="#fcf9f1" stroke-width="1" fill="none" transform="rotate(66)"/>
+<path d="M0 -111V-106" stroke="#fcf9f1" stroke-width="1" fill="none" transform="rotate(72)"/>
+<path d="M0 -111V-106" stroke="#fcf9f1" stroke-width="1" fill="none" transform="rotate(78)"/>
+<path d="M0 -111V-106" stroke="#fcf9f1" stroke-width="1" fill="none" transform="rotate(84)"/>
+<path d="M0 -111V-99" stroke="#fcf9f1" stroke-width="2" fill="none" transform="rotate(90)"/>
+<path d="M0 -111V-106" stroke="#fcf9f1" stroke-width="1" fill="none" transform="rotate(96)"/>
+<path d="M0 -111V-106" stroke="#fcf9f1" stroke-width="1" fill="none" transform="rotate(102)"/>
+<path d="M0 -111V-106" stroke="#fcf9f1" stroke-width="1" fill="none" transform="rotate(108)"/>
+<path d="M0 -111V-106" stroke="#fcf9f1" stroke-width="1" fill="none" transform="rotate(114)"/>
+<path d="M0 -111V-99" stroke="#fcf9f1" stroke-width="2" fill="none" transform="rotate(120)"/>
+<path d="M0 -111V-106" stroke="#fcf9f1" stroke-width="1" fill="none" transform="rotate(126)"/>
+<path d="M0 -111V-106" stroke="#fcf9f1" stroke-width="1" fill="none" transform="rotate(132)"/>
+<path d="M0 -111V-106" stroke="#fcf9f1" stroke-width="1" fill="none" transform="rotate(138)"/>
+<path d="M0 -111V-106" stroke="#fcf9f1" stroke-width="1" fill="none" transform="rotate(144)"/>
+<path d="M0 -111V-99" stroke="#fcf9f1" stroke-width="2" fill="none" transform="rotate(150)"/>
+<path d="M0 -111V-106" stroke="#fcf9f1" stroke-width="1" fill="none" transform="rotate(156)"/>
+<path d="M0 -111V-106" stroke="#fcf9f1" stroke-width="1" fill="none" transform="rotate(162)"/>
+<path d="M0 -111V-106" stroke="#fcf9f1" stroke-width="1" fill="none" transform="rotate(168)"/>
+<path d="M0 -111V-106" stroke="#fcf9f1" stroke-width="1" fill="none" transform="rotate(174)"/>
+<path d="M0 -111V-99" stroke="#fcf9f1" stroke-width="2" fill="none" transform="rotate(180)"/>
+<path d="M0 -111V-106" stroke="#fcf9f1" stroke-width="1" fill="none" transform="rotate(186)"/>
+<path d="M0 -111V-106" stroke="#fcf9f1" stroke-width="1" fill="none" transform="rotate(192)"/>
+<path d="M0 -111V-106" stroke="#fcf9f1" stroke-width="1" fill="none" transform="rotate(198)"/>
+<path d="M0 -111V-106" stroke="#fcf9f1" stroke-width="1" fill="none" transform="rotate(204)"/>
+<path d="M0 -111V-99" stroke="#fcf9f1" stroke-width="2" fill="none" transform="rotate(210)"/>
+<path d="M0 -111V-106" stroke="#fcf9f1" stroke-width="1" fill="none" transform="rotate(216)"/>
+<path d="M0 -111V-106" stroke="#fcf9f1" stroke-width="1" fill="none" transform="rotate(222)"/>
+<path d="M0 -111V-106" stroke="#fcf9f1" stroke-width="1" fill="none" transform="rotate(228)"/>
+<path d="M0 -111V-106" stroke="#fcf9f1" stroke-width="1" fill="none" transform="rotate(234)"/>
+<path d="M0 -111V-99" stroke="#fcf9f1" stroke-width="2" fill="none" transform="rotate(240)"/>
+<path d="M0 -111V-106" stroke="#fcf9f1" stroke-width="1" fill="none" transform="rotate(246)"/>
+<path d="M0 -111V-106" stroke="#fcf9f1" stroke-width="1" fill="none" transform="rotate(252)"/>
+<path d="M0 -111V-106" stroke="#fcf9f1" stroke-width="1" fill="none" transform="rotate(258)"/>
+<path d="M0 -111V-106" stroke="#fcf9f1" stroke-width="1" fill="none" transform="rotate(264)"/>
+<path d="M0 -111V-99" stroke="#fcf9f1" stroke-width="2" fill="none" transform="rotate(270)"/>
+<path d="M0 -111V-106" stroke="#fcf9f1" stroke-width="1" fill="none" transform="rotate(276)"/>
+<path d="M0 -111V-106" stroke="#fcf9f1" stroke-width="1" fill="none" transform="rotate(282)"/>
+<path d="M0 -111V-106" stroke="#fcf9f1" stroke-width="1" fill="none" transform="rotate(288)"/>
+<path d="M0 -111V-106" stroke="#fcf9f1" stroke-width="1" fill="none" transform="rotate(294)"/>
+<path d="M0 -111V-99" stroke="#fcf9f1" stroke-width="2" fill="none" transform="rotate(300)"/>
+<path d="M0 -111V-106" stroke="#fcf9f1" stroke-width="1" fill="none" transform="rotate(306)"/>
+<path d="M0 -111V-106" stroke="#fcf9f1" stroke-width="1" fill="none" transform="rotate(312)"/>
+<path d="M0 -111V-106" stroke="#fcf9f1" stroke-width="1" fill="none" transform="rotate(318)"/>
+<path d="M0 -111V-106" stroke="#fcf9f1" stroke-width="1" fill="none" transform="rotate(324)"/>
+<path d="M0 -111V-99" stroke="#fcf9f1" stroke-width="2" fill="none" transform="rotate(330)"/>
+<path d="M0 -111V-106" stroke="#fcf9f1" stroke-width="1" fill="none" transform="rotate(336)"/>
+<path d="M0 -111V-106" stroke="#fcf9f1" stroke-width="1" fill="none" transform="rotate(342)"/>
+<path d="M0 -111V-106" stroke="#fcf9f1" stroke-width="1" fill="none" transform="rotate(348)"/>
+<path d="M0 -111V-106" stroke="#fcf9f1" stroke-width="1" fill="none" transform="rotate(354)"/>
+<circle cx="0" cy="-37" r="28" fill="none" stroke="#fcf9f1" stroke-width="1.6" />
+<path d="M-34 -37H34M-27 -33Q-19 -37 -12 -33T2 -33T16 -33T27 -33M-27 -37L-14 -48L-7 -43L-2 -40L10 -55L27 -37M-20 -37L-14 -45L-9 -37M-1 -37L9 -51L3 -37M10 -65L10 -72M0 -71V-59M0 -15V-5M-23 -26Q-17 -29 -11 -26T2 -26T15 -26T23 -26" stroke="#fcf9f1" stroke-width="1.3" fill="none" />
+<circle cx="-6" cy="-53" r="4" fill="#efb674" stroke="none" stroke-width="1" />
+<text x="0" y="37" text-anchor="middle" font-size="35" fill="#fcf9f1" font-weight="600" class="" >星球全景</text>
+<text x="0" y="72" text-anchor="middle" font-size="23" fill="#fcf9f1" font-weight="400" class="latin" >Rainey Misty</text>
+</g>
+<path d="M1183 479h-55" stroke="#a13d20" stroke-width="2.2" fill="none" />
+<circle cx="1183" cy="479" r="7" fill="#a13d20" stroke="#fcf9f1" stroke-width="1.5" />
+<text x="1109" y="488" text-anchor="end" font-size="28" fill="#a13d20" font-weight="600" class="" >从这里开始</text>
+<path d="M65 1600H1775" stroke="#b3ad97" stroke-width="1.4" fill="none" />
+<text x="66" y="1671" text-anchor="start" font-size="27" fill="#153f3a" font-weight="650" class="" >首页直达</text>
+<text x="223" y="1671" text-anchor="start" font-size="24" fill="#465f58" font-weight="400" class="sans" >04  代表作　　18  求职与合作　　19  简历　　20  联系</text>
+<text x="1041" y="1671" text-anchor="start" font-size="27" fill="#80521d" font-weight="650" class="" >图书馆</text>
+<text x="1159" y="1671" text-anchor="start" font-size="24" fill="#465f58" font-weight="400" class="sans" >沿简历直达学校、工作、作品、技能和成就</text>
+</svg>

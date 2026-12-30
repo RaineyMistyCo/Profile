@@ -28,6 +28,48 @@ body.is-atlas {
   font-family: var(--serif);
 }
 .atlas-copy { min-width: 0; }
+.atlas-route, .atlas-intro {
+  display: flex;
+  align-items: baseline;
+  gap: .4rem 1.25rem;
+  flex-wrap: wrap;
+}
+.atlas-route {
+  margin-bottom: 1rem;
+  font: 500 clamp(.9rem, 1.18cqw, 1.25rem) var(--sans);
+}
+.atlas-route a, .atlas-intro a { text-decoration: none; padding-block: .45rem; }
+.atlas-route .atlas-back { margin: 0; }
+.atlas-intro { font: 1rem/1.35 var(--serif); margin-top: .7rem; gap: .15em 1em; }
+.atlas-intro a:nth-child(n+3) { color: var(--rust); }
+.atlas-intro a:hover, .atlas-route a:hover { text-decoration: underline; }
+.atlas-heading h1, .atlas-entries span { overflow-wrap: anywhere; }
+.atlas-entries span { min-width: 0; }
+.atlas .atlas-picture.letterpress {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  container-type: inline-size;
+  text-align: center;
+  background: radial-gradient(circle, #fffaf0, #f2e8d6);
+}
+.letterpress strong { font: 400 8cqw/1.25 var(--serif); letter-spacing: .08em; }
+.letterpress div, .letterpress small {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  width: 74%;
+  column-gap: 1em;
+  font: clamp(.82rem, 4.3cqw, 1.6rem)/1.4 var(--serif);
+  margin-top: 4cqw;
+  color: var(--rust);
+}
+.letterpress a { padding-block: .45em; text-decoration: none; }
+.letterpress a:is(:hover,.is-pointed) { text-decoration: underline; }
+.atlas[data-page="documents"] .atlas-entries a { min-height: 2.8rem; font-size: 1.25rem; }
+.atlas[data-page="documents"] .atlas-entries small { display: none; }
+.atlas[data-page="documents"] .atlas-window { align-self: start; }
 .atlas-heading { margin-bottom: var(--atlas-gap); }
 .atlas-back {
   display: inline-block;
@@ -46,8 +88,10 @@ body.is-atlas {
 .atlas h1:focus { outline: 0; }
 .atlas h1 span { color: var(--rust); }
 .atlas[data-page="home"] h1 { white-space: nowrap; }
-.atlas:not([data-page="home"]) h1 { font-size: calc(var(--atlas-title) * .86); }
-.atlas[data-page="academy"] h1 { font-size: calc(var(--atlas-title) * 1.13); }
+.atlas:not([data-page="home"]) h1 { font-size: min(var(--atlas-title), 4.75cqw); }
+.atlas[data-page="workshop"] h1 { white-space: nowrap; }
+.atlas .atlas-links { gap: .3em 1em; }
+.atlas .atlas-heading { margin-bottom: min(1.6rem, var(--atlas-gap)); }
 .atlas-subtitle {
   margin: 0;
   font: clamp(1.17rem, 1.65cqw, 1.95rem)/1.25 var(--serif);
@@ -79,6 +123,7 @@ body.is-atlas {
   font-variant-numeric: tabular-nums;
 }
 .atlas-entries span { flex: 1; }
+.atlas-entries span, .atlas-entries b, .atlas-entries small { pointer-events: none; }
 .atlas-entries small {
   display: block;
   margin-top: .35em;
@@ -170,6 +215,9 @@ body.is-atlas {
   }
   .atlas-copy { display: contents; }
   .atlas-heading { grid-row: 1; text-align: center; }
+  .atlas-intro, .atlas-route { justify-content: center; }
+  .atlas:not([data-page="home"]) h1 { font-size: min(12vw, 4.4rem); }
+  .atlas[data-page="documents"] .atlas-window { grid-row: auto; }
   .atlas-back { margin-bottom: .5rem; }
   .atlas-window { grid-row: 2; width: var(--atlas-phone-diameter); margin-block: 1.3svh var(--atlas-gap); }
   .atlas-entries, .atlas-reading, .atlas-links { width: min(100%, 30rem); justify-self: center; }

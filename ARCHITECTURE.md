@@ -1,8 +1,8 @@
 # Profile · 交互图鉴
 
-直接打开 `index.html` 即可使用图鉴。宽屏左侧是资料和目录，右侧是圆形视窗。窄屏把视窗排在署名和选项之间。页面使用普通锚点，允许浏览器前进、后退和复制深层链接。Escape 和返回链接回到父场景。
+直接打开 `index.html` 从工作室出发，`#home` 打开[六区全景](map/README.md)。宽屏左侧是资料和目录，右侧是圆形视窗。保留可复制的锚点。每次访问在浏览器历史中记录自己的来路，Escape 和站内返回优先退回实际上一站。直接打开分享地址时才按 parent 退出。运行 `node tests/atlas.cjs` 核对可达性与跨区路径。
 
-- [场景树](modules/atlas/pages.js) 保存每一层的标题、父级、插画名和去处。每行由目标 ID、主标题、副标题组成。没有专属插画的页面沿用上一层画面。已发布的档案用 `topic` 关联原有 JSON 和离线副本。
+- [行径表](modules/atlas/pages.js) 统一管理归属、标题、物件名称、目录 entries 和快捷入口 links。没有插画时显示可点击的文字物件。单独换画时，在空间总控里配置插画和入口，再给对应地点设置 art。已发布的档案用 `topic` 关联原有 JSON 和离线副本。
 - [空间总控](modules/scene/composition/canvas.js) 中的 `atlas.page` 调整版心、列宽和画框。`atlas.illustrations` 用 `src` 指定插画，`crop` 从临时稿中选出画面。换成独立方图时移除 `crop`。按 1000 × 1000 的视窗坐标在 `targets` 中描述可点击轮廓，键名与目录的目标 ID 一致。
 - [视窗和交互](modules/atlas/atlas.js) 共用一套图片、刻度和链接渲染逻辑。图内链接和目录指向相同的锚点，无需各写一套处理函数。
 

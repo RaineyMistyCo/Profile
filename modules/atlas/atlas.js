@@ -3,7 +3,7 @@
   const pages = World.atlasPages;
   const geometry = World.geometry.atlas;
   const number = i => String(i + 1).padStart(2, '0');
-  const label = page => page.title || World.topics[page.topic].label.split(' · ')[0];
+  const label = page => page.name;
   const text = (tag, value) => {
     const el = document.createElement(tag);
     el.textContent = value;
@@ -71,6 +71,18 @@
     const archive = World.createArchive(root);
     const originalTitle = root.title;
     let current, version = 0;
+    const overview = link('home', '星球全景');
+    const route = text('nav', '');
+    route.className = 'atlas-route';
+    route.setAttribute('aria-label', '行径');
+    back.replaceWith(route);
+    route.append(back, overview);
+    const intro = text('nav', '');
+    intro.className = 'atlas-intro';
+    intro.setAttribute('aria-label', '个人资料');
+    intro.append(link('biography', 'Tingxu Chen'), link('pittsburgh', '匹兹堡大学 · 计算机科学'),
+      link('opportunities', '求职与合作'), link('documents', '简历'), link('social-links', '联系我'));
+    subtitle.after(intro);
 
     for (const [name, value] of Object.entries(geometry.page)) {
       root.body.style.setProperty('--' + name, value);
@@ -89,69 +101,148 @@
     atlas.addEventListener('pointerleave', () => highlight());
     atlas.addEventListener('focusout', () => highlight());
 
-    async function render() {
-      let hash = location.hash.slice(1);
-      try { hash = decodeURIComponent(hash); } catch { hash = ''; }
-      const section = root.getElementById(hash)?.closest('.profile-library section');
-      const id = Object.hasOwn(pages, hash) ? hash : section?.id || 'home';
-      const page = pages[id];
-      const previous = current;
-      current = id;
-      const token = ++version;
-      const home = id === 'home';
-      const title = label(page);
-      const art = page.art || pages[page.parent].art || 'world';
-      atlas.dataset.page = id;
-      root.title = home ? originalTitle : title + ' — Rainey Misty';
-      back.hidden = home;
-      if (!home) {
-        back.href = '#' + page.parent;
-        back.textContent = '←　返回' + ({home:'全景', academy:'学院', pittsburgh:'匹兹堡大学', workshop:'工作室'})[page.parent];
-      }
-      if (home) heading.replaceChildren('Rainey ', text('em', 'Misty'));
-      else heading.textContent = title;
-      heading.append(text('span', '.'));
-      subtitle.textContent = page.subtitle || World.topics[page.topic].label.split(' · ')[1];
-      if (page.translation) subtitle.append(text('small', page.translation));
-      entries.replaceChildren();
-      entries.hidden = !page.entries;
-      for (const [i, [target, name, description]] of (page.entries || []).entries()) {
-        const row = link(target, '');
-        const caption = text('span', name);
-        caption.append(text('small', description));
-        if (page.art) row.append(text('b', number(i)));
-        row.append(caption);
-        entries.append(row);
-      }
-      links.hidden = !page.links;
-      links.replaceChildren(...(page.links || []).map(([target, name]) => link(target, name)));
-      reading.hidden = !page.topic && !page.note;
-      reading.textContent = page.note || '';
-      highlight();
-      draw(figure, art);
-      if (previous) {
-        const origin = pages[previous].parent === id && atlas.querySelector('.atlas-copy [data-to="' + previous + '"]');
-        (origin || heading).focus({ preventScroll: true });
-        window.scrollTo(0, 0);
-      }
-      if (!page.topic) return;
-      const content = await archive.load(page.topic);
-      if (version !== token) return;
-      const template = document.createElement('template');
-      template.innerHTML = content.html;
-      const article = template.content.getElementById(hash);
-      archive.prepareReadingCopy(template.content);
-      reading.replaceChildren(template.content);
-      if (article) article.scrollIntoView({ block: 'nearest' });
+    function item(entry) {
+      const [id, name] = Array.isArray(entry) ? entry : [entry];
+      const a = link(id, name || pages[id].name);
+      a.dataset.to = id;
+      return a;
     }
+
+    // A future illustration can be enabled one scene at a time with page.art.
+    function picture(page) {
+      const targets = figure.querySelector('.atlas-targets');
+      const holder = figure.querySelector('.atlas-picture');
+      targets.replaceChildren();
+      targets.style.display = page.art ? '' : 'none';
+      holder.classList.toggle('letterpress', !page.art);
+      delete figure.dataset.art;
+      if (page.art) return draw(figure, page.art);
+      const title = text('strong', page.object);
+      const places = text('div', '');
+      for (const id of page.entries) {
+        const a = item(id);
+        if (page !== pages.home && page.entries.length <= 6 && !pages[id].article) {
+          a.textContent = pages[id].object;
+          a.setAttribute('aria-label', a.textContent + ' · ' + pages[id].name);
+        }
+        places.append(a);
+      }
+      holder.replaceChildren(title);
+      if (page.entries.length && page.entries.length <= 6) holder.append(places);
+      else holder.append(text('small', page.name));
+    }
+
+    function row(id, i) {
+      const target = pages[id];
+      const a = item(id);
+      const caption = text('span', id === 'workshop' ? 'Workshop' : target.title);
+      caption.append(text('small', target.article ? target.object : target.name));
+      a.replaceChildren(text('b', number(i)), caption);
+      return a;
+    }
+
+    function address() {
+      let id = location.hash.slice(1);
+      try { id = decodeURIComponent(id); } catch { return 'workshop'; }
+      return Object.hasOwn(pages, id) ? id : 'workshop';
+    }
+
+    async function render() {
+      const id = address();
+      const page = pages[id];
+      const state = history.state?.atlas === id ? history.state : { atlas: id };
+      const from = state.from;
+      const exit = from || page.parent;
+      const token = ++version;
+      current = id;
+      atlas.dataset.page = id;
+      root.title = id === 'workshop' ? originalTitle : page.title + ' — Rainey Misty';
+      back.hidden = !exit || (!from && exit === 'home');
+      if (exit) {
+        back.href = '#' + exit;
+        back.textContent = (from ? '← 返回' : '去') + pages[exit].name;
+      }
+      overview.hidden = id === 'home' || from === 'home';
+      route.hidden = !exit && overview.hidden;
+      intro.hidden = id !== 'workshop';
+      heading.replaceChildren(page.title);
+      if (page.title === 'Rainey Misty') heading.replaceChildren('Rainey ', text('em', 'Misty'));
+      heading.append(text('span', '.'));
+      subtitle.textContent = page.subtitle || page.name;
+      entries.replaceChildren(...page.entries.map(row));
+      entries.hidden = !page.entries.length;
+      const shortcuts = page.links.filter(entry => from || (Array.isArray(entry) ? entry[0] : entry) !== exit);
+      links.replaceChildren(...shortcuts.map(item));
+      links.hidden = !shortcuts.length;
+      picture(page);
+      highlight();
+      reading.replaceChildren();
+      reading.hidden = true;
+      heading.focus({ preventScroll: true });
+      window.scrollTo(0, 0);
+
+      if (page.topic) {
+        const result = await archive.load(page.topic);
+        if (token !== version) return;
+        const template = root.createElement('template');
+        template.innerHTML = result.html;
+        if (page.article) {
+          const article = template.content.getElementById(page.article);
+          article?.querySelector('h3')?.remove();
+          template.content.replaceChildren(...(article ? [...article.childNodes] : []));
+        }
+        archive.prepareReadingCopy(template.content);
+        reading.append(template.content);
+      }
+      if (!reading.textContent.trim() && !page.entries.length && !page.art) {
+        reading.textContent = page.name + ' · 内容待补充';
+      }
+      reading.hidden = !reading.textContent.trim();
+      if (state.focus != null) {
+        atlas.querySelectorAll('a')[state.focus]?.focus({ preventScroll: true });
+        window.scrollTo(0, state.y);
+      }
+    }
+
+    // Store the incoming door on each visit, including repeated visits to the same place.
+    history.scrollRestoration = 'manual';
+    function goBack() {
+      if (back.hidden) {
+        if (!overview.hidden) overview.click();
+        return;
+      }
+      if (history.state?.atlas === current && history.state.from) {
+        history.back();
+      } else {
+        history.replaceState({ atlas: pages[current].parent }, '', back.href);
+        render();
+      }
+    }
+    atlas.addEventListener('click', event => {
+      const a = event.target.closest('a[href^="#"]');
+      if (!a || event.defaultPrevented || event.button || event.metaKey || event.ctrlKey ||
+          event.shiftKey || event.altKey) return;
+      const dest = a.getAttribute('href').slice(1);
+      if (!Object.hasOwn(pages, dest)) return;
+      event.preventDefault();
+      if (a === back) return goBack();
+      const state = history.state?.atlas === current ? history.state : { atlas: current };
+      const focus = [...atlas.querySelectorAll('a')].indexOf(a);
+      history.replaceState({ ...state, focus, y: window.scrollY }, '');
+      history.pushState({ atlas: dest, from: current }, '', '#' + dest);
+      render();
+    });
 
     root.querySelector('.world-section').hidden = true;
     root.querySelector('[data-profile-library]').hidden = true;
     root.body.classList.add('is-atlas');
     atlas.hidden = false;
-    window.addEventListener('hashchange', render);
+    window.addEventListener('popstate', render);
+    window.addEventListener('hashchange', () => {
+      if (current !== address()) render();
+    });
     window.addEventListener('keydown', event => {
-      if (event.key === 'Escape' && !back.hidden) back.click();
+      if (event.key === 'Escape' && !event.repeat && !event.defaultPrevented) goBack();
     });
     render();
   };
