@@ -19,15 +19,51 @@
   let frame, size, drag;
   const state = () => stack.at(-1).data;
   const clamp = ProfileWorld.clamp;
+  // 让同一张画的几圈绕共同的轴心合拢。按钮留在原位，入场时就可以点。
+  function assemble(section){
+    if(reduce.matches)return;
+    const print=section.querySelector('.imprint');
+    const layers=[[-46,0,26],[68,25.9,43],[-92,42.9,72]];
+    const pieces=layers.map(([,inner,outer])=>{
+      const piece=print.cloneNode(true);
+      piece.classList.add('turning');
+      piece.style.maskImage=`radial-gradient(circle closest-side, transparent ${inner*2}%, black ${inner*2}% ${outer*2}%, transparent ${outer*2}%)`;
+      print.before(piece);
+      return piece;
+    });
+    print.style.visibility='hidden';
+    const motions=pieces.map((piece,i)=>animate(piece,
+      {rotate:layers[i][0]+'deg',scale:String(.81+i*.07),opacity:0},
+      {rotate:'0deg',scale:'1',opacity:1},800+i*185));
+    motions.forEach(a=>a.effect.updateTiming({fill:'forwards'}));
+    Promise.allSettled(motions.map(a=>a.finished)).then(()=>{
+      print.style.visibility='';
+      pieces.forEach(piece=>piece.remove());
+    });
+  }
   function eye() {
     const [w,h,x,y,d] = plan.eye.source;
-    return `<div class="eye"><img alt="" src="assets/atlas/eye.png" style="width:${100*w/d}%;left:${50-100*x/d}%;top:${50-100*y/d}%">
+    return `<div class="eye"><div class="imprint"><img alt="" src="assets/atlas/eye.png" style="width:${100*w/d}%;left:${50-100*x/d}%;top:${50-100*y/d}%">
       <svg aria-hidden="true" style="position:absolute;pointer-events:none" viewBox="${x-d/2} ${y-d/2} ${d} ${d}">
         <path fill="#fff5e8" d="M828 508L829 498L841 484L851 483L860 501L860 507.5Z"/>
-        <svg x="826" y="476" width="37" height="32.2">${EyeRider.drawing()}</svg>
-      </svg>`+
-      Object.entries(plan.eye.doors).map(([id,[title,x,y,w,h]],i)=>
-        `<button data-go="${id}" aria-label="${title}" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%;--wait:${i*1.07}s"></button>`).join('')+'</div><div class="chart"></div><div class="messenger"></div>';
+        <g class="journey"><svg x="826" y="476" width="37" height="32.2">${EyeRider.drawing()}</svg></g>
+        <g class="embers">${motes(1121,365,7,'#c33e12')}</g>
+        <g class="breath">${motes(876,618,5,'#f9f2d7')}</g>
+        <g class="sunbeams" transform="translate(990 194)" stroke="#bf5811">
+          ${Array.from({length:36},(_,i)=>`<path transform="rotate(${10*i})" d="M0 -56v-${i%3?5:13}"/>`).join('')}
+        </g>
+        <path class="moonshine" fill="#f6cb82" d="M1126 177A21 21 0 1 0 1144 209A19 19 0 0 1 1126 177Z"/>
+        <svg x="1108" y="641" width="108" height="108" viewBox="1108 641 108 108">
+          <image class="cog-turn" width="1585" height="992" href="assets/atlas/eye.png"/>
+        </svg>
+      </svg></div>`+
+      Object.entries(plan.eye.doors).map(([id,[title,x,y,w,h]])=>
+        `<button data-go="${id}" aria-label="${title}" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%"></button>`).join('')+'</div><div class="chart"></div><div class="messenger"></div>';
+  }
+  function motes(x,y,n,color){
+    return Array.from({length:n},(_,i)=>
+      `<circle cx="${x+Math.sin(4*i)*8}" cy="${y}" r="${1.4+i%3*.65}" fill="${color}"
+        style="--lag:-${i*.71}s;--wind:${8+i*4}px"/>`).join('');
   }
   function panes(full) {
     return art.masonry()+'<div class="panes">'+plan.windows.map(([id,label])=>full?
@@ -245,14 +281,35 @@
     if(name==='sun') solar(frame.querySelector('.sun'));
     cycles.mount(frame,name,go,reduce);
     updateChart();
-    if(!below)return;
+    if(!below)return assemble(frame);
     frame.focus({preventScroll:true});
     const [x,y]=plan.entrance[name];
     const start={transform:`translate(${x*100}%,${y*100}%)`};
     const end={transform:'translate(0,0)'};
     animate(below,{opacity:1},{opacity:0},470);
     below.style.opacity=0;
-    if(trigger?.matches('[data-window], .planet, .winding, .crater, .visitor, .memory, [data-pull], .pearl, .wreck')){
+    if(trigger?.closest('.eye')&&['sun','moon','whale','ride'].includes(name)){
+      // 从画中原物的位置展开，而非从统一的圆形遮罩进入。
+      const [selector,ratio,turn]={
+        sun:['.sun',.13,-80],moon:['.moon',.05,35],
+        whale:['.whale',.15,-12],ride:['.cyclist',.046,0]
+      }[name];
+      const object=frame.querySelector(selector);
+      // transform 中的百分比位移要在缩放之外计算。
+      const source=name==='ride'?below.querySelector('.imprint:not(.turning) .journey'):trigger;
+      const a=source.getBoundingClientRect(), b=object.getBoundingClientRect();
+      const dx=a.x+a.width/2-b.x-b.width/2, dy=a.y+a.height/2-b.y-b.height/2;
+      const scale=below.querySelector('.eye').clientWidth*ratio/b.width;
+      animate(frame,{opacity:0},{opacity:1},520);
+      const base=getComputedStyle(object).transform;
+      const offset=base==='none'?'':base;
+      animate(object,{transform:`translate(${dx}px,${dy}px) ${offset} rotate(${turn}deg) scale(${scale})`},
+        {transform:`translate(0px,0px) ${offset} rotate(0deg) scale(1)`},980);
+      if(name==='ride'){
+        animate(frame.querySelector('.viaduct'),{scale:'0.1 1'},{scale:'1 1'},880);
+        animate(frame.querySelector('.views'),{translate:'-33% 0'},{translate:'-50% 0'},1100);
+      }
+    }else if(trigger?.matches('[data-window], .planet, .winding, .crater, .visitor, .memory, [data-pull], .pearl, .wreck')){
       const a=trigger.getBoundingClientRect();
       const cx=a.x+a.width/2,cy=a.y+a.height/2;
       const circle=r=>'circle('+r+'px at '+cx+'px '+cy+'px)';

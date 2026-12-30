@@ -21,16 +21,15 @@ window.Cycles = (() => {
   const door = (id,cls,inside,style='',label=names[id]) =>
     `<button class="${cls}" data-go="${id}" aria-label="${label}" style="${style}">${inside}</button>`;
   // 星仪和藤蔓的挂坠里，镶入目的地本身的缩印。
+  let inset=0;
   function miniature(id){
-    const images={
-      sun:()=>art.sky(false), moon:()=>art.sky(true), whale:()=>art.whale(true),
-      vines:art.woods, house:art.skyline, land:art.volcano, clock:art.gear, ride:EyeRider.drawing
-    };
-    const wide=['vines','house','land','whale'].includes(id);
-    const size=wide?39:35;
-    const height=wide ? size/2 : size;
+    const mask='inset-'+inset++;
+    const detail=['vines','house','land','whale'].includes(id);
+    const image=detail?art.portrait(id):id==='ride'?EyeRider.drawing():art.sky(id==='moon');
+    const size=detail?43:35;
     return dot(0,0,22,id==='whale'?'#003b63':'#fff5de','#7d4520')+
-      `<svg x="${-size/2}" y="${-height/2}" width="${size}" height="${height}" overflow="hidden">${images[id]()}</svg>`;
+      `<defs><clipPath id="${mask}"><circle r="21.5"/></clipPath></defs>
+       <g clip-path="url(#${mask})"><svg x="${-size/2}" y="${-size/2}" width="${size}" height="${size}" overflow="hidden">${image}</svg></g>`;
   }
   const seal = id => svg('-27 -27 54 54',dot(0,0,26,ink,gold,1.2)+ring(24,'#a77b48')+miniature(id));
   function stars(count=135) {
@@ -136,14 +135,27 @@ window.Cycles = (() => {
   }
   function viaduct(){
     // 两侧各留半根桥墩，重复铺设后仍是一整排连续的券拱。
+    // 用拱券的外轮廓截断石缝，暗面用密排斜线刻出。
+    const courses=many(10,j=>{
+      const y=21+j*10;
+      const end=100-Math.sqrt(99**2-(119-y)**2);
+      return `M0 ${y}H${end} M200 ${y}H${200-end}`+
+        many(Math.floor(end/18),k=>`M${k*18+6+8*(j%2)} ${y}v-9 M${200-k*18-6-8*(j%2)} ${y}v-9`);
+    });
     const arch=`<path fill="#f8e8cc" stroke="#302820" stroke-width="2" d="M-1 0H201V230H186V119a86 86 0 0 0 -172 0V230H-1Z"/>
-      <path fill="#554d43" d="M14 230V119a86 86 0 0 1 172 0a82 85 0 0 0 -164 0V230Z"/>
+      <path d="${courses}" stroke="#935e39" stroke-width="1.2" fill="none"/>
+      <path fill="#4a382e" d="M14 230V119a86 86 0 0 1 172 0a77 80 0 0 0 -154 0V230Z"/>
+      <path stroke="#c58951" stroke-width="1.2" d="${many(16,i=>`M16 ${119+7*i}l14 6`)}"/>
+      <path d="M0 15H200M0 116H18M182 116H200" stroke="#7e492c" stroke-width="4"/>
+      <path d="M0 4H200" stroke="#b4794e" stroke-dasharray="17 1" stroke-width="4"/>
+      <path d="M10 119a90 90 0 0 1 180 0" stroke="#ce915d" stroke-width="9" fill="none"/>
       <path d="M5 230V119a95 95 0 0 1 190 0V230 M1 230V119a99 99 0 0 1 198 0V230 M0 7H200M0 14H200" fill="none" stroke="#352b25" stroke-width="1.7"/>
       <path stroke="#614e3f" stroke-width="5" stroke-dasharray="1 2" d="M0 10H200"/>
       <path fill="none" stroke="#463831" stroke-width="1.4" d="${many(9,j=>`M0 ${121+j*13}H14 M186 ${121+j*13}H200`)}"/>
       <path stroke="#38332d" stroke-width="12" stroke-dasharray="1 3" d="M9 122v110 M192 122v110"/>
       <path fill="#ffefda" stroke="#2e251d" d="M0 113h17v9H0 M200 113h-17v9h17"/>
       <g transform="translate(100 119)" stroke="#362c22" stroke-width="1.2">
+        ${many(40,j=>`<path transform="rotate(${j*4.5-90})" d="M0 -85L1 -79" stroke="#e6ab73"/>`)}
         ${many(32,j=>`<path transform="rotate(${j*5.625-90})" d="M0 -86v-10m-2 2v6"/>`)}
         <path d="M-8 -102H8L5 -84H-5Z" fill="#f6d4a0"/>
       </g>`;
@@ -151,12 +163,14 @@ window.Cycles = (() => {
   }
   function ride(){
     const length=plan.terrain.length;
-    const panorama=[art.volcano(),art.woods(),art.dunes(),art.skyline()];
+    const panorama=[art.volcano(),art.woods(),art.dunes(false),art.skyline()];
     return art.orbits()+`<div class="dusk">${stars(80)}</div>
-      ${door('sun','east',art.sky(false))}
-      ${door('moon','west',art.sky(true))}
+      <div class="heavens">${door('sun','east',art.sky(false))}${door('moon','west',art.sky(true))}</div>
       <div class="ranges">${art.hills().repeat(2)}</div>
-      <div class="views">${many(length,i=>`<button data-view="${i}" aria-label="停在${plan.terrain[i]}">${panorama[i]}</button>`)}</div>
+      <div class="views">${many(length,i=>`<div class="coast">
+        <button class="ridge" data-view="${i}" aria-label="停在${plan.terrain[i]}">${panorama[i]}</button>
+        <div class="bluffs">${art.rocks(i===1||i===2)}</div>
+      </div>`)}</div>
       <div class="viaduct">${viaduct().repeat(4)}</div>
       <div class="river"></div>
       <button class="cyclist" aria-label="骑回圆中" data-go="eye">${EyeRider.drawing(false)}</button>
@@ -297,9 +311,9 @@ window.Cycles = (() => {
     const rider=frame.querySelector('.cyclist');
     const pedal=EyeRider.mount(rider);
     let miles=0,velocity=0,last,held=false;
-    const stops=[...frame.querySelectorAll('.views button')];
+    const stops=[...frame.querySelectorAll('.views .coast')];
     const span=()=>frame.clientWidth;
-    const bridge=()=>frame.querySelector('.viaduct svg').clientWidth;
+    const bridge=()=>frame.querySelector('.viaduct svg').getBoundingClientRect().width;
     let width=bridge(), bikeWidth=rider.getBoundingClientRect().width;
     function draw(){
       const h=frame.clientHeight;
@@ -313,8 +327,8 @@ window.Cycles = (() => {
       frame.style.setProperty('--range',(-100*((miles*.18%1+1)%1))+'%');
       stops.forEach((stop,i)=>{
         const d=i-miles+stops.length*Math.round((miles-i)/stops.length);
-        stop.style.transform='translateX('+d*100+'vw)';
-        stop.inert=Math.abs(d)>.55;
+        stop.style.left=d*100+'%';
+        stop.inert=Math.abs(d)>1.25;
       });
     }
     function tick(t){

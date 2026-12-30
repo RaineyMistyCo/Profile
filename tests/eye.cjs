@@ -62,7 +62,7 @@ async function explore(browser, mobile) {
   assert((await point('.moon'))[1] < before[1]);
   await visit('.submerged','ocean');
   await visit('.wreck','clock');
-  await checkMiniatures('.planet > svg > svg > svg',7);
+  await checkMiniatures('.planet > svg > g[clip-path] > svg > svg',7);
   const dial = await point('.hub');
   await drag(dial[0],dial[1]-80,110,89);
   await visit('.planet[data-go="vines"]','forest');
@@ -71,11 +71,15 @@ async function explore(browser, mobile) {
     return [Math.hypot(m.a,m.b),Math.hypot(m.c,m.d)];
   });
   assert(Math.abs(scales[0]-scales[1])<.001,'distorted foliage');
-  await checkMiniatures('.tendril button > svg > svg > svg',3);
+  await checkMiniatures('.tendril button > svg > g[clip-path] > svg > svg',3);
   await visit('[data-pull="sun"]','day');
   await visit('.sun','day');
   await page.waitForFunction(()=>document.querySelector('.sun svg')?.style.rotate);
   await visit('.sunship','ride');
+  assert.equal(await scene.locator('.views .bluffs').count(),4);
+  assert.equal(await scene.locator('.dunes image').count(),1,'second sun in the desert');
+  assert.equal(await scene.locator('.heavens').evaluate(el=>getComputedStyle(el).overflow),'hidden');
+  assert.equal(await scene.locator('.views .town').evaluate(el=>getComputedStyle(el).maskImage),'none');
   const pedals=()=>scene.locator('.cyclist .pedalling').evaluateAll(legs=>legs.map(leg=>{
     const [crank,,,boot]=leg.querySelectorAll('g');
     const axle=new DOMPoint(21,0).matrixTransform(crank.getScreenCTM());

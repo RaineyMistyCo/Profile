@@ -14,8 +14,8 @@ window.EyePlates = (() => {
   const rocks = dry=>dry ? svg('0 274 2172 222',image('scree',2172,724),'none') :
     svg('0 372 2172 240',image('basalt',2172,724),'none');
   const skyline = ()=>ridge('town',873);
-  const dunes = ()=>svg('0 0 1000 500',
-    image('sun',160,160,592,140)+image('dunes',1000,400,0,122),'xMidYMax meet','dunes');
+  const dunes = (withSun=true)=>svg('0 0 1000 500',
+    (withSun?image('sun',160,160,592,140):'')+image('dunes',1000,400,0,122),'xMidYMax meet','dunes');
   const hills = ()=>svg('0 256 2172 268',image('horizon',2172,724),'none','hills');
   let vineId=0;
   function vines(small=false,width=1200){
@@ -51,6 +51,17 @@ window.EyePlates = (() => {
     return svg(`0 0 ${width} 500`,leaf+'<g transform="translate(20 0)">'+strands(true)+'</g>'+strands(false),'xMidYMin slice');
   }
 
+  // 星仪只取最能辨认的局部，方形取景在圆形铜框内裁切。
+  function portrait(id){
+    const crops={
+      land:['558 194 654 654','volcano',1774,887],
+      vines:['332 20 640 640','cedars',2021,778],
+      house:['-8 52 775 775','town',1774,887],
+      whale:['378 -248 1332 1332','whale',1881,836]
+    };
+    const [box,name,w,h]=crops[id];
+    return svg(box,image(name,w,h));
+  }
   const whale = (full=false)=>svg(full?'0 0 1881 836':'470 0 1411 836',image('whale',1881,836));
   const gear = ()=>svg('24 27 1192 1192',image('gear',1254,1254));
 
@@ -135,5 +146,5 @@ window.EyePlates = (() => {
       ${cornice(-6)+cornice(491)+cornice(964)}
       </g>`,'none','masonry');
   }
-  return { volcano, dunes, woods, rocks, skyline, hills, vines, whale, gear, sky, orbits, masonry };
+  return { portrait, volcano, dunes, woods, rocks, skyline, hills, vines, whale, gear, sky, orbits, masonry };
 })();

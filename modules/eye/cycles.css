@@ -13,13 +13,13 @@ main > section[inert] * { animation-play-state:paused!important }
 .memory svg { transition:scale .25s }
 .memory:hover svg,.memory:focus-visible svg { scale:1.32 }
 @keyframes settle { from { opacity:0; scale:2.6 } }
-.overview .eye button::after,.tower::after,.winding::after,.gate::after,.crater::after,.dune-sun::after {
+.tower::after,.winding::after,.gate::after,.crater::after,.dune-sun::after {
   content:""; position:absolute; top:45%; left:50%; width:14px; height:14px;
   background:#fffbd1; clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);
   animation:spark 7s ease-in-out infinite both; animation-delay:var(--wait,0s); pointer-events:none
 }
 @keyframes spark { 0%,23%,100%{ opacity:0; transform:translate(-50%,-50%) scale(.2) } 10%{ opacity:.95; transform:translate(-50%,-50%) scale(1.35) rotate(90deg) } }
-.eye button[data-go=ride]::after { left:48%;top:41% }
+
 .gate,.tower,.crater,.winding,.dune-sun { touch-action:none }
 .crater { position:absolute; left:40%; top:31%; width:20%; height:26% }
 .winding { position:absolute; top:43%; left:68.4%; width:min(34cqw,28cqh); aspect-ratio:1; transform:translate(-50%,-50%);border-radius:50% }
@@ -37,7 +37,9 @@ main > section[inert] * { animation-play-state:paused!important }
 .satellite svg { filter:brightness(calc(1 + var(--twilight,0)*2)); transition:scale .3s }
 .satellite:hover svg { scale:1.14 }
 .day .far { position:absolute; height:23%; width:100%; bottom:11%; overflow:hidden; pointer-events:none }
-.orchard { position:absolute; left:3%; bottom:11%; width:min(42cqw,48cqh); aspect-ratio:2; overflow:hidden; transition:scale .5s; transform-origin:50% 100% }
+.orchard { position:absolute; left:0; bottom:11%; width:min(43cqw,75cqh); aspect-ratio:2; overflow:hidden; transition:scale .5s; transform-origin:0 100% }
+.orchard .woods { position:absolute; width:145%; height:145%; left:-45%; bottom:-1%; overflow:hidden }
+.orchard::after { content:""; position:absolute; bottom:0; left:-7%; width:92%; height:18%; background:url(../../assets/etchings/basalt.webp) right 74% / 100% 300% no-repeat }
 .orchard:hover { scale:1.025 }
 .sunship { position:absolute; bottom:10%; right:18%; width:min(14cqw,16cqh); animation:bob 6s ease-in-out infinite alternate }
 .inlet { position:absolute; bottom:0; width:100%; height:11%; overflow:hidden; pointer-events:none }
@@ -115,21 +117,27 @@ main > section[inert] * { animation-play-state:paused!important }
 .ride .firmament { max-height:52% }
 .ride .west { filter:brightness(calc(3 - 2 * var(--daylight))) }
 .dusk { background:linear-gradient(#0d203c,#34607a 50%,#ffbc82); opacity:calc(1 - var(--daylight)) }
-.ride .east,.ride .west { position:absolute; width:min(16cqw,17cqh); aspect-ratio:1; border-radius:50% }
+.heavens { position:absolute; inset:0 0 40%; overflow:hidden; pointer-events:none }
+.ride .east,.ride .west { pointer-events:auto; position:absolute; width:min(16cqw,17cqh); aspect-ratio:1; border-radius:50% }
 .ride .east { left:22%; top:var(--sun-y) }
 .ride .west { right:20%; top:var(--moon-y) }
 .ranges { position:absolute; width:100%; display:flex; height:27%; bottom:40%; pointer-events:none; translate:var(--range) 0 }
 .ranges svg { flex:none; overflow:hidden }
-.views::before,.views::after { content:""; position:absolute; bottom:0; width:42%; height:min(6cqw,8cqh); background:url(../../assets/etchings/basalt.webp) right 77.2% / 145% 300% no-repeat; z-index:1 }
-.views::before { left:0; width:28%; height:min(4cqw,6cqh) }
-.views::after { right:0; scale:-1 1 }
-.views { position:absolute; width:100%; bottom:40%; pointer-events:none }
-.views button { width:min(81cqw,85cqh); position:absolute; bottom:0; left:50%; translate:-50% 0; aspect-ratio:2; pointer-events:none; overflow:hidden }
-.views button::after { content:""; position:absolute; inset:36% 0 0; pointer-events:auto }
+.views { --span:min(103cqw,114cqh); position:absolute; width:max(40cqw,calc(var(--span)*.83)); bottom:40%; left:50%; translate:-50% 0; pointer-events:none }
+.views .ridge { pointer-events:none; overflow:hidden }
+.views .ridge::after { content:""; position:absolute; inset:36% 10% 0; pointer-events:auto }
+.views .ridge[data-view="1"] { width:calc(var(--span)*1.15); clip-path:polygon(0 99%,4% 86%,12% 72%,20% 0,85% 0,98% 83%,100% 100%,0 100%) }
+.views .ridge .woods { height:120%; width:120%; position:absolute; bottom:0; left:-10% }
+.views .bluffs { pointer-events:none }
+.views .coast:first-child .bluffs { height:calc(var(--span)*.085); translate:-75% 0 }
+.views .coast:nth-child(2) .bluffs { height:calc(var(--span)*.14); translate:-46% 0 }
+.views .coast:nth-child(3) .bluffs { height:calc(var(--span)*.12); translate:-43% 0 }
+.views .coast:nth-child(4) .bluffs { height:calc(var(--span)*.09) }
+.views .ridge[data-view="2"] { clip-path:polygon(0 100%,0 92%,3% 81%,6% 73%,9% 68%,12% 59%,16% 53%,19% 44%,23% 36%,26% 18%,91% 3%,96% 65%,100% 88%,100% 100%) }
 
 .river { position:absolute; top:calc(var(--deck) + min(13cqw,13cqh)); width:100%; bottom:0; overflow:hidden }
 .viaduct { position:absolute; top:var(--deck); display:flex; width:100%; height:min(19cqw,20cqh); translate:var(--distance) 0; pointer-events:none }
-.viaduct svg { flex:none; width:max(54cqw,84cqh); overflow:hidden }
+.viaduct svg { flex:none; width:max(51cqw,68cqh); overflow:hidden }
 .cyclist { position:absolute; top:var(--deck); left:34%; width:min(16cqw,18cqh); aspect-ratio:240/209; translate:-50% -100%; filter:drop-shadow(0 0 1px #fff1ce) }
 .diver { position:absolute; bottom:3%; right:13%; width:min(35cqw,25cqh); animation:drift 8s ease-in-out alternate infinite }
 @media(max-width:600px){
@@ -145,7 +153,7 @@ main > section[inert] * { animation-play-state:paused!important }
 }
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after { animation:none!important; transition:none!important }
-  .eye button::after,.tower::after,.winding::after,.crater::after,.gate::after,.dune-sun::after { display:none }
+  .tower::after,.winding::after,.crater::after,.gate::after,.dune-sun::after { display:none }
 }
 
 /* 走过的风景在鲸背上重逢。 */
