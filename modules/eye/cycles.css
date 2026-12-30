@@ -130,8 +130,7 @@ main > section[inert] * { animation-play-state:paused!important }
 .river { position:absolute; top:calc(var(--deck) + min(13cqw,13cqh)); width:100%; bottom:0; overflow:hidden }
 .viaduct { position:absolute; top:var(--deck); display:flex; width:100%; height:min(19cqw,20cqh); translate:var(--distance) 0; pointer-events:none }
 .viaduct svg { flex:none; width:max(54cqw,84cqh); overflow:hidden }
-.cyclist { position:absolute; bottom:39.8%; left:34%; width:min(12cqw,12cqh); translate:-50% 0; filter:drop-shadow(0 0 1px #fff7d7) }
-.spokes { rotate:var(--revs) }
+.cyclist { position:absolute; top:var(--deck); left:34%; width:min(16cqw,18cqh); aspect-ratio:240/209; translate:-50% -100%; filter:drop-shadow(0 0 1px #fff1ce) }
 .diver { position:absolute; bottom:3%; right:13%; width:min(35cqw,25cqh); animation:drift 8s ease-in-out alternate infinite }
 @media(max-width:600px){
   .submerged { width:52cqw;top:26% }
@@ -142,7 +141,7 @@ main > section[inert] * { animation-play-state:paused!important }
   .day .far,.shore,.ranges {height:min(18cqh,27cqw)}
   .orchard { width:58cqw }
   .overview .eye button { min-width:30px; min-height:30px }
-  .cyclist { width:14cqw }
+  .cyclist { width:min(24cqw,19cqh) }
 }
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after { animation:none!important; transition:none!important }

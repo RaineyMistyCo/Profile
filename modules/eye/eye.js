@@ -21,7 +21,11 @@
   const clamp = ProfileWorld.clamp;
   function eye() {
     const [w,h,x,y,d] = plan.eye.source;
-    return `<div class="eye"><img alt="" src="assets/atlas/eye.png" style="width:${100*w/d}%;left:${50-100*x/d}%;top:${50-100*y/d}%">`+
+    return `<div class="eye"><img alt="" src="assets/atlas/eye.png" style="width:${100*w/d}%;left:${50-100*x/d}%;top:${50-100*y/d}%">
+      <svg aria-hidden="true" style="position:absolute;pointer-events:none" viewBox="${x-d/2} ${y-d/2} ${d} ${d}">
+        <path fill="#fff5e8" d="M828 508L829 498L841 484L851 483L860 501L860 507.5Z"/>
+        <svg x="826" y="476" width="37" height="32.2">${EyeRider.drawing()}</svg>
+      </svg>`+
       Object.entries(plan.eye.doors).map(([id,[title,x,y,w,h]],i)=>
         `<button data-go="${id}" aria-label="${title}" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%;--wait:${i*1.07}s"></button>`).join('')+'</div><div class="chart"></div><div class="messenger"></div>';
   }

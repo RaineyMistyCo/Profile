@@ -71,7 +71,18 @@ async function explore(browser, mobile) {
   await visit('.sun','day');
   await page.waitForFunction(()=>document.querySelector('.sun svg')?.style.rotate);
   await visit('.sunship','ride');
+  const pedals=()=>scene.locator('.cyclist .pedalling').evaluateAll(legs=>legs.map(leg=>{
+    const [crank,,,boot]=leg.querySelectorAll('g');
+    const axle=new DOMPoint(21,0).matrixTransform(crank.getScreenCTM());
+    const sole=new DOMPoint(11,12).matrixTransform(boot.getScreenCTM());
+    return {angle:crank.getAttribute('transform'),gap:Math.hypot(axle.x-sole.x,axle.y-sole.y)};
+  }));
+  const resting=await pedals();
+  assert.equal(resting.length,2);
   await drag(...(mobile?[290,328,-219,2]:[900,344,-670,2]));
+  const riding=await pedals();
+  assert(resting.concat(riding).every(p=>p.gap<.1),'shoe lost contact with pedal');
+  assert(riding.every((p,i)=>p.angle!==resting[i].angle),'pedals stopped');
   await visit('.cyclist','overview');
   await visit('.visitor','ark');
   await visit('.hamlet','house');

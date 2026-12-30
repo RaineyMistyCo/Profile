@@ -24,7 +24,7 @@ window.Cycles = (() => {
   function miniature(id){
     const images={
       sun:()=>art.sky(false), moon:()=>art.sky(true), whale:()=>art.whale(true),
-      vines:art.woods, house:art.skyline, land:art.volcano, clock:art.gear, ride:bike
+      vines:art.woods, house:art.skyline, land:art.volcano, clock:art.gear, ride:EyeRider.drawing
     };
     const wide=['vines','house','land','whale'].includes(id);
     const size=wide?39:35;
@@ -134,16 +134,6 @@ window.Cycles = (() => {
       ${door('eye','hub','<img src="assets/atlas/eye.png" alt="" draggable="false">','','回到最初的圆')}
     </div>`;
   }
-  function bike(){
-    const wheel=x=>`<g transform="translate(${x} 76)"><g class="spokes">`+
-      ring(21,ink,3)+radial(10,()=>path('M0 0 V-20','none',ink,.7))+dot(0,0,3,ink)+'</g></g>';
-    return svg('0 0 133 102',wheel(31)+wheel(104)+
-      path('M31 76 L51 50 65 76Z M51 50 L89 49 65 76 M46 42 L51 50 M104 76 L87 40 H95','none',ink,3)+
-      path('M44 43 Q42 37 50 31 L72 14 Q81 13 85 23 L95 39 89 43 74 27 59 41 73 55 68 64Z',ink,ink,3)+
-      dot(88,10,9,ink)+path('M48 42 L39 51 56 75','none',ink,7)+
-      '<g transform="translate(65 76)"><g class="spokes">'+
-      path('M0 -11 V11 M-5 -11 H5 M-5 11 H5','none',ink,3)+dot(0,0,4,ink)+'</g></g>');
-  }
   function viaduct(){
     // 两侧各留半根桥墩，重复铺设后仍是一整排连续的券拱。
     const arch=`<path fill="#f8e8cc" stroke="#302820" stroke-width="2" d="M-1 0H201V230H186V119a86 86 0 0 0 -172 0V230H-1Z"/>
@@ -169,7 +159,7 @@ window.Cycles = (() => {
       <div class="views">${many(length,i=>`<button data-view="${i}" aria-label="停在${plan.terrain[i]}">${panorama[i]}</button>`)}</div>
       <div class="viaduct">${viaduct().repeat(4)}</div>
       <div class="river"></div>
-      <button class="cyclist" aria-label="骑回圆中" data-go="eye">${bike()}</button>
+      <button class="cyclist" aria-label="骑回圆中" data-go="eye">${EyeRider.drawing(false)}</button>
       ${door('whale','diver',art.whale(true))}`;
   }
   // Pointer capture starts only after a drag so every stop can be tapped as well.
@@ -293,19 +283,22 @@ window.Cycles = (() => {
   }
 
   function mountRide(frame,reduce){
+    const rider=frame.querySelector('.cyclist');
+    const pedal=EyeRider.mount(rider);
     let miles=0,velocity=0,last,held=false;
     const stops=[...frame.querySelectorAll('.views button')];
     const span=()=>frame.clientWidth;
     const bridge=()=>frame.querySelector('.viaduct svg').clientWidth;
-    let width=bridge();
+    let width=bridge(), bikeWidth=rider.getBoundingClientRect().width;
     function draw(){
       const h=frame.clientHeight;
       const phase=miles*Math.PI/2;
       frame.style.setProperty('--daylight',.5+.5*Math.cos(phase));
       frame.style.setProperty('--sun-y',(.08+.58*(1-Math.cos(phase)))*h+'px');
       frame.style.setProperty('--moon-y',(.08+.58*(1+Math.cos(phase)))*h+'px');
-      frame.style.setProperty('--distance',-((miles*span()*1.65%width+width)%width)+'px');
-      frame.style.setProperty('--revs',miles*span()*1.65/Math.min(span()*.028,h*.032)+'rad');
+      const distance=miles*span()*1.65;
+      frame.style.setProperty('--distance',-((distance%width+width)%width)+'px');
+      pedal(distance,bikeWidth);
       frame.style.setProperty('--range',(-100*((miles*.18%1+1)%1))+'%');
       stops.forEach((stop,i)=>{
         const d=i-miles+stops.length*Math.round((miles-i)/stops.length);
@@ -325,10 +318,15 @@ window.Cycles = (() => {
       if(!reduce.matches)requestAnimationFrame(tick);
     }
     const watcher=new ResizeObserver(()=>{
-      if(frame.isConnected){width=bridge();draw();}
+      if(frame.isConnected){
+        width=bridge();
+        bikeWidth=rider.getBoundingClientRect().width;
+        draw();
+      }
       else watcher.disconnect();
     });
     watcher.observe(frame);
+    watcher.observe(rider);
     track(frame,()=>{held=true;return {start:miles};},(p,e)=>{
       const next=p.start-p.dx/span();
       velocity=clamp((next-miles)/Math.max(10,e.timeStamp-p.last),-.0015,.0015);

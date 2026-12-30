@@ -7,6 +7,7 @@
 - `horizon` 是远山。`basalt` 和 `scree` 跨过相邻地形的交界。`volcano`、`cedars`、`dunes` 和 `town` 串成横向循环的长卷。`woods` 是旧版森林。
 - `strata` 在进入长卷时绘制为两段连续岩层，`gear` 单独转动。`depths` 是海底，`whale` 和鱼群单独游动。
 - `sun`、`moon` 和 `canopy` 也用于窗景。月相由 SVG 遮罩控制，星轨、桥和楼房立面由代码绘制。
+- [长桥女骑手](modules/eye/rider.js) 是手绘 SVG。圆形首页和星仪用简化的车轮，首页用小范围的底色覆盖原图上的旧骑手。长桥近景按桥面位移计算车轮、踏板和双腿的位置。
 
 旧版[树木](assets/vegetation/tree.png) 保留透明背景的原稿与同尺寸的 [WebP](assets/vegetation/tree.webp)。原稿使用内置图像生成工具，WebP 由 Sharp 以 quality 87、effort 5 导出。
 
