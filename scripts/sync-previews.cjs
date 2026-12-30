@@ -1,5 +1,6 @@
 const fs = require('node:fs');
 const html = fs.readFileSync('index.html','utf8').replaceAll('\r','');
+const stylesheet = html.match(/href="(profile\.css(?:\?[^"]*)?)"/)[1];
 const extract = (from,to) => html.slice(html.indexOf(from),html.indexOf(to,html.indexOf(from)));
 const pages = { scene:'完整街区', composition:'构图', buildings:'建筑', vegetation:'植物', characters:'人物', underground:'地层', camera:'镜头', 'reading-panel':'阅读面板', playback:'播放控制' };
 const viewport = extract('<div class="world-viewport"', '</section>')
@@ -19,7 +20,7 @@ for (const [id,label] of Object.entries(pages)) {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${label} · Profile</title>
-  <link rel="stylesheet" href="../profile.css">
+  <link rel="stylesheet" href="../${stylesheet}">
   <link rel="stylesheet" href="preview.css">
   <script src="../adaptive-motion.js"></script>
   ${scripts.trim()}
