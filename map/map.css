@@ -13,6 +13,7 @@
   white-space: nowrap;
 }
 .map-open:hover { text-decoration: underline; }
+.atlas-route .tour-onward { color: var(--rust); }
 .route-map {
   position: absolute;
   inset: 0 var(--atlas-margin);

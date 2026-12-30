@@ -27,6 +27,16 @@ module.exports = async (page, url) => {
     assert.equal(await mode.inputValue(), '3');
   }
   await mode.selectOption('near');
+  await map.locator('.map-close').click();
+  assert.ok(await page.locator('.tour-onward').isHidden());
+  await open.click();
+  await mode.selectOption('3');
+  await map.locator('.map-close').click();
+  for (const id of [...stops.slice(1), stops[0]]) {
+    await page.locator('.tour-onward').click();
+    await at(id);
+  }
+  await open.click();
   await map.locator('.map-jump').selectOption('documents');
   await at('documents');
   await open.click();

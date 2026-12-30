@@ -29,6 +29,7 @@ module.exports = async (page, home) => {
           observer.observe(atlas.querySelector('.atlas-reading'), {childList: true});
         });
         const seen = new Set();
+        const roads = new Set();
         let sheet = 0;
         do {
           if (sheet) next.click();
@@ -51,11 +52,17 @@ module.exports = async (page, home) => {
               check(el.contains(document.elementFromPoint(x, y)), 'covered ' + el.textContent);
             }
             if (el.closest('.atlas-entries')) seen.add(el.dataset.to);
+            if (el.matches('.atlas-copy a[href^="#"]:not(.atlas-back)')) {
+              roads.add(el.getAttribute('href').slice(1));
+            }
           }
           const content = atlas.querySelector('.atlas-spread');
           check(content.scrollHeight <= content.clientHeight + 1, 'internal overflow');
         } while (next.offsetWidth && !next.disabled);
         checkEntries(page.entries, seen, id);
+        for (const dest of ProfileWorld.routes.exits[id].keys()) {
+          if (!roads.has(dest)) throw Error('Missing scene exit ' + id + ' → ' + dest);
+        }
       }
       function checkEntries(ids, seen, id) {
         if (!ids.every(key => seen.has(key))) throw Error('Missing entry on ' + id);

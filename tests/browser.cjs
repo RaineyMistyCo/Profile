@@ -324,7 +324,7 @@ function load(file) {
         await touch.waitForSelector('[data-page="'+id+'"]');
         assert(await touch.evaluate(()=>document.scrollingElement.scrollHeight <= innerHeight));
       }
-      await touch.locator('.atlas-links a').tap();
+      await touch.locator('.atlas-links [data-to="experience"]').tap();
       await touch.locator('.atlas-entries [data-to="experience-2"]').tap();
       await touch.waitForSelector('[data-page="experience-2"]');
       await touch.goto(local + '?frame=street');

@@ -20,7 +20,7 @@
     return element;
   }
 
-  World.mountMap = (atlas, visit) => {
+  World.mountMap = (atlas, visit, setTour) => {
     const open = el('button', 'map-open', '行径地图');
     open.type = 'button';
     open.setAttribute('aria-expanded', 'false');
@@ -74,6 +74,7 @@
       if (!id) return;
       hide(id === current);
       if (id !== current) visit(id, open, guided ? mode.value : null);
+      else if (guided) setTour(mode.value);
     }
     function station(id, row, i) {
       const button = el('a', 'station');
@@ -87,7 +88,7 @@
       button.addEventListener('click', event => {
         if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
         event.preventDefault();
-        travel(id);
+        travel(id, !!selectedTour()?.stops.includes(id));
       });
       buttons.set(id, button);
       get('.map-stations').append(button);
@@ -114,7 +115,11 @@
       zone = districtOf(current);
       draw();
     };
-    close.onclick = () => hide(true);
+    close.onclick = () => {
+      hide(true);
+      const tour = selectedTour()?.stops.includes(current) ? mode.value : null;
+      if (tour !== (history.state?.tour ?? null)) setTour(tour);
+    };
     next.onclick = () => travel(nextId, !!selectedTour());
     open.onclick = () => {
       map.hidden = false;

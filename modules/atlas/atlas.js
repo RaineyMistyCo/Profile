@@ -77,6 +77,9 @@
     route.setAttribute('aria-label', '行径');
     back.replaceWith(route);
     route.append(back, overview);
+    const onward = link('home', '');
+    onward.className = 'tour-onward';
+    route.append(onward);
     const intro = text('nav', '');
     intro.className = 'atlas-intro';
     intro.setAttribute('aria-label', '个人资料');
@@ -92,7 +95,10 @@
     }
     dial(figure.querySelector('.atlas-dial'));
     const fit = World.fitAtlas(atlas);
-    const map = World.mountMap(atlas, visit);
+    const map = World.mountMap(atlas, visit, tour => {
+      history.replaceState({ ...history.state, atlas: current, tour, page: fit.page, focus: 'map' }, '');
+      render();
+    });
     function highlight(id) {
       for (const el of atlas.querySelectorAll('[data-to]')) {
         el.classList.toggle('is-pointed', el.dataset.to === id);
@@ -173,7 +179,19 @@
         back.href = '#' + exit;
         back.textContent = (from ? '← 返回' : '去') + pages[exit].name;
       }
-      overview.hidden = id === 'home' || from === 'home';
+      const trip = World.routes.tours[state.tour];
+      const index = trip?.stops.indexOf(id) ?? -1;
+      onward.hidden = index < 0;
+      if (index >= 0) {
+        const next = trip.stops[(index + 1) % trip.stops.length];
+        onward.href = '#' + next;
+        onward.dataset.to = next;
+        onward.textContent = '下一站 → ' + pages[next].name;
+        onward.title = trip.name + ' · ' + trip.cues[index];
+      } else {
+        onward.removeAttribute('data-to');
+      }
+      overview.hidden = id === 'home' || from === 'home' || !onward.hidden;
       intro.hidden = id !== 'workshop';
       heading.replaceChildren(page.title);
       if (page.title === 'Rainey Misty') heading.replaceChildren('Rainey ', text('em', 'Misty'));
@@ -181,7 +199,18 @@
       subtitle.textContent = page.subtitle || page.name;
       entries.replaceChildren(...page.entries.map(row));
       entries.hidden = !page.entries.length;
-      const shortcuts = page.links.filter(entry => from || (Array.isArray(entry) ? entry[0] : entry) !== exit);
+      // Keep the directory and authored link labels. Every remaining directed
+      // exit gets a real scene link, including doors back to the last location.
+      const shown = new Set(page.entries);
+      if (!overview.hidden) shown.add('home');
+      if (!onward.hidden) shown.add(onward.dataset.to);
+      const shortcuts = [];
+      for (const entry of [...page.links, ...World.routes.exits[id].keys()]) {
+        const dest = Array.isArray(entry) ? entry[0] : entry;
+        if (shown.has(dest)) continue;
+        shown.add(dest);
+        shortcuts.push(entry);
+      }
       links.replaceChildren(...shortcuts.map(item));
       links.hidden = !shortcuts.length;
       picture(page);
@@ -245,7 +274,7 @@
       if (!Object.hasOwn(pages, dest)) return;
       event.preventDefault();
       if (a === back) return goBack();
-      visit(dest, a);
+      visit(dest, a, dest === onward.dataset.to ? history.state.tour : null);
     });
 
     root.querySelector('.world-section').hidden = true;
