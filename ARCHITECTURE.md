@@ -3,7 +3,8 @@
 直接打开 `index.html` 从工作室出发，`#home` 打开[六区全景](map/README.md)。宽屏左侧是资料和目录，右侧是圆形视窗。保留可复制的锚点。每次访问在浏览器历史中记录自己的来路，Escape 和站内返回优先退回实际上一站。直接打开分享地址时才按 parent 退出。运行 `node tests/atlas.cjs` 核对可达性与跨区路径。
 
 - [行径表](modules/atlas/pages.js) 统一管理归属、标题、物件名称、目录 entries 和快捷入口 links。没有插画时显示可点击的文字物件。单独换画时，在空间总控里配置插画和入口，再给对应地点设置 art。已发布的档案用 `topic` 关联原有 JSON 和离线副本。
-- [空间总控](modules/scene/composition/canvas.js) 中的 `atlas.page` 决定版心、页边距和页头。`atlas.compose(w, h, level)` 根据页头下方的净宽高，统一决定构图方向、文字栏宽、圆框、字号、行高和留白。请在这里改比例。
+- [有向路网](map/routes.js) 把各地目录、跨区路径与环线合并去重。[行径地图](map/map.js) 负责直达、最短路径预览和沿环线行进。地图打开时 Escape 先合上地图。运行 `node tests/routes.cjs` 检查全图及移除区域入口后的强连通性，改动后核对[逐站表和总图](map/network.md)。
+- [空间总控](modules/scene/composition/canvas.js) 中的 `atlas.page` 决定版心、页边距和页头。`atlas.compose(w, h, level)` 根据页头下方的净宽高，统一决定构图方向、文字栏宽、圆框、字号、行高和留白。行径地图的圆盘、刻度和小屏站位由 `atlas.chart` 控制。
 - [单屏排版](modules/atlas/fit.js) 在场景切换、资料载入、字体就绪和画幅变化时重新测量。先收紧间距和目录，内容仍放不下再分页。站内返回保留页码。禁止依赖滚动、裁切或关闭浏览器缩放来容纳内容。运行 `node tests/browser.cjs atlas` 核对所有地点、手机横竖屏和长内容翻页。
 - `atlas.illustrations` 用 `src` 指定插画，`crop` 从临时稿中选出画面。换成独立方图时移除 `crop`。按 1000 × 1000 的视窗坐标在 `targets` 中描述可点击轮廓，键名与目录的目标 ID 一致。
 - [视窗和交互](modules/atlas/atlas.js) 共用一套图片、刻度和链接渲染逻辑。图内链接和目录指向相同的锚点，无需各写一套处理函数。

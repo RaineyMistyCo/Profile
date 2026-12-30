@@ -92,6 +92,7 @@
     }
     dial(figure.querySelector('.atlas-dial'));
     const fit = World.fitAtlas(atlas);
+    const map = World.mountMap(atlas, visit);
     function highlight(id) {
       for (const el of atlas.querySelectorAll('[data-to]')) {
         el.classList.toggle('is-pointed', el.dataset.to === id);
@@ -123,16 +124,19 @@
       if (page.art) return draw(figure, page.art);
       const title = text('strong', page.object);
       const places = text('div', '');
-      for (const id of page.entries) {
+      // If there is no directory, the plate offers three ways out of the scene.
+      const nearby = !page.entries.length;
+      const stops = nearby ? [...World.routes.exits[current].keys()].slice(0, 3) : page.entries;
+      for (const id of stops) {
         const a = item(id);
-        if (page !== pages.home && page.entries.length <= 6 && !pages[id].article) {
+        if (!nearby && page !== pages.home && page.entries.length <= 6 && !pages[id].article) {
           a.textContent = pages[id].object;
           a.setAttribute('aria-label', a.textContent + ' · ' + pages[id].name);
         }
         places.append(a);
       }
       holder.replaceChildren(title);
-      if (page.entries.length && page.entries.length <= 6) holder.append(places);
+      if (stops.length && stops.length <= 6) holder.append(places);
       else holder.append(text('small', page.name));
     }
 
@@ -161,6 +165,7 @@
       const token = ++version;
       fit.reset();
       current = id;
+      map.arrive(id, state.tour);
       atlas.dataset.page = id;
       root.title = id === 'workshop' ? originalTitle : page.title + ' — Rainey Misty';
       back.hidden = !exit || (!from && exit === 'home');
@@ -169,7 +174,6 @@
         back.textContent = (from ? '← 返回' : '去') + pages[exit].name;
       }
       overview.hidden = id === 'home' || from === 'home';
-      route.hidden = !exit && overview.hidden;
       intro.hidden = id !== 'workshop';
       heading.replaceChildren(page.title);
       if (page.title === 'Rainey Misty') heading.replaceChildren('Rainey ', text('em', 'Misty'));
@@ -207,7 +211,8 @@
       reading.hidden = !reading.textContent.trim();
       fit.layout(state.page ?? 0);
       if (state.focus != null) {
-        atlas.querySelectorAll('a')[state.focus]?.focus({ preventScroll: true });
+        const trigger = state.focus === 'map' ? map.open : atlas.querySelectorAll('a')[state.focus];
+        trigger?.focus({ preventScroll: true });
       }
     }
 
@@ -225,6 +230,13 @@
         render();
       }
     }
+    function visit(dest, trigger, tour = null) {
+      const state = history.state?.atlas === current ? history.state : { atlas: current };
+      const focus = trigger === map.open ? 'map' : [...atlas.querySelectorAll('a')].indexOf(trigger);
+      history.replaceState({ ...state, focus, page: fit.page }, '');
+      history.pushState({ atlas: dest, from: current, tour }, '', '#' + dest);
+      render();
+    }
     atlas.addEventListener('click', event => {
       const a = event.target.closest('a[href^="#"]');
       if (!a || event.defaultPrevented || event.button || event.metaKey || event.ctrlKey ||
@@ -233,11 +245,7 @@
       if (!Object.hasOwn(pages, dest)) return;
       event.preventDefault();
       if (a === back) return goBack();
-      const state = history.state?.atlas === current ? history.state : { atlas: current };
-      const focus = [...atlas.querySelectorAll('a')].indexOf(a);
-      history.replaceState({ ...state, focus, page: fit.page }, '');
-      history.pushState({ atlas: dest, from: current }, '', '#' + dest);
-      render();
+      visit(dest, a);
     });
 
     root.querySelector('.world-section').hidden = true;
@@ -249,7 +257,7 @@
       if (current !== address()) render();
     });
     window.addEventListener('keydown', event => {
-      if (event.key === 'Escape' && !event.repeat && !event.defaultPrevented) goBack();
+      if (event.key === 'Escape' && !event.repeat && !event.defaultPrevented && !map.close()) goBack();
     });
     render();
   };

@@ -1,0 +1,1180 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2100" height="2080" viewBox="0 0 2100 2080" role="img" aria-label="全站有向路网。三十九个地点，二百二十六条有向边。">
+<style>text{font-family:"Noto Serif SC","Songti SC","SimSun",serif}.latin{font-family:Georgia,serif;font-style:italic}.sans{font-family:"Microsoft YaHei","Noto Sans SC",sans-serif}path{stroke-linecap:round;stroke-linejoin:round}</style>
+<rect width="2100" height="2080" fill="#fcf9f1"/>
+<text x="84" y="106" text-anchor="start" font-size="58" fill="#183c35" font-weight="700" class="" letter-spacing="7">行径地图</text>
+<text x="407" y="100" text-anchor="start" font-size="36" fill="#53685e" font-weight="400" class="latin" >Rainey Misty   /   Atlas</text>
+<text x="2016" y="99" text-anchor="end" font-size="32" fill="#183c35" font-weight="500" class="sans" >39 个地点      226 条有向边      14 条环线</text>
+<path d="M84 151H2016" stroke="#bcb29a" stroke-width="1.6" fill="none" />
+<defs>
+<marker id="m0" viewBox="0 0 12 12" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="11" refY="6" orient="auto"><path d="M0 0L12 6L0 12L3 6Z" fill="#183c35"/></marker>
+<marker id="m1" viewBox="0 0 12 12" markerUnits="userSpaceOnUse" markerWidth="20" markerHeight="20" refX="11" refY="6" orient="auto"><path d="M0 0L12 6L0 12L3 6Z" fill="#b3441c"/></marker>
+</defs><g transform="translate(1050 1030)">
+<path d="M12.5,-733.9A734 734 0 0 1 730.4,-73" stroke="#537443" stroke-width="7" fill="none" />
+<path d="M732.4,-48.2A734 734 0 0 1 133.1,721.8" stroke="#b24a26" stroke-width="7" fill="none" />
+<path d="M108.5,725.9A734 734 0 0 1 -440.9,586.8" stroke="#996722" stroke-width="7" fill="none" />
+<path d="M-460.6,571.5A734 734 0 0 1 -730.4,73" stroke="#28786e" stroke-width="7" fill="none" />
+<path d="M-732.4,48.2A734 734 0 0 1 -548.4,-487.9" stroke="#85516d" stroke-width="7" fill="none" />
+<path d="M-531.5,-506.2A734 734 0 0 1 -12.5,-733.9" stroke="#246588" stroke-width="7" fill="none" />
+<circle cx="0" cy="0" r="180" fill="none" stroke="#e9e2d4" stroke-width="1.6"/>
+<circle cx="0" cy="0" r="355" fill="none" stroke="#e9e2d4" stroke-width="1.6"/>
+<circle cx="0" cy="0" r="530" fill="none" stroke="#e9e2d4" stroke-width="1.6"/>
+<circle cx="0" cy="0" r="671" fill="none" stroke="#e9e2d4" stroke-width="1.6"/>
+<circle cx="0" cy="0" r="704" fill="none" stroke="#e9e2d4" stroke-width="1.6"/>
+<path d="M0,-714L0,-729" stroke="#53685e" stroke-width="1.9" fill="none" />
+<path d="M19.7,-713.7L19.8,-719.7" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M39.3,-712.9L39.7,-718.9" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M59,-711.6L59.5,-717.5" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M78.5,-709.7L79.2,-715.6" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M98.1,-707.2L98.9,-713.2" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M117.5,-704.3L120,-719.1" stroke="#53685e" stroke-width="1.9" fill="none" />
+<path d="M136.9,-700.8L138,-706.6" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M156.1,-696.7L157.5,-702.6" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M175.3,-692.2L176.7,-698" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M194.3,-687.1L195.9,-692.8" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M213.1,-681.4L214.9,-687.2" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M231.8,-675.3L236.7,-689.5" stroke="#53685e" stroke-width="1.9" fill="none" />
+<path d="M250.4,-668.7L252.5,-674.3" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M268.7,-661.5L270.9,-667.1" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M286.8,-653.9L289.2,-659.4" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M304.7,-645.7L307.3,-651.1" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M322.4,-637.1L325.1,-642.4" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M339.8,-627.9L347,-641.1" stroke="#53685e" stroke-width="1.9" fill="none" />
+<path d="M357,-618.3L360,-623.5" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M373.9,-608.3L377,-613.4" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M390.5,-597.7L393.8,-602.8" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M406.8,-586.7L410.3,-591.7" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M422.9,-575.3L426.4,-580.2" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M438.5,-563.4L447.8,-575.3" stroke="#53685e" stroke-width="1.9" fill="none" />
+<path d="M453.9,-551.1L457.7,-555.8" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M468.9,-538.4L472.9,-543" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M483.6,-525.3L487.6,-529.7" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M497.9,-511.8L502.1,-516.1" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M511.8,-497.9L516.1,-502.1" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M525.3,-483.6L536.3,-493.7" stroke="#53685e" stroke-width="1.9" fill="none" />
+<path d="M538.4,-468.9L543,-472.9" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M551.1,-453.9L555.8,-457.7" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M563.4,-438.5L568.2,-442.2" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M575.3,-422.9L580.2,-426.4" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M586.7,-406.8L591.7,-410.3" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M597.7,-390.5L610.3,-398.7" stroke="#53685e" stroke-width="1.9" fill="none" />
+<path d="M608.3,-373.9L613.4,-377" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M618.3,-357L623.5,-360" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M627.9,-339.8L633.2,-342.7" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M637.1,-322.4L642.4,-325.1" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M645.7,-304.7L651.1,-307.3" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M653.9,-286.8L667.6,-292.8" stroke="#53685e" stroke-width="1.9" fill="none" />
+<path d="M661.5,-268.7L667.1,-270.9" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M668.7,-250.4L674.3,-252.5" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M675.3,-231.8L681,-233.8" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M681.4,-213.1L687.2,-214.9" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M687.1,-194.3L692.8,-195.9" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M692.2,-175.3L706.7,-179" stroke="#53685e" stroke-width="1.9" fill="none" />
+<path d="M696.7,-156.1L702.6,-157.5" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M700.8,-136.9L706.6,-138" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M704.3,-117.5L710.2,-118.5" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M707.2,-98.1L713.2,-98.9" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M709.7,-78.5L715.6,-79.2" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M711.6,-59L726.5,-60.2" stroke="#53685e" stroke-width="1.9" fill="none" />
+<path d="M712.9,-39.3L718.9,-39.7" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M713.7,-19.7L719.7,-19.8" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M714,0L720,0" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M713.7,19.7L719.7,19.8" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M712.9,39.3L718.9,39.7" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M711.6,59L726.5,60.2" stroke="#53685e" stroke-width="1.9" fill="none" />
+<path d="M709.7,78.5L715.6,79.2" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M707.2,98.1L713.2,98.9" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M704.3,117.5L710.2,118.5" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M700.8,136.9L706.6,138" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M696.7,156.1L702.6,157.5" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M692.2,175.3L706.7,179" stroke="#53685e" stroke-width="1.9" fill="none" />
+<path d="M687.1,194.3L692.8,195.9" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M681.4,213.1L687.2,214.9" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M675.3,231.8L681,233.8" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M668.7,250.4L674.3,252.5" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M661.5,268.7L667.1,270.9" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M653.9,286.8L667.6,292.8" stroke="#53685e" stroke-width="1.9" fill="none" />
+<path d="M645.7,304.7L651.1,307.3" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M637.1,322.4L642.4,325.1" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M627.9,339.8L633.2,342.7" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M618.3,357L623.5,360" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M608.3,373.9L613.4,377" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M597.7,390.5L610.3,398.7" stroke="#53685e" stroke-width="1.9" fill="none" />
+<path d="M586.7,406.8L591.7,410.3" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M575.3,422.9L580.2,426.4" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M563.4,438.5L568.2,442.2" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M551.1,453.9L555.8,457.7" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M538.4,468.9L543,472.9" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M525.3,483.6L536.3,493.7" stroke="#53685e" stroke-width="1.9" fill="none" />
+<path d="M511.8,497.9L516.1,502.1" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M497.9,511.8L502.1,516.1" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M483.6,525.3L487.6,529.7" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M468.9,538.4L472.9,543" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M453.9,551.1L457.7,555.8" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M438.5,563.4L447.8,575.3" stroke="#53685e" stroke-width="1.9" fill="none" />
+<path d="M422.9,575.3L426.4,580.2" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M406.8,586.7L410.3,591.7" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M390.5,597.7L393.8,602.8" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M373.9,608.3L377,613.4" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M357,618.3L360,623.5" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M339.8,627.9L347,641.1" stroke="#53685e" stroke-width="1.9" fill="none" />
+<path d="M322.4,637.1L325.1,642.4" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M304.7,645.7L307.3,651.1" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M286.8,653.9L289.2,659.4" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M268.7,661.5L270.9,667.1" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M250.4,668.7L252.5,674.3" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M231.8,675.3L236.7,689.5" stroke="#53685e" stroke-width="1.9" fill="none" />
+<path d="M213.1,681.4L214.9,687.2" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M194.3,687.1L195.9,692.8" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M175.3,692.2L176.7,698" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M156.1,696.7L157.5,702.6" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M136.9,700.8L138,706.6" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M117.5,704.3L120,719.1" stroke="#53685e" stroke-width="1.9" fill="none" />
+<path d="M98.1,707.2L98.9,713.2" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M78.5,709.7L79.2,715.6" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M59,711.6L59.5,717.5" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M39.3,712.9L39.7,718.9" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M19.7,713.7L19.8,719.7" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M0,714L0,729" stroke="#53685e" stroke-width="1.9" fill="none" />
+<path d="M-19.7,713.7L-19.8,719.7" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M-39.3,712.9L-39.7,718.9" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M-59,711.6L-59.5,717.5" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M-78.5,709.7L-79.2,715.6" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M-98.1,707.2L-98.9,713.2" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M-117.5,704.3L-120,719.1" stroke="#53685e" stroke-width="1.9" fill="none" />
+<path d="M-136.9,700.8L-138,706.6" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M-156.1,696.7L-157.5,702.6" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M-175.3,692.2L-176.7,698" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M-194.3,687.1L-195.9,692.8" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M-213.1,681.4L-214.9,687.2" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M-231.8,675.3L-236.7,689.5" stroke="#53685e" stroke-width="1.9" fill="none" />
+<path d="M-250.4,668.7L-252.5,674.3" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M-268.7,661.5L-270.9,667.1" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M-286.8,653.9L-289.2,659.4" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M-304.7,645.7L-307.3,651.1" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M-322.4,637.1L-325.1,642.4" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M-339.8,627.9L-347,641.1" stroke="#53685e" stroke-width="1.9" fill="none" />
+<path d="M-357,618.3L-360,623.5" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M-373.9,608.3L-377,613.4" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M-390.5,597.7L-393.8,602.8" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M-406.8,586.7L-410.3,591.7" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M-422.9,575.3L-426.4,580.2" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M-438.5,563.4L-447.8,575.3" stroke="#53685e" stroke-width="1.9" fill="none" />
+<path d="M-453.9,551.1L-457.7,555.8" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M-468.9,538.4L-472.9,543" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M-483.6,525.3L-487.6,529.7" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M-497.9,511.8L-502.1,516.1" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M-511.8,497.9L-516.1,502.1" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M-525.3,483.6L-536.3,493.7" stroke="#53685e" stroke-width="1.9" fill="none" />
+<path d="M-538.4,468.9L-543,472.9" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M-551.1,453.9L-555.8,457.7" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M-563.4,438.5L-568.2,442.2" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M-575.3,422.9L-580.2,426.4" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M-586.7,406.8L-591.7,410.3" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M-597.7,390.5L-610.3,398.7" stroke="#53685e" stroke-width="1.9" fill="none" />
+<path d="M-608.3,373.9L-613.4,377" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M-618.3,357L-623.5,360" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M-627.9,339.8L-633.2,342.7" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M-637.1,322.4L-642.4,325.1" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M-645.7,304.7L-651.1,307.3" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M-653.9,286.8L-667.6,292.8" stroke="#53685e" stroke-width="1.9" fill="none" />
+<path d="M-661.5,268.7L-667.1,270.9" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M-668.7,250.4L-674.3,252.5" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M-675.3,231.8L-681,233.8" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M-681.4,213.1L-687.2,214.9" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M-687.1,194.3L-692.8,195.9" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M-692.2,175.3L-706.7,179" stroke="#53685e" stroke-width="1.9" fill="none" />
+<path d="M-696.7,156.1L-702.6,157.5" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M-700.8,136.9L-706.6,138" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M-704.3,117.5L-710.2,118.5" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M-707.2,98.1L-713.2,98.9" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M-709.7,78.5L-715.6,79.2" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M-711.6,59L-726.5,60.2" stroke="#53685e" stroke-width="1.9" fill="none" />
+<path d="M-712.9,39.3L-718.9,39.7" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M-713.7,19.7L-719.7,19.8" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M-714,0L-720,0" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M-713.7,-19.7L-719.7,-19.8" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M-712.9,-39.3L-718.9,-39.7" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M-711.6,-59L-726.5,-60.2" stroke="#53685e" stroke-width="1.9" fill="none" />
+<path d="M-709.7,-78.5L-715.6,-79.2" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M-707.2,-98.1L-713.2,-98.9" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M-704.3,-117.5L-710.2,-118.5" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M-700.8,-136.9L-706.6,-138" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M-696.7,-156.1L-702.6,-157.5" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M-692.2,-175.3L-706.7,-179" stroke="#53685e" stroke-width="1.9" fill="none" />
+<path d="M-687.1,-194.3L-692.8,-195.9" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M-681.4,-213.1L-687.2,-214.9" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M-675.3,-231.8L-681,-233.8" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M-668.7,-250.4L-674.3,-252.5" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M-661.5,-268.7L-667.1,-270.9" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M-653.9,-286.8L-667.6,-292.8" stroke="#53685e" stroke-width="1.9" fill="none" />
+<path d="M-645.7,-304.7L-651.1,-307.3" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M-637.1,-322.4L-642.4,-325.1" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M-627.9,-339.8L-633.2,-342.7" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M-618.3,-357L-623.5,-360" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M-608.3,-373.9L-613.4,-377" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M-597.7,-390.5L-610.3,-398.7" stroke="#53685e" stroke-width="1.9" fill="none" />
+<path d="M-586.7,-406.8L-591.7,-410.3" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M-575.3,-422.9L-580.2,-426.4" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M-563.4,-438.5L-568.2,-442.2" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M-551.1,-453.9L-555.8,-457.7" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M-538.4,-468.9L-543,-472.9" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M-525.3,-483.6L-536.3,-493.7" stroke="#53685e" stroke-width="1.9" fill="none" />
+<path d="M-511.8,-497.9L-516.1,-502.1" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M-497.9,-511.8L-502.1,-516.1" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M-483.6,-525.3L-487.6,-529.7" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M-468.9,-538.4L-472.9,-543" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M-453.9,-551.1L-457.7,-555.8" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M-438.5,-563.4L-447.8,-575.3" stroke="#53685e" stroke-width="1.9" fill="none" />
+<path d="M-422.9,-575.3L-426.4,-580.2" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M-406.8,-586.7L-410.3,-591.7" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M-390.5,-597.7L-393.8,-602.8" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M-373.9,-608.3L-377,-613.4" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M-357,-618.3L-360,-623.5" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M-339.8,-627.9L-347,-641.1" stroke="#53685e" stroke-width="1.9" fill="none" />
+<path d="M-322.4,-637.1L-325.1,-642.4" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M-304.7,-645.7L-307.3,-651.1" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M-286.8,-653.9L-289.2,-659.4" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M-268.7,-661.5L-270.9,-667.1" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M-250.4,-668.7L-252.5,-674.3" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M-231.8,-675.3L-236.7,-689.5" stroke="#53685e" stroke-width="1.9" fill="none" />
+<path d="M-213.1,-681.4L-214.9,-687.2" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M-194.3,-687.1L-195.9,-692.8" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M-175.3,-692.2L-176.7,-698" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M-156.1,-696.7L-157.5,-702.6" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M-136.9,-700.8L-138,-706.6" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M-117.5,-704.3L-120,-719.1" stroke="#53685e" stroke-width="1.9" fill="none" />
+<path d="M-98.1,-707.2L-98.9,-713.2" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M-78.5,-709.7L-79.2,-715.6" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M-59,-711.6L-59.5,-717.5" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M-39.3,-712.9L-39.7,-718.9" stroke="#53685e" stroke-width="1.1" fill="none" />
+<path d="M-19.7,-713.7L-19.8,-719.7" stroke="#53685e" stroke-width="1.1" fill="none" />
+<g id="edge-home-academy"><title>星球全景 → 学院</title>
+<path d="M-15,-89 Q-38 -229 55,-684" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-home-workshop"><title>星球全景 → 工作室</title>
+<path d="M87,-22 Q225 -56 686,-2" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-home-room"><title>星球全景 → 住处</title>
+<path d="M-87,22 Q-225 56 -686,2" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-home-resume"><title>星球全景 → 图书馆</title>
+<path d="M29,85 Q75 220 59,684" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-home-ocean"><title>星球全景 → 海洋</title>
+<path d="M-75,-49 Q-194 -127 -466,-503" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-home-port"><title>星球全景 → 港口</title>
+<path d="M-43,79 Q-111 204 -463,506" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-home-biography"><title>星球全景 → 基本身份</title>
+<path d="M-90,7 Q-231 19 -677,-111" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-home-social-links"><title>星球全景 → 联系方式与账号</title>
+<path d="M-66,61 Q-171 157 -602,328" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-academy-schools"><title>学院 → 教育经历</title>
+<path d="M72,-690 Q110 -660 156,-676" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-academy-research"><title>学院 → 学术与研究</title>
+<path d="M67,-686 Q257 -330 648,-233" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-academy-notes"><title>学院 → 知识与思想</title>
+<path d="M66,-685 Q256 -278 666,-126" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-academy-pittsburgh"><title>学院 → 匹兹堡大学</title>
+<path d="M69,-688 Q219 -500 459,-517" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-academy-sichuan"><title>学院 → 四川大学</title>
+<path d="M71,-689 Q155 -611 265,-640" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-academy-workshop"><title>学院 → 工作室</title>
+<path d="M65,-685 Q262 -241 688,-9" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-academy-resume"><title>学院 → 图书馆</title>
+<path d="M60,-684 Q144 0 60,684" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-academy-ocean"><title>学院 → 海洋</title>
+<path d="M49,-686 Q-134 -390 -460,-512" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-academy-home"><title>学院 → 星球全景</title>
+<path d="M59,-684 Q75 -220 29,-85" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-schools-pittsburgh"><title>教育经历 → 匹兹堡大学</title>
+<path d="M183,-667 Q280 -518 459,-518" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-schools-sichuan"><title>教育经历 → 四川大学</title>
+<path d="M185,-669 Q217 -633 265,-641" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-schools-education"><title>教育经历 → 教育档案</title>
+<path d="M184,-668 Q253 -577 367,-588" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-schools-biography"><title>教育经历 → 基本身份</title>
+<path d="M165,-666 Q-96 -146 -676,-117" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-schools-documents"><title>教育经历 → 简历与资料</title>
+<path d="M172,-665 Q142 24 -53,684" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-pittsburgh-coursework"><title>匹兹堡大学 → 课程笔记</title>
+<path d="M481,-500 Q492 -453 538,-438" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-pittsburgh-projects"><title>匹兹堡大学 → 项目实践</title>
+<path d="M480,-500 Q497 -387 603,-342" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-pittsburgh-education"><title>匹兹堡大学 → 教育档案</title>
+<path d="M459,-517 Q400 -513 388,-572" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-pittsburgh-academy"><title>匹兹堡大学 → 学院</title>
+<path d="M460,-513 Q190 -433 66,-685" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-pittsburgh-now"><title>匹兹堡大学 → 现在与未来</title>
+<path d="M464,-505 Q-8 -15 -677,113" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-sichuan-education"><title>四川大学 → 教育档案</title>
+<path d="M292,-629 Q318 -588 367,-589" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-sichuan-stories"><title>四川大学 → 人生故事</title>
+<path d="M270,-632 Q-29 -352 -360,-573" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-sichuan-pittsburgh"><title>四川大学 → 匹兹堡大学</title>
+<path d="M291,-629 Q345 -528 459,-519" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-sichuan-schools"><title>四川大学 → 教育经历</title>
+<path d="M266,-638 Q211 -615 182,-667" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-sichuan-community"><title>四川大学 → 社会参与</title>
+<path d="M274,-629 Q-34 -36 -649,222" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-education-pittsburgh"><title>教育档案 → 匹兹堡大学</title>
+<path d="M392,-573 Q411 -528 459,-521" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-education-sichuan"><title>教育档案 → 四川大学</title>
+<path d="M368,-585 Q310 -572 289,-628" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-education-schools"><title>教育档案 → 教育经历</title>
+<path d="M368,-584 Q238 -543 180,-666" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-education-documents"><title>教育档案 → 简历与资料</title>
+<path d="M380,-572 Q192 66 -52,685" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-education-academy"><title>教育档案 → 学院</title>
+<path d="M368,-583 Q173 -505 67,-686" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-coursework-projects"><title>课程笔记 → 项目实践</title>
+<path d="M557,-414 Q560 -366 603,-343" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-coursework-research"><title>课程笔记 → 学术与研究</title>
+<path d="M555,-414 Q554 -300 651,-238" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-coursework-pittsburgh"><title>课程笔记 → 匹兹堡大学</title>
+<path d="M538,-434 Q479 -441 477,-500" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-coursework-notes"><title>课程笔记 → 知识与思想</title>
+<path d="M554,-414 Q540 -237 671,-134" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-coursework-shelf"><title>课程笔记 → 书单与推荐</title>
+<path d="M540,-424 Q0 -145 -529,-419" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-projects-experience"><title>项目实践 → 项目与作品</title>
+<path d="M610,-319 Q417 35 550,415" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-projects-technical-skills"><title>项目实践 → 专业能力</title>
+<path d="M612,-318 Q501 -42 657,213" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-projects-coursework"><title>项目实践 → 课程笔记</title>
+<path d="M602,-340 Q545 -356 553,-415" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-projects-draft"><title>项目实践 → 从手稿到作品</title>
+<path d="M609,-320 Q322 110 284,627" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-projects-workshop"><title>项目实践 → 工作室</title>
+<path d="M615,-318 Q571 -145 692,-13" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-research-notes"><title>学术与研究 → 知识与思想</title>
+<path d="M661,-211 Q649 -164 674,-138" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-research-experience-2"><title>学术与研究 → Capstone</title>
+<path d="M655,-214 Q405 103 474,500" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-research-academy"><title>学术与研究 → 学院</title>
+<path d="M648,-229 Q181 -233 63,-684" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-research-schools"><title>学术与研究 → 教育经历</title>
+<path d="M648,-230 Q239 -260 176,-665" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-research-technical-skills"><title>学术与研究 → 专业能力</title>
+<path d="M658,-213 Q546 0 658,213" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-notes-draft"><title>知识与思想 → 从手稿到作品</title>
+<path d="M671,-97 Q333 180 285,627" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-notes-academy"><title>知识与思想 → 学院</title>
+<path d="M665,-119 Q163 -177 62,-684" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-notes-research"><title>知识与思想 → 学术与研究</title>
+<path d="M670,-133 Q631 -160 658,-213" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-notes-interests"><title>知识与思想 → 兴趣与爱好</title>
+<path d="M664,-116 Q69 -127 -266,-620" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-notes-coursework"><title>知识与思想 → 课程笔记</title>
+<path d="M667,-129 Q489 -214 550,-415" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-workshop-experience"><title>工作室 → 项目与作品</title>
+<path d="M691,12 Q517 177 553,415" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-workshop-career"><title>工作室 → 职业经历</title>
+<path d="M694,15 Q667 55 687,100" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-workshop-technical-skills"><title>工作室 → 专业能力</title>
+<path d="M693,14 Q622 104 660,212" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-workshop-working"><title>工作室 → 与我共事</title>
+<path d="M688,9 Q299 232 178,665" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-workshop-room"><title>工作室 → 住处</title>
+<path d="M686,3 Q0 113 -686,3" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-workshop-academy"><title>工作室 → 学院</title>
+<path d="M687,-4 Q150 -138 61,-684" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-workshop-home"><title>工作室 → 星球全景</title>
+<path d="M686,2 Q225 56 87,22" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-career-experience"><title>职业经历 → 项目与作品</title>
+<path d="M680,127 Q540 237 554,414" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-career-opportunities"><title>职业经历 → 求职与合作</title>
+<path d="M677,120 Q63 248 -538,427" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-career-workshop"><title>职业经历 → 工作室</title>
+<path d="M684,101 Q648 54 691,12" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-career-achievements"><title>职业经历 → 成就与荣誉</title>
+<path d="M677,122 Q186 285 -161,669" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-career-documents"><title>职业经历 → 简历与资料</title>
+<path d="M677,122 Q219 281 -48,687" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-experience-experience-1"><title>项目与作品 → RoboMaster</title>
+<path d="M553,415 Q545 356 602,340" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-experience-experience-2"><title>项目与作品 → Capstone</title>
+<path d="M538,438 Q492 453 481,500" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-experience-experience-3"><title>项目与作品 → Hackathon</title>
+<path d="M538,437 Q427 464 391,572" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-experience-draft"><title>项目与作品 → 从手稿到作品</title>
+<path d="M538,435 Q362 465 290,628" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-experience-workshop"><title>项目与作品 → 工作室</title>
+<path d="M549,416 Q448 154 689,9" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-experience-working"><title>项目与作品 → 与我共事</title>
+<path d="M538,434 Q299 457 182,667" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-experience-achievements"><title>项目与作品 → 成就与荣誉</title>
+<path d="M538,431 Q136 396 -160,670" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-experience-projects"><title>项目与作品 → 项目实践</title>
+<path d="M546,417 Q294 24 607,-322" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-experience-1-experience"><title>RoboMaster → 项目与作品</title>
+<path d="M603,343 Q560 366 557,414" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-experience-1-interests"><title>RoboMaster → 兴趣与爱好</title>
+<path d="M603,326 Q12 -11 -270,-618" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-experience-1-technical-skills"><title>RoboMaster → 专业能力</title>
+<path d="M614,318 Q596 261 650,236" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-experience-1-working"><title>RoboMaster → 与我共事</title>
+<path d="M601,339 Q309 397 181,666" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-experience-2-experience"><title>Capstone → 项目与作品</title>
+<path d="M477,500 Q479 441 538,434" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-experience-2-draft"><title>Capstone → 从手稿到作品</title>
+<path d="M459,519 Q345 528 291,629" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-experience-2-research"><title>Capstone → 学术与研究</title>
+<path d="M470,501 Q286 72 652,-217" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-experience-2-technical-skills"><title>Capstone → 专业能力</title>
+<path d="M474,500 Q447 292 649,234" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-experience-3-experience"><title>Hackathon → 项目与作品</title>
+<path d="M387,572 Q402 437 538,433" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-experience-3-community"><title>Hackathon → 社会参与</title>
+<path d="M370,580 Q-105 305 -648,231" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-experience-3-working"><title>Hackathon → 与我共事</title>
+<path d="M367,588 Q253 577 184,668" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-experience-3-now"><title>Hackathon → 现在与未来</title>
+<path d="M370,580 Q-121 277 -677,121" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-technical-skills-experience"><title>专业能力 → 项目与作品</title>
+<path d="M651,238 Q554 300 555,414" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-technical-skills-education"><title>专业能力 → 教育档案</title>
+<path d="M651,218 Q227 -78 380,-572" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-technical-skills-experience-1"><title>专业能力 → RoboMaster</title>
+<path d="M652,239 Q613 269 617,317" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-technical-skills-workshop"><title>专业能力 → 工作室</title>
+<path d="M656,213 Q585 98 690,11" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-technical-skills-research"><title>专业能力 → 学术与研究</title>
+<path d="M654,215 Q473 0 654,-215" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-working-letter"><title>与我共事 → 同伴来信</title>
+<path d="M158,672 Q-83 496 -368,584" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-working-opportunities"><title>与我共事 → 求职与合作</title>
+<path d="M160,670 Q-136 396 -538,431" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-working-values"><title>与我共事 → 性格与价值观</title>
+<path d="M162,668 Q-206 190 -653,-216" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-working-career"><title>与我共事 → 职业经历</title>
+<path d="M174,665 Q217 200 677,119" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-working-workshop"><title>与我共事 → 工作室</title>
+<path d="M173,665 Q189 147 687,5" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-room-biography"><title>住处 → 基本身份</title>
+<path d="M-694,-15 Q-667 -55 -687,-100" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-room-values"><title>住处 → 性格与价值观</title>
+<path d="M-693,-14 Q-622 -104 -660,-212" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-room-life"><title>住处 → 生活与品味</title>
+<path d="M-692,-13 Q-571 -145 -612,-306" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-room-shelf"><title>住处 → 书单与推荐</title>
+<path d="M-691,-12 Q-517 -177 -551,-403" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-room-ocean"><title>住处 → 海洋</title>
+<path d="M-690,-11 Q-461 -202 -476,-500" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-room-workshop"><title>住处 → 工作室</title>
+<path d="M-686,-3 Q0 -113 686,-3" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-room-home"><title>住处 → 星球全景</title>
+<path d="M-686,-2 Q-225 -56 -87,-22" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-biography-room"><title>基本身份 → 住处</title>
+<path d="M-684,-101 Q-648 -54 -691,-12" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-biography-social-links"><title>基本身份 → 联系方式与账号</title>
+<path d="M-681,-104 Q-467 78 -610,320" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-biography-stories"><title>基本身份 → 人生故事</title>
+<path d="M-679,-125 Q-421 -275 -389,-560" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-biography-education"><title>基本身份 → 教育档案</title>
+<path d="M-677,-121 Q-121 -277 370,-580" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-biography-documents"><title>基本身份 → 简历与资料</title>
+<path d="M-678,-109 Q-138 107 -60,684" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-values-community"><title>性格与价值观 → 社会参与</title>
+<path d="M-654,-215 Q-473 0 -654,215" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-values-shelf"><title>性格与价值观 → 书单与推荐</title>
+<path d="M-651,-238 Q-554 -300 -555,-402" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-values-biography"><title>性格与价值观 → 基本身份</title>
+<path d="M-658,-213 Q-631 -160 -680,-126" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-values-working"><title>性格与价值观 → 与我共事</title>
+<path d="M-650,-221 Q-60 55 167,666" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-values-room"><title>性格与价值观 → 住处</title>
+<path d="M-656,-213 Q-585 -98 -690,-11" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-life-now"><title>生活与品味 → 现在与未来</title>
+<path d="M-604,-309 Q-467 -78 -681,104" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-life-shelf"><title>生活与品味 → 书单与推荐</title>
+<path d="M-593,-349 Q-560 -366 -558,-402" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-life-room"><title>生活与品味 → 住处</title>
+<path d="M-606,-308 Q-517 -131 -689,-10" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-life-technical-skills"><title>生活与品味 → 专业能力</title>
+<path d="M-590,-326 Q58 -132 650,219" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-shelf-life"><title>书单与推荐 → 生活与品味</title>
+<path d="M-551,-403 Q-545 -356 -590,-343" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-shelf-values"><title>书单与推荐 → 性格与价值观</title>
+<path d="M-549,-403 Q-522 -282 -649,-235" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-shelf-notes"><title>书单与推荐 → 知识与思想</title>
+<path d="M-527,-424 Q63 -248 665,-122" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-shelf-room"><title>书单与推荐 → 住处</title>
+<path d="M-545,-404 Q-448 -154 -689,-9" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-resume-documents"><title>图书馆 → 简历与资料</title>
+<path d="M42,693 Q0 669 -42,693" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-resume-achievements"><title>图书馆 → 成就与荣誉</title>
+<path d="M43,692 Q-52 628 -156,675" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-resume-references"><title>图书馆 → 他人评价</title>
+<path d="M44,691 Q-97 581 -266,639" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-resume-social-links"><title>图书馆 → 联系方式与账号</title>
+<path d="M47,687 Q-199 368 -601,336" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-resume-academy"><title>图书馆 → 学院</title>
+<path d="M55,684 Q-81 0 55,-684" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-resume-room"><title>图书馆 → 住处</title>
+<path d="M48,686 Q-231 250 -688,8" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-resume-home"><title>图书馆 → 星球全景</title>
+<path d="M55,684 Q-38 229 -15,89" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-documents-pittsburgh"><title>简历与资料 → 匹兹堡大学</title>
+<path d="M-56,684 Q15 7 465,-504" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-documents-sichuan"><title>简历与资料 → 四川大学</title>
+<path d="M-58,684 Q-47 -12 274,-629" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-documents-career"><title>简历与资料 → 职业经历</title>
+<path d="M-52,685 Q125 161 676,117" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-documents-experience-1"><title>简历与资料 → RoboMaster</title>
+<path d="M-51,685 Q140 259 601,332" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-documents-experience-2"><title>简历与资料 → Capstone</title>
+<path d="M-49,686 Q134 390 460,512" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-documents-experience-3"><title>简历与资料 → Hackathon</title>
+<path d="M-48,687 Q116 459 369,582" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-documents-technical-skills"><title>简历与资料 → 专业能力</title>
+<path d="M-52,685 Q131 201 648,228" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-documents-achievements"><title>简历与资料 → 成就与荣誉</title>
+<path d="M-72,690 Q-110 660 -156,676" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-documents-biography"><title>简历与资料 → 基本身份</title>
+<path d="M-65,685 Q-269 209 -680,-105" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-documents-education"><title>简历与资料 → 教育档案</title>
+<path d="M-57,684 Q-15 -5 375,-575" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-documents-social-links"><title>简历与资料 → 联系方式与账号</title>
+<path d="M-67,686 Q-252 385 -601,338" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-documents-resume"><title>简历与资料 → 图书馆</title>
+<path d="M-45,690 Q0 650 45,690" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-documents-opportunities"><title>简历与资料 → 求职与合作</title>
+<path d="M-68,687 Q-239 442 -538,433" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-achievements-references"><title>成就与荣誉 → 他人评价</title>
+<path d="M-185,669 Q-217 633 -265,641" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-achievements-documents"><title>成就与荣誉 → 简历与资料</title>
+<path d="M-158,673 Q-107 642 -69,688" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-achievements-career"><title>成就与荣誉 → 职业经历</title>
+<path d="M-165,666 Q96 146 676,117" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-achievements-resume"><title>成就与荣誉 → 图书馆</title>
+<path d="M-158,672 Q-49 591 46,689" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-references-letter"><title>他人评价 → 同伴来信</title>
+<path d="M-292,629 Q-318 588 -367,589" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-references-research"><title>他人评价 → 学术与研究</title>
+<path d="M-274,629 Q34 36 649,-222" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-references-working"><title>他人评价 → 与我共事</title>
+<path d="M-268,634 Q-39 472 160,670" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-references-resume"><title>他人评价 → 图书馆</title>
+<path d="M-267,635 Q-88 527 47,688" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-references-community"><title>他人评价 → 社会参与</title>
+<path d="M-288,627 Q-370 341 -649,235" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-ocean-interests"><title>海洋 → 兴趣与爱好</title>
+<path d="M-459,-519 Q-345 -528 -297,-618" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-ocean-stories"><title>海洋 → 人生故事</title>
+<path d="M-459,-521 Q-411 -528 -397,-562" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-ocean-wreck"><title>海洋 → 私藏与趣事</title>
+<path d="M-459,-518 Q-280 -518 -189,-657" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-ocean-port"><title>海洋 → 港口</title>
+<path d="M-468,-502 Q-175 0 -468,502" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-ocean-room"><title>海洋 → 住处</title>
+<path d="M-472,-501 Q-378 -166 -688,-8" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-ocean-workshop"><title>海洋 → 工作室</title>
+<path d="M-461,-510 Q103 -234 687,-7" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-ocean-home"><title>海洋 → 星球全景</title>
+<path d="M-463,-506 Q-111 -204 -43,-79" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-interests-research"><title>兴趣与爱好 → 学术与研究</title>
+<path d="M-259,-626 Q137 -312 648,-231" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-interests-wreck"><title>兴趣与爱好 → 私藏与趣事</title>
+<path d="M-253,-639 Q-217 -633 -193,-660" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-interests-ocean"><title>兴趣与爱好 → 海洋</title>
+<path d="M-291,-616 Q-325 -497 -459,-515" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-interests-shelf"><title>兴趣与爱好 → 书单与推荐</title>
+<path d="M-289,-615 Q-328 -421 -526,-431" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-interests-experience"><title>兴趣与爱好 → 项目与作品</title>
+<path d="M-263,-622 Q160 -124 545,418" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-stories-pittsburgh"><title>人生故事 → 匹兹堡大学</title>
+<path d="M-358,-576 Q31 -377 460,-512" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-stories-values"><title>人生故事 → 性格与价值观</title>
+<path d="M-384,-559 Q-373 -291 -648,-232" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-stories-ocean"><title>人生故事 → 海洋</title>
+<path d="M-391,-560 Q-400 -513 -459,-517" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-stories-schools"><title>人生故事 → 教育经历</title>
+<path d="M-356,-581 Q-83 -496 158,-672" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-stories-biography"><title>人生故事 → 基本身份</title>
+<path d="M-382,-560 Q-345 -226 -677,-121" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-stories-bookplate"><title>人生故事 → 旧书票</title>
+<path d="M-356,-584 Q-191 -557 -78,-680" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-wreck-bookplate"><title>私藏与趣事 → 旧书票</title>
+<path d="M-145,-672 Q-110 -660 -82,-683" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-wreck-ocean"><title>私藏与趣事 → 海洋</title>
+<path d="M-183,-654 Q-254 -469 -459,-514" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-wreck-draft"><title>私藏与趣事 → 从手稿到作品</title>
+<path d="M-160,-656 Q136 -47 279,627" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-port-community"><title>港口 → 社会参与</title>
+<path d="M-478,500 Q-493 322 -650,237" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-port-now"><title>港口 → 现在与未来</title>
+<path d="M-477,500 Q-480 260 -679,126" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-port-opportunities"><title>港口 → 求职与合作</title>
+<path d="M-481,500 Q-492 453 -538,438" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-port-social-links"><title>港口 → 联系方式与账号</title>
+<path d="M-480,500 Q-497 387 -603,342" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-port-ocean"><title>港口 → 海洋</title>
+<path d="M-472,500 Q-340 0 -472,-500" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-port-resume"><title>港口 → 图书馆</title>
+<path d="M-460,512 Q-134 390 49,686" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-port-home"><title>港口 → 星球全景</title>
+<path d="M-466,503 Q-194 127 -75,49" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-community-letter"><title>社会参与 → 同伴来信</title>
+<path d="M-648,232 Q-373 291 -384,571" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-community-technical-skills"><title>社会参与 → 专业能力</title>
+<path d="M-649,223 Q0 17 649,223" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-community-ocean"><title>社会参与 → 海洋</title>
+<path d="M-655,214 Q-405 -103 -474,-500" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-community-now"><title>社会参与 → 现在与未来</title>
+<path d="M-661,211 Q-649 164 -682,129" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-community-port"><title>社会参与 → 港口</title>
+<path d="M-649,234 Q-447 292 -474,500" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-community-working"><title>社会参与 → 与我共事</title>
+<path d="M-648,227 Q-97 179 164,667" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-community-references"><title>社会参与 → 他人评价</title>
+<path d="M-648,231 Q-303 279 -284,627" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-community-stories"><title>社会参与 → 人生故事</title>
+<path d="M-654,215 Q-358 -123 -383,-559" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-now-room"><title>现在与未来 → 住处</title>
+<path d="M-687,100 Q-667 55 -694,15" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-now-research"><title>现在与未来 → 学术与研究</title>
+<path d="M-678,109 Q-35 -139 648,-226" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-now-opportunities"><title>现在与未来 → 求职与合作</title>
+<path d="M-678,124 Q-489 214 -550,415" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-now-port"><title>现在与未来 → 港口</title>
+<path d="M-678,122 Q-416 225 -473,500" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-now-life"><title>现在与未来 → 生活与品味</title>
+<path d="M-684,102 Q-539 -90 -610,-307" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-now-notes"><title>现在与未来 → 知识与思想</title>
+<path d="M-677,110 Q-19 -111 664,-116" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-opportunities-documents"><title>求职与合作 → 简历与资料</title>
+<path d="M-538,429 Q-196 363 -65,685" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-opportunities-working"><title>求职与合作 → 与我共事</title>
+<path d="M-539,427 Q-96 279 163,668" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-opportunities-social-links"><title>求职与合作 → 联系方式与账号</title>
+<path d="M-557,414 Q-560 366 -603,343" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-opportunities-port"><title>求职与合作 → 港口</title>
+<path d="M-538,434 Q-479 441 -477,500" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-social-links-port"><title>联系方式与账号 → 港口</title>
+<path d="M-601,339 Q-468 364 -476,500" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-social-links-community"><title>联系方式与账号 → 社会参与</title>
+<path d="M-617,317 Q-613 269 -652,239" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-social-links-biography"><title>联系方式与账号 → 基本身份</title>
+<path d="M-613,318 Q-539 90 -684,-102" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-social-links-opportunities"><title>联系方式与账号 → 求职与合作</title>
+<path d="M-602,340 Q-545 356 -553,415" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-draft-notes"><title>从手稿到作品 → 知识与思想</title>
+<path d="M280,627 Q211 114 667,-103" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-draft-experience"><title>从手稿到作品 → 项目与作品</title>
+<path d="M286,627 Q328 421 538,432" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-draft-experience-3"><title>从手稿到作品 → Hackathon</title>
+<path d="M289,628 Q310 572 368,585" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-draft-working"><title>从手稿到作品 → 与我共事</title>
+<path d="M265,641 Q217 633 185,669" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-draft-projects"><title>从手稿到作品 → 项目实践</title>
+<path d="M279,627 Q165 57 605,-323" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-draft-wreck"><title>从手稿到作品 → 私藏与趣事</title>
+<path d="M274,629 Q-76 26 -169,-653" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-letter-working"><title>同伴来信 → 与我共事</title>
+<path d="M-369,580 Q-68 407 161,669" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-letter-references"><title>同伴来信 → 他人评价</title>
+<path d="M-368,585 Q-310 572 -289,628" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-letter-social-links"><title>同伴来信 → 联系方式与账号</title>
+<path d="M-390,572 Q-433 399 -602,341" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-letter-resume"><title>同伴来信 → 图书馆</title>
+<path d="M-369,582 Q-116 459 48,687" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-letter-community"><title>同伴来信 → 社会参与</title>
+<path d="M-388,572 Q-431 336 -650,236" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-letter-stories"><title>同伴来信 → 人生故事</title>
+<path d="M-383,572 Q-302 0 -381,-560" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-letter-bookplate"><title>同伴来信 → 旧书票</title>
+<path d="M-381,572 Q-223 -56 -66,-673" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-bookplate-shelf"><title>旧书票 → 书单与推荐</title>
+<path d="M-69,-674 Q-196 -363 -526,-427" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-bookplate-stories"><title>旧书票 → 人生故事</title>
+<path d="M-73,-676 Q-173 -505 -357,-578" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<g id="edge-bookplate-life"><title>旧书票 → 生活与品味</title>
+<path d="M-68,-673 Q-193 -295 -589,-332" stroke="#183c35" stroke-width="1.7" fill="none" opacity="0.24" marker-end="url(#m0)"/>
+</g>
+<path d="M-526,-439 Q-269 -497 -80,-681" stroke="#fcf9f1" stroke-width="12" fill="none" />
+<g id="edge-shelf-bookplate"><title>书单与推荐 → 旧书票</title>
+<path d="M-526,-439 Q-269 -497 -80,-681" stroke="#b3441c" stroke-width="5.2" fill="none" opacity="1" marker-end="url(#m1)"/>
+</g>
+<path d="M-74,-676 Q-105 -629 -149,-664" stroke="#fcf9f1" stroke-width="12" fill="none" />
+<g id="edge-bookplate-wreck"><title>旧书票 → 私藏与趣事</title>
+<path d="M-74,-676 Q-105 -629 -149,-664" stroke="#b3441c" stroke-width="5.2" fill="none" opacity="1" marker-end="url(#m1)"/>
+</g>
+<path d="M-182,-654 Q-228 -520 -358,-577" stroke="#fcf9f1" stroke-width="12" fill="none" />
+<g id="edge-wreck-stories"><title>私藏与趣事 → 人生故事</title>
+<path d="M-182,-654 Q-228 -520 -358,-577" stroke="#b3441c" stroke-width="5.2" fill="none" opacity="1" marker-end="url(#m1)"/>
+</g>
+<path d="M-383,-559 Q-365 -336 -589,-335" stroke="#fcf9f1" stroke-width="12" fill="none" />
+<g id="edge-stories-life"><title>人生故事 → 生活与品味</title>
+<path d="M-383,-559 Q-365 -336 -589,-335" stroke="#b3441c" stroke-width="5.2" fill="none" opacity="1" marker-end="url(#m1)"/>
+</g>
+<path d="M-592,-348 Q-404 -439 -298,-619" stroke="#fcf9f1" stroke-width="12" fill="none" />
+<g id="edge-life-interests"><title>生活与品味 → 兴趣与爱好</title>
+<path d="M-592,-348 Q-404 -439 -298,-619" stroke="#b3441c" stroke-width="5.2" fill="none" opacity="1" marker-end="url(#m1)"/>
+</g>
+<path d="M-256,-631 Q212 -391 668,-131" stroke="#fcf9f1" stroke-width="12" fill="none" />
+<g id="edge-interests-notes"><title>兴趣与爱好 → 知识与思想</title>
+<path d="M-256,-631 Q212 -391 668,-131" stroke="#b3441c" stroke-width="5.2" fill="none" opacity="1" marker-end="url(#m1)"/>
+</g>
+<path d="M666,-108 Q-23 89 -534,-411" stroke="#fcf9f1" stroke-width="12" fill="none" />
+<g id="edge-notes-shelf"><title>知识与思想 → 书单与推荐</title>
+<path d="M666,-108 Q-23 89 -534,-411" stroke="#b3441c" stroke-width="5.2" fill="none" opacity="1" marker-end="url(#m1)"/>
+</g>
+<circle cx="0" cy="0" r="81" fill="#fcf9f1" stroke="#183c35" stroke-width="2"/>
+<circle cx="0" cy="0" r="73" fill="#183c35" stroke="none" stroke-width="1"/>
+<text x="0" y="-4" text-anchor="middle" font-size="30" fill="#fcf9f1" font-weight="500" class="" >星球</text>
+<text x="0" y="34" text-anchor="middle" font-size="30" fill="#fcf9f1" font-weight="500" class="" >全景</text>
+<g id="node-academy">
+<path d="M61.3,-739.5L160 -795" stroke="#537443" stroke-width="1.3" fill="none" />
+<circle cx="58.1" cy="-701.6" r="18" fill="#fcf9f1" stroke="#537443" stroke-width="3"/>
+<circle cx="58.1" cy="-701.6" r="12" fill="#537443" stroke="none" stroke-width="1"/>
+<text x="172" y="-784" text-anchor="start" font-size="37" fill="#537443" font-weight="700" class="" >学院</text>
+</g>
+<g id="node-schools">
+<path d="M182.2,-719.3L213.89600000000002 -740" stroke="#537443" stroke-width="1.3" fill="none" />
+<circle cx="172.8" cy="-682.5" r="12" fill="#fcf9f1" stroke="#537443" stroke-width="3"/>
+<circle cx="172.8" cy="-682.5" r="5" fill="#537443" stroke="none" stroke-width="1"/>
+<text x="225.89600000000002" y="-729" text-anchor="start" font-size="31" fill="#183c35" font-weight="500" class="" >教育经历</text>
+</g>
+<g id="node-sichuan">
+<path d="M298.1,-679.5L331.596 -685" stroke="#537443" stroke-width="1.3" fill="none" />
+<circle cx="282.8" cy="-644.7" r="12" fill="#fcf9f1" stroke="#537443" stroke-width="3"/>
+<circle cx="282.8" cy="-644.7" r="5" fill="#537443" stroke="none" stroke-width="1"/>
+<text x="343.596" y="-674" text-anchor="start" font-size="31" fill="#183c35" font-weight="500" class="" >四川大学</text>
+</g>
+<g id="node-education">
+<path d="M405.8,-621.2L441.0570000000001 -627" stroke="#537443" stroke-width="1.3" fill="none" />
+<circle cx="385.1" cy="-589.4" r="12" fill="#fcf9f1" stroke="#537443" stroke-width="3"/>
+<circle cx="385.1" cy="-589.4" r="5" fill="#537443" stroke="none" stroke-width="1"/>
+<text x="453.0570000000001" y="-616" text-anchor="start" font-size="31" fill="#183c35" font-weight="500" class="" >教育档案</text>
+</g>
+<g id="node-pittsburgh">
+<path d="M502.5,-545.9L539.176 -556" stroke="#537443" stroke-width="1.3" fill="none" />
+<circle cx="476.8" cy="-517.9" r="12" fill="#fcf9f1" stroke="#537443" stroke-width="3"/>
+<circle cx="476.8" cy="-517.9" r="5" fill="#537443" stroke="none" stroke-width="1"/>
+<text x="551.176" y="-545" text-anchor="start" font-size="31" fill="#183c35" font-weight="500" class="" >匹兹堡大学</text>
+</g>
+<g id="node-coursework">
+<path d="M585.5,-455.7L623.4920000000001 -464" stroke="#537443" stroke-width="1.3" fill="none" />
+<circle cx="555.6" cy="-432.4" r="12" fill="#fcf9f1" stroke="#537443" stroke-width="3"/>
+<circle cx="555.6" cy="-432.4" r="5" fill="#537443" stroke="none" stroke-width="1"/>
+<text x="635.4920000000001" y="-453" text-anchor="start" font-size="31" fill="#183c35" font-weight="500" class="" >课程笔记</text>
+</g>
+<g id="node-projects">
+<path d="M652.6,-353.2L691.437 -360" stroke="#537443" stroke-width="1.3" fill="none" />
+<circle cx="619.1" cy="-335.1" r="12" fill="#fcf9f1" stroke="#537443" stroke-width="3"/>
+<circle cx="619.1" cy="-335.1" r="5" fill="#537443" stroke="none" stroke-width="1"/>
+<text x="703.437" y="-349" text-anchor="start" font-size="31" fill="#183c35" font-weight="500" class="" >项目实践</text>
+</g>
+<g id="node-research">
+<path d="M701.8,-240.9L741.513 -245" stroke="#537443" stroke-width="1.3" fill="none" />
+<circle cx="665.9" cy="-228.6" r="12" fill="#fcf9f1" stroke="#537443" stroke-width="3"/>
+<circle cx="665.9" cy="-228.6" r="5" fill="#537443" stroke="none" stroke-width="1"/>
+<text x="753.513" y="-234" text-anchor="start" font-size="31" fill="#183c35" font-weight="500" class="" >学术与研究</text>
+</g>
+<g id="node-notes">
+<path d="M731.9,-122.1L772.008 -124" stroke="#537443" stroke-width="1.3" fill="none" />
+<circle cx="694.4" cy="-115.9" r="27" fill="#fcf9f1" stroke="#b3441c" stroke-width="2"/>
+<circle cx="694.4" cy="-115.9" r="22" fill="#b3441c" stroke="none" stroke-width="1"/>
+<text x="694.4" y="-106.9" text-anchor="middle" font-size="26" fill="#fcf9f1" font-weight="600" class="sans" >7</text>
+<text x="784.008" y="-113" text-anchor="start" font-size="31" fill="#b3441c" font-weight="700" class="" >知识与思想</text>
+</g>
+<g id="node-workshop">
+<path d="M742,0L782.2800000000001 0" stroke="#b24a26" stroke-width="1.3" fill="none" />
+<circle cx="704" cy="0" r="18" fill="#fcf9f1" stroke="#b24a26" stroke-width="3"/>
+<circle cx="704" cy="0" r="12" fill="#b24a26" stroke="none" stroke-width="1"/>
+<text x="794.2800000000001" y="11" text-anchor="start" font-size="37" fill="#b24a26" font-weight="700" class="" >工作室</text>
+</g>
+<g id="node-career">
+<path d="M731.9,122.1L772.008 124" stroke="#b24a26" stroke-width="1.3" fill="none" />
+<circle cx="694.4" cy="115.9" r="12" fill="#fcf9f1" stroke="#b24a26" stroke-width="3"/>
+<circle cx="694.4" cy="115.9" r="5" fill="#b24a26" stroke="none" stroke-width="1"/>
+<text x="784.008" y="135" text-anchor="start" font-size="31" fill="#183c35" font-weight="500" class="" >职业经历</text>
+</g>
+<g id="node-technical-skills">
+<path d="M701.8,240.9L741.513 245" stroke="#b24a26" stroke-width="1.3" fill="none" />
+<circle cx="665.9" cy="228.6" r="12" fill="#fcf9f1" stroke="#b24a26" stroke-width="3"/>
+<circle cx="665.9" cy="228.6" r="5" fill="#b24a26" stroke="none" stroke-width="1"/>
+<text x="753.513" y="256" text-anchor="start" font-size="31" fill="#183c35" font-weight="500" class="" >专业能力</text>
+</g>
+<g id="node-experience-1">
+<path d="M652.6,353.2L691.437 360" stroke="#b24a26" stroke-width="1.3" fill="none" />
+<circle cx="619.1" cy="335.1" r="12" fill="#fcf9f1" stroke="#b24a26" stroke-width="3"/>
+<circle cx="619.1" cy="335.1" r="5" fill="#b24a26" stroke="none" stroke-width="1"/>
+<text x="703.437" y="371" text-anchor="start" font-size="31" fill="#183c35" font-weight="500" class="" >RoboMaster</text>
+</g>
+<g id="node-experience">
+<path d="M585.5,455.7L623.4920000000001 464" stroke="#b24a26" stroke-width="1.3" fill="none" />
+<circle cx="555.6" cy="432.4" r="12" fill="#fcf9f1" stroke="#b24a26" stroke-width="3"/>
+<circle cx="555.6" cy="432.4" r="5" fill="#b24a26" stroke="none" stroke-width="1"/>
+<text x="635.4920000000001" y="475" text-anchor="start" font-size="31" fill="#183c35" font-weight="500" class="" >项目与作品</text>
+</g>
+<g id="node-experience-2">
+<path d="M502.5,545.9L539.176 556" stroke="#b24a26" stroke-width="1.3" fill="none" />
+<circle cx="476.8" cy="517.9" r="12" fill="#fcf9f1" stroke="#b24a26" stroke-width="3"/>
+<circle cx="476.8" cy="517.9" r="5" fill="#b24a26" stroke="none" stroke-width="1"/>
+<text x="551.176" y="567" text-anchor="start" font-size="31" fill="#183c35" font-weight="500" class="" >Capstone</text>
+</g>
+<g id="node-experience-3">
+<path d="M405.8,621.2L441.0570000000001 627" stroke="#b24a26" stroke-width="1.3" fill="none" />
+<circle cx="385.1" cy="589.4" r="12" fill="#fcf9f1" stroke="#b24a26" stroke-width="3"/>
+<circle cx="385.1" cy="589.4" r="5" fill="#b24a26" stroke="none" stroke-width="1"/>
+<text x="453.0570000000001" y="638" text-anchor="start" font-size="31" fill="#183c35" font-weight="500" class="" >Hackathon</text>
+</g>
+<g id="node-draft">
+<path d="M298.1,679.5L331.596 685" stroke="#b24a26" stroke-width="1.3" fill="none" />
+<circle cx="282.8" cy="644.7" r="12" fill="#fcf9f1" stroke="#b24a26" stroke-width="3"/>
+<circle cx="282.8" cy="644.7" r="5" fill="#b24a26" stroke="none" stroke-width="1"/>
+<text x="343.596" y="696" text-anchor="start" font-size="31" fill="#183c35" font-weight="500" class="" >从手稿到作品</text>
+</g>
+<g id="node-working">
+<path d="M182.2,719.3L213.89600000000002 740" stroke="#b24a26" stroke-width="1.3" fill="none" />
+<circle cx="172.8" cy="682.5" r="12" fill="#fcf9f1" stroke="#b24a26" stroke-width="3"/>
+<circle cx="172.8" cy="682.5" r="5" fill="#b24a26" stroke="none" stroke-width="1"/>
+<text x="225.89600000000002" y="751" text-anchor="start" font-size="31" fill="#183c35" font-weight="500" class="" >与我共事</text>
+</g>
+<g id="node-resume">
+<path d="M61.3,739.5L160 795" stroke="#996722" stroke-width="1.3" fill="none" />
+<circle cx="58.1" cy="701.6" r="18" fill="#fcf9f1" stroke="#996722" stroke-width="3"/>
+<circle cx="58.1" cy="701.6" r="12" fill="#996722" stroke="none" stroke-width="1"/>
+<text x="172" y="806" text-anchor="start" font-size="37" fill="#996722" font-weight="700" class="" >图书馆</text>
+</g>
+<g id="node-documents">
+<path d="M-61.3,739.5L-160 795" stroke="#996722" stroke-width="1.3" fill="none" />
+<circle cx="-58.1" cy="701.6" r="12" fill="#fcf9f1" stroke="#996722" stroke-width="3"/>
+<circle cx="-58.1" cy="701.6" r="5" fill="#996722" stroke="none" stroke-width="1"/>
+<text x="-172" y="806" text-anchor="end" font-size="31" fill="#183c35" font-weight="500" class="" >简历与资料</text>
+</g>
+<g id="node-achievements">
+<path d="M-182.2,719.3L-213.89600000000002 740" stroke="#996722" stroke-width="1.3" fill="none" />
+<circle cx="-172.8" cy="682.5" r="12" fill="#fcf9f1" stroke="#996722" stroke-width="3"/>
+<circle cx="-172.8" cy="682.5" r="5" fill="#996722" stroke="none" stroke-width="1"/>
+<text x="-225.89600000000002" y="751" text-anchor="end" font-size="31" fill="#183c35" font-weight="500" class="" >成就与荣誉</text>
+</g>
+<g id="node-references">
+<path d="M-298.1,679.5L-331.596 685" stroke="#996722" stroke-width="1.3" fill="none" />
+<circle cx="-282.8" cy="644.7" r="12" fill="#fcf9f1" stroke="#996722" stroke-width="3"/>
+<circle cx="-282.8" cy="644.7" r="5" fill="#996722" stroke="none" stroke-width="1"/>
+<text x="-343.596" y="696" text-anchor="end" font-size="31" fill="#183c35" font-weight="500" class="" >他人评价</text>
+</g>
+<g id="node-letter">
+<path d="M-405.8,621.2L-441.0570000000001 627" stroke="#996722" stroke-width="1.3" fill="none" />
+<circle cx="-385.1" cy="589.4" r="12" fill="#fcf9f1" stroke="#996722" stroke-width="3"/>
+<circle cx="-385.1" cy="589.4" r="5" fill="#996722" stroke="none" stroke-width="1"/>
+<text x="-453.0570000000001" y="638" text-anchor="end" font-size="31" fill="#183c35" font-weight="500" class="" >同伴来信</text>
+</g>
+<g id="node-port">
+<path d="M-502.5,545.9L-539.176 556" stroke="#28786e" stroke-width="1.3" fill="none" />
+<circle cx="-476.8" cy="517.9" r="18" fill="#fcf9f1" stroke="#28786e" stroke-width="3"/>
+<circle cx="-476.8" cy="517.9" r="12" fill="#28786e" stroke="none" stroke-width="1"/>
+<text x="-551.176" y="567" text-anchor="end" font-size="37" fill="#28786e" font-weight="700" class="" >港口</text>
+</g>
+<g id="node-opportunities">
+<path d="M-585.5,455.7L-623.4920000000001 464" stroke="#28786e" stroke-width="1.3" fill="none" />
+<circle cx="-555.6" cy="432.4" r="12" fill="#fcf9f1" stroke="#28786e" stroke-width="3"/>
+<circle cx="-555.6" cy="432.4" r="5" fill="#28786e" stroke="none" stroke-width="1"/>
+<text x="-635.4920000000001" y="475" text-anchor="end" font-size="31" fill="#183c35" font-weight="500" class="" >求职与合作</text>
+</g>
+<g id="node-social-links">
+<path d="M-652.6,353.2L-691.437 360" stroke="#28786e" stroke-width="1.3" fill="none" />
+<circle cx="-619.1" cy="335.1" r="12" fill="#fcf9f1" stroke="#28786e" stroke-width="3"/>
+<circle cx="-619.1" cy="335.1" r="5" fill="#28786e" stroke="none" stroke-width="1"/>
+<text x="-703.437" y="371" text-anchor="end" font-size="31" fill="#183c35" font-weight="500" class="" >联系方式与账号</text>
+</g>
+<g id="node-community">
+<path d="M-701.8,240.9L-741.513 245" stroke="#28786e" stroke-width="1.3" fill="none" />
+<circle cx="-665.9" cy="228.6" r="12" fill="#fcf9f1" stroke="#28786e" stroke-width="3"/>
+<circle cx="-665.9" cy="228.6" r="5" fill="#28786e" stroke="none" stroke-width="1"/>
+<text x="-753.513" y="256" text-anchor="end" font-size="31" fill="#183c35" font-weight="500" class="" >社会参与</text>
+</g>
+<g id="node-now">
+<path d="M-731.9,122.1L-772.008 124" stroke="#28786e" stroke-width="1.3" fill="none" />
+<circle cx="-694.4" cy="115.9" r="12" fill="#fcf9f1" stroke="#28786e" stroke-width="3"/>
+<circle cx="-694.4" cy="115.9" r="5" fill="#28786e" stroke="none" stroke-width="1"/>
+<text x="-784.008" y="135" text-anchor="end" font-size="31" fill="#183c35" font-weight="500" class="" >现在与未来</text>
+</g>
+<g id="node-room">
+<path d="M-742,0L-782.2800000000001 0" stroke="#85516d" stroke-width="1.3" fill="none" />
+<circle cx="-704" cy="0" r="18" fill="#fcf9f1" stroke="#85516d" stroke-width="3"/>
+<circle cx="-704" cy="0" r="12" fill="#85516d" stroke="none" stroke-width="1"/>
+<text x="-794.2800000000001" y="11" text-anchor="end" font-size="37" fill="#85516d" font-weight="700" class="" >住处</text>
+</g>
+<g id="node-biography">
+<path d="M-731.9,-122.1L-772.008 -124" stroke="#85516d" stroke-width="1.3" fill="none" />
+<circle cx="-694.4" cy="-115.9" r="12" fill="#fcf9f1" stroke="#85516d" stroke-width="3"/>
+<circle cx="-694.4" cy="-115.9" r="5" fill="#85516d" stroke="none" stroke-width="1"/>
+<text x="-784.008" y="-113" text-anchor="end" font-size="31" fill="#183c35" font-weight="500" class="" >基本身份</text>
+</g>
+<g id="node-values">
+<path d="M-701.8,-240.9L-741.513 -245" stroke="#85516d" stroke-width="1.3" fill="none" />
+<circle cx="-665.9" cy="-228.6" r="12" fill="#fcf9f1" stroke="#85516d" stroke-width="3"/>
+<circle cx="-665.9" cy="-228.6" r="5" fill="#85516d" stroke="none" stroke-width="1"/>
+<text x="-753.513" y="-234" text-anchor="end" font-size="31" fill="#183c35" font-weight="500" class="" >性格与价值观</text>
+</g>
+<g id="node-life">
+<path d="M-652.6,-353.2L-691.437 -360" stroke="#85516d" stroke-width="1.3" fill="none" />
+<circle cx="-619.1" cy="-335.1" r="27" fill="#fcf9f1" stroke="#b3441c" stroke-width="2"/>
+<circle cx="-619.1" cy="-335.1" r="22" fill="#b3441c" stroke="none" stroke-width="1"/>
+<text x="-619.1" y="-326.1" text-anchor="middle" font-size="26" fill="#fcf9f1" font-weight="600" class="sans" >5</text>
+<text x="-703.437" y="-349" text-anchor="end" font-size="31" fill="#b3441c" font-weight="700" class="" >生活与品味</text>
+</g>
+<g id="node-shelf">
+<path d="M-585.5,-455.7L-623.4920000000001 -464" stroke="#85516d" stroke-width="1.3" fill="none" />
+<circle cx="-555.6" cy="-432.4" r="27" fill="#fcf9f1" stroke="#b3441c" stroke-width="2"/>
+<circle cx="-555.6" cy="-432.4" r="22" fill="#b3441c" stroke="none" stroke-width="1"/>
+<text x="-555.6" y="-423.4" text-anchor="middle" font-size="26" fill="#fcf9f1" font-weight="600" class="sans" >1</text>
+<text x="-635.4920000000001" y="-453" text-anchor="end" font-size="31" fill="#b3441c" font-weight="700" class="" >书单与推荐</text>
+</g>
+<g id="node-ocean">
+<path d="M-502.5,-545.9L-539.176 -556" stroke="#246588" stroke-width="1.3" fill="none" />
+<circle cx="-476.8" cy="-517.9" r="18" fill="#fcf9f1" stroke="#246588" stroke-width="3"/>
+<circle cx="-476.8" cy="-517.9" r="12" fill="#246588" stroke="none" stroke-width="1"/>
+<text x="-551.176" y="-545" text-anchor="end" font-size="37" fill="#246588" font-weight="700" class="" >海洋</text>
+</g>
+<g id="node-stories">
+<path d="M-405.8,-621.2L-441.0570000000001 -627" stroke="#246588" stroke-width="1.3" fill="none" />
+<circle cx="-385.1" cy="-589.4" r="27" fill="#fcf9f1" stroke="#b3441c" stroke-width="2"/>
+<circle cx="-385.1" cy="-589.4" r="22" fill="#b3441c" stroke="none" stroke-width="1"/>
+<text x="-385.1" y="-580.4" text-anchor="middle" font-size="26" fill="#fcf9f1" font-weight="600" class="sans" >4</text>
+<text x="-453.0570000000001" y="-616" text-anchor="end" font-size="31" fill="#b3441c" font-weight="700" class="" >人生故事</text>
+</g>
+<g id="node-interests">
+<path d="M-298.1,-679.5L-331.596 -685" stroke="#246588" stroke-width="1.3" fill="none" />
+<circle cx="-282.8" cy="-644.7" r="27" fill="#fcf9f1" stroke="#b3441c" stroke-width="2"/>
+<circle cx="-282.8" cy="-644.7" r="22" fill="#b3441c" stroke="none" stroke-width="1"/>
+<text x="-282.8" y="-635.7" text-anchor="middle" font-size="26" fill="#fcf9f1" font-weight="600" class="sans" >6</text>
+<text x="-343.596" y="-674" text-anchor="end" font-size="31" fill="#b3441c" font-weight="700" class="" >兴趣与爱好</text>
+</g>
+<g id="node-wreck">
+<path d="M-182.2,-719.3L-213.89600000000002 -740" stroke="#246588" stroke-width="1.3" fill="none" />
+<circle cx="-172.8" cy="-682.5" r="27" fill="#fcf9f1" stroke="#b3441c" stroke-width="2"/>
+<circle cx="-172.8" cy="-682.5" r="22" fill="#b3441c" stroke="none" stroke-width="1"/>
+<text x="-172.8" y="-673.5" text-anchor="middle" font-size="26" fill="#fcf9f1" font-weight="600" class="sans" >3</text>
+<text x="-225.89600000000002" y="-729" text-anchor="end" font-size="31" fill="#b3441c" font-weight="700" class="" >私藏与趣事</text>
+</g>
+<g id="node-bookplate">
+<path d="M-61.3,-739.5L-160 -795" stroke="#246588" stroke-width="1.3" fill="none" />
+<circle cx="-58.1" cy="-701.6" r="27" fill="#fcf9f1" stroke="#b3441c" stroke-width="2"/>
+<circle cx="-58.1" cy="-701.6" r="22" fill="#b3441c" stroke="none" stroke-width="1"/>
+<text x="-58.1" y="-692.6" text-anchor="middle" font-size="26" fill="#fcf9f1" font-weight="600" class="sans" >2</text>
+<text x="-172" y="-784" text-anchor="end" font-size="31" fill="#b3441c" font-weight="700" class="" >旧书票</text>
+</g>
+</g>
+<path d="M84 1905H2016" stroke="#bcb29a" stroke-width="1.6" fill="none" />
+<text x="86" y="1994" text-anchor="start" font-size="49" fill="#b3441c" font-weight="500" class="latin" >04</text>
+<text x="172" y="1991" text-anchor="start" font-size="36" fill="#b3441c" font-weight="650" class="" >一张纸，两片海</text>
+<text x="2016" y="1989" text-anchor="end" font-size="29" fill="#183c35" font-weight="500" class="sans" >书单与推荐  →  旧书票  →  私藏与趣事  →  人生故事  →  生活与品味  →  兴趣与爱好  →  知识与思想  ↺</text>
+</svg>

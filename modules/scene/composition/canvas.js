@@ -48,6 +48,43 @@
         };
       },
       ticks: 80,
+      // 行径地图。w、h 只量地图绘图区，已扣除上方选项和底部说明。
+      chart: {
+        ticks: 120,
+        radius: (w, h) => Math.min(w * .304, h * .463),
+        // 小屏把当前站放中央，环线沿周边走。过长的路线折成往返几行。
+        smallSheet(w, h, list, spoke, loop) {
+          const points = {};
+          const horizontal = w > h * 1.25;
+          const width = horizontal ? h : w, height = horizontal ? w : h;
+          if ((spoke || loop) && list.length <= (horizontal ? 9 : 11) && width >= 195) {
+            if (spoke) points[list[0]] = [w / 2, h / 2 - 6];
+            const ring = spoke ? list.slice(1) : list;
+            ring.forEach((id, i) => {
+              const angle = 2 * Math.PI * i / ring.length;
+              const x = width * (.5 + (horizontal ? .31 : .34) * Math.sin(angle));
+              const reach = Math.min(height * .389, height / 2 - (horizontal ? 47 : 29));
+              const y = height / 2 - reach * Math.cos(angle);
+              points[id] = horizontal ? [y, x - 6] : [x, y - 6];
+            });
+          } else {
+            const cols = Math.min(list.length, Math.max(3, Math.floor(w / 122)));
+            const rows = Math.ceil(list.length / cols);
+            const order = list.slice();
+            if (spoke) {
+              const center = Math.floor((rows - 1) / 2) * cols + Math.floor(cols / 2);
+              order.splice(center, 0, order.shift());
+            }
+            order.forEach((id, i) => {
+              const row = Math.floor(i / cols);
+              const count = Math.min(cols, list.length - row * cols);
+              const t = (i % cols + .5) / count;
+              points[id] = [w * (row % 2 ? 1 - t : t), h * (row + .5) / rows - 6];
+            });
+          }
+          return points;
+        }
+      },
       // crop = 圆内画面的左、上、宽、高（原图像素）。换成独立方图后可省略。
       // 入口用 1000 × 1000 的局部坐标，标记热区和原画一起等比缩放。
       illustrations: {

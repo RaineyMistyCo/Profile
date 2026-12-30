@@ -18,7 +18,7 @@ function load(file) {
   try {
     const errors = [];
     const page = await browser.newPage({reducedMotion:'reduce'});
-    page.on('pageerror', e => errors.push(e.message));
+    page.on('pageerror', e => errors.push(e.stack || e.message));
     await page.route('**/*', route => {
       const target = new URL(route.request().url());
       if(target.host !== 'profile.test') return route.abort();
@@ -70,6 +70,7 @@ function load(file) {
       await page.goto(home+'#experience-2');
       await at('experience-2');
       await require('./atlas-layout.cjs')(page, home);
+      await require('./map-browser.cjs')(page, home);
       assert.deepEqual(errors, []);
       console.log('Atlas navigation, history, one-screen layout and pagination passed');
       if (mode === 'atlas') return;
