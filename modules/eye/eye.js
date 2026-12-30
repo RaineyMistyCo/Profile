@@ -10,7 +10,7 @@
   function viewThrough(id) {
     switch(id){
       case 'eye': return '<svg viewBox="591 95 800 800"><image width="1585" height="992" href="assets/atlas/eye.png"/></svg>';
-      case 'whale': return art.whale('window-whale');
+      case 'whale': return art.whale(true);
       case 'vines': return art.vines();
       case 'desert': return art.dunes();
       default: return art.sky(id==='moon');
@@ -26,19 +26,26 @@
         `<button data-go="${id}" aria-label="${title}" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%;--wait:${i*1.07}s"></button>`).join('')+'</div><div class="chart"></div><div class="messenger"></div>';
   }
   function panes(full) {
-    return '<div class="panes">'+plan.windows.map(([id,label])=>full?
-      '<button aria-label="'+label+'" title="'+label+'" data-window="'+id+'">'+viewThrough(id)+'</button>':'<i></i>').join('')+'</div>';
+    return art.masonry()+'<div class="panes">'+plan.windows.map(([id,label])=>full?
+      `<button aria-label="${label}" data-window="${id}" data-print="${id}">${viewThrough(id)}</button>`:
+      `<i data-print="${id}">${viewThrough(id)}</i>`).join('')+'</div>';
   }
   function land(){
-    const forest = Array.from({length:8},(_,i)=>
-      `<img class="tree" draggable="false" alt="" src="assets/vegetation/tree.webp" style="left:${i*11}%;width:${21+Math.sin(i*17)*8}%">`).join('');
-    const scenes = [art.volcano()+'<button class="crater" data-go="clock" aria-label="探入火山口"></button>',forest+'<button class="gate" data-go="vines" aria-label="进入森林"></button>',
-      art.dunes()+'<button class="dune-sun" data-go="sun" aria-label="转动太阳"></button>',art.skyline()+'<button class="tower" data-go="house" aria-label="打开楼房">'+panes(false)+'</button>'];
-    return '<div class="strip">'+scenes.map((scene,i)=>
-      `<div class="coast" style="left:${100*i}%">${art.rocks()}<button class="winding" data-go="clock" aria-label="地下齿轮"></button><div class="ridge">${scene}</div></div>`).join('')+'</div>';
+    const scenes = [
+      art.volcano()+'<button class="crater" data-go="clock" aria-label="探入火山口"></button>',
+      art.woods()+'<button class="gate" data-go="vines" aria-label="进入森林"></button>',
+      art.dunes()+'<button class="dune-sun" data-go="sun" aria-label="转动太阳"></button>',
+      art.skyline()+'<button class="tower" data-go="house" aria-label="打开楼房">'+panes(false)+'</button>'
+    ];
+    return art.orbits()+'<div class="strip">'+scenes.map((scene,i)=>
+      `<div class="coast" style="left:${100*i}%">
+        <div class="outcrop"><button class="winding" data-go="clock" aria-label="地下齿轮">${art.gear()}</button></div>
+        <div class="foothills">${art.hills()}</div>
+        <div class="ridge">${scene}</div><div class="bluffs"></div>
+      </div>`).join('')+'</div>';
   }
   const scenes = {
-    eye, land, house:()=>'<div class="facade">'+panes(true)+'</div>',
+    eye, land, house:()=>art.orbits()+'<div class="foothills">'+art.hills()+'</div><div class="facade">'+panes(true)+'</div>',
     ...cycles.scenes, ark:()=>SkyWhale.scene(visited)
   };
   function resize(){

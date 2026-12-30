@@ -7,49 +7,78 @@ main, main > section { position:absolute; inset:0; overflow:hidden }
 .eye img { position:absolute; pointer-events:none }
 .eye button { position:absolute; transform:translate(-50%,-50%); border-radius:50%; min-width:36px; min-height:36px }
 .eye button:hover { box-shadow:0 0 0 1px #a46e35aa,0 0 28px #ffc45788; background:#ffd67322 }
-main svg { display:block; width:100%; height:100%; overflow:visible }
-.land { touch-action:none; cursor:grab; user-select:none; background:linear-gradient(#fbf9f4 22%,#ffe4bc 90%) }
+main svg:where(:not(svg svg)) { display:block; width:100%; height:100%; overflow:visible }
+/* 纸上的星轨留在天空，横向拼接的地层则跟随剖面移动。 */
+.land,.house,.night,.ride,.day,.forest { background:linear-gradient(#fcfaf7,#fdf4e6 85%,#fae7d2) }
+.firmament { position:absolute; width:min(115cqw,165cqh); height:min(62cqw,77cqh); left:50%; translate:-50% 0; top:6%; color:#252629aa; pointer-events:none }
+.firmament svg,.foothills svg,.ridge>svg { overflow:hidden }
+.land { touch-action:none; cursor:grab; user-select:none }
 .land:active { cursor:grabbing }
 .strip { position:absolute; width:100%; height:100%; will-change:transform }
-.coast { position:absolute; width:100%; height:100%; top:0; background:#7e3b29; border-top:4px solid #382d26 }
-.coast>svg { position:absolute; overflow:hidden }
+.coast { position:absolute; width:100%; height:100%; top:0 }
+.foothills { position:absolute; width:100%; bottom:100%; height:min(20cqw,24cqh); pointer-events:none }
 .ridge { width:var(--span); aspect-ratio:2; position:absolute; left:50%; bottom:100%; transform:translateX(-50%) }
-.tree { position:absolute; width:27%; bottom:0; filter:drop-shadow(2px 4px 1px #433b211f) }
+.outcrop { position:absolute; width:calc(100% + 1px); height:80%; overflow:hidden; border-top:2px solid #36251d }
+.outcrop::before,.outcrop::after {
+  content:""; position:absolute; inset:0; background:url(../../assets/etchings/strata.webp) 68.4% 0/100% 100%;
+  pointer-events:none
+}
+.outcrop::after { clip-path:polygon(0 100%,0 96%,22% 76%,47% 65%,59% 61%,65% 53%,69% 53%,73% 53%,78% 50%,83% 42%,100% 40%,100% 100%) }
+.coast:nth-child(even) :is(.outcrop,.foothills) { scale:-1 1 }
 .gate { position:absolute; bottom:0; left:0; width:100%; height:68% }
-.tower,.facade { position:absolute; aspect-ratio:1; width:29%; bottom:0; left:44%; background:#ab542f; border:2px solid #522e22; box-shadow:inset 0 0 0 5px #dba364,inset 0 0 0 7px #663b2f; background-image:repeating-linear-gradient(#0000 0 6px,#55291e40 6px 7px) }
-.tower::before,.facade::before { content:""; position:absolute; top:-3%; left:-4%; width:108%; height:4%; background:linear-gradient(#854F31,#edbf7b 38%,#59311e 43%,#bc763b); border:1px solid #572f1f }
-.panes { position:absolute; inset:8% 9%; display:grid; grid-template-columns:1fr 1fr; gap:8% 12% }
-.panes>* { border-radius:50% 50% 0 0 / 35% 35% 0 0; background:#ffda8d; border:2px solid #372c23; position:relative; box-shadow:0 2px #ffe1a3,0 4px #663b2f; overflow:hidden }
-.panes>*::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg,transparent 48%,#3c3024 48% 52%,transparent 52%),linear-gradient(transparent 35%,#3c3024 35% 39%, transparent 39%); box-shadow:inset 0 0 12px #32211577 }
-.panes button:hover,.tower:hover { filter:brightness(1.2) }
+.views :is(.woods,.town,.dunes) { mask-image:linear-gradient(90deg,transparent,#000 8% 92%,transparent) }
+.ridge .woods { mask-image:linear-gradient(90deg,transparent,#000 3% 97%,transparent) }
+.ridge .dunes { clip-path:polygon(0 100%,0 83%,4% 71%,7% 64%,11% 55%,15% 43%,19% 35%,25% 18%,91% 3%,96% 65%,100% 76%,100% 100%) }
+.bluffs { position:absolute; width:100%; bottom:100%; height:calc(var(--span)*.10); pointer-events:none }
+.bluffs::before,.bluffs::after {
+  content:""; position:absolute; bottom:0; height:100%; width:calc(50% - var(--span)*.21);
+  background:url(../../assets/etchings/basalt.webp) right 77.2% / max(115%,calc(var(--span)*.82)) 300% no-repeat
+}
+.bluffs::before { left:0 }
+.bluffs::after { right:0; scale:-1 1; width:calc(50% - var(--span)*.16); height:81%; background-size:max(110%,calc(var(--span)*.97)) 300% }
+.coast:has(.volcano) .bluffs { height:calc(var(--span)*.054) }
+.coast:has(.woods) .bluffs { height:calc(var(--span)*.075) }
+.coast:has(.dunes) .bluffs { height:calc(var(--span)*.145) }
+.coast:has(.dunes) .bluffs::after { height:98% }
+@media(orientation:portrait) {
+  .firmament { top:24%; height:54cqh; width:158cqw }
+  .foothills { height:min(17cqh,29cqw); width:100% }
+  .outcrop::before,.outcrop::after { background-size:max(100%,98cqh) 100% }
+  .outcrop::after { clip-path:polygon(0 100%,64% 63%,74% 54%,84% 52%,100% 52%,100% 100%) }
+}
+
+/* 窗户独立于砖墙，放大立面后仍是同一组位置。 */
+.tower,.facade { position:absolute; aspect-ratio:1; width:29%; bottom:0; left:44% }
+.land .tower { cursor:zoom-in }
+.facade { width:var(--building); right:0; bottom:48%; left:auto; transform:translateY(50%) }
+.house .foothills { bottom:0 }
+.house .firmament { left:66%; top:12% }
+.panes { position:absolute; inset:8% 9%; display:grid; grid-template:repeat(2,minmax(0,1fr))/repeat(3,minmax(0,1fr)); gap:8% 12% }
+.panes>* { border-radius:50% 50% 0 0 / 27% 27% 0 0; background:#18374a; border:1px solid #372c23; position:relative; overflow:hidden }
+.panes>*::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg,transparent 49%,#392419 49% 51%,transparent 51%),linear-gradient(transparent 26%,#392419 26% 28%, transparent 28%); box-shadow:inset 2px 3px 6px #32211555 }
+.panes i { opacity:.92 }
+.tower:hover { filter:brightness(1.08) }
 .panes svg { overflow:hidden }
-.facade { width:var(--building); right:0; bottom:50%; left:auto; transform:translateY(50%) }
-.house { background:linear-gradient(to right,transparent var(--split),#623725 var(--split)) }
-.panes [data-window] { background:#fff9e9 }
-.panes [data-window="moon"] { background:#122738 }
-.panes [data-window="whale"] { background:#cde6e4 }
-.panes [data-window="vines"] svg { width:220%; margin-left:-60%; height:100%; position:absolute; top:0 }
-.panes [data-window="desert"] svg { width:220%; margin-left:-60%; background:linear-gradient(#fff6d6,#e9ad68) }
-.panes [data-window="eye"]::after { background:none }
+.panes [data-print] { background:#fff9ee }
+.panes [data-print=whale] { background:#003662 url(../../assets/etchings/depths.webp) 43% center/auto 100% }
+.panes [data-print=whale] svg { width:158%; margin-left:-54% }
+.panes [data-print=vines] { background:#fbefd2 url(../../assets/etchings/woods.webp) 50% 100%/230% auto no-repeat }
+.panes [data-print=vines] svg { width:220%; margin-left:-60%; height:56%; position:absolute; top:0 }
+.panes [data-print=desert] svg { width:290%; margin-left:-110% }
+.panes [data-print=eye]::after { background:none }
+.panes [data-print=sun] svg,.panes [data-print=moon] svg { translate:0 7% }
 .panes button:focus-visible { outline:3px solid #fff4ae }
 .dune-sun { position:absolute; left:67.2%; top:44%; width:16%; aspect-ratio:1; border-radius:50%; transform:translate(-50%,-50%) }
 .dune-sun:hover { box-shadow:0 0 26px #e79034 }
 .vines { height:var(--canopy); width:100%; position:absolute }
-.whale { width:var(--whale); position:absolute; left:-3%; top:50%; transform:translateY(-50%); aspect-ratio:1.3 }
+.whale { width:var(--whale); position:absolute; left:-3%; top:50%; transform:translateY(-50%); aspect-ratio:1411/836 }
 .sun,.moon { position:absolute; aspect-ratio:1 }
 .sun { width:var(--sun); left:50%; top:0; transform:translate(-50%,-54%); border-radius:50%; cursor:grab; touch-action:none; user-select:none }
 .sun:active { cursor:grabbing }
 .sun svg { pointer-events:none; will-change:rotate }
 .moon { width:var(--moon); right:-5%; top:50%; transform:translateY(-50%) }
-.night { background:#122738 }
-.ocean { background:linear-gradient(110deg,#d0e4df,#fdf9ef 81%) }
 @media(prefers-reduced-motion:no-preference){
- .whale svg { animation:float 8s ease-in-out infinite alternate }
  @keyframes float { to { transform:translateY(3%) rotate(-3deg) } }
 }
 [hidden] { display:none }
 main > section:focus { outline:none }
-.ridge>svg { overflow:hidden }
-.coast { background:linear-gradient(#7e3b29,#492324) }
-.land .tower { cursor:zoom-in }
-.panes { grid-template-rows:repeat(2,minmax(0,1fr)); grid-template-columns:repeat(3,minmax(0,1fr)) }

@@ -13,6 +13,9 @@ async function explore(browser, mobile) {
   page.setDefaultTimeout(4500);
   const errors = [];
   page.on('pageerror', err => errors.push(err.message));
+  page.on('requestfailed', request => {
+    if(request.url().includes('/assets/etchings/')) errors.push(request.url());
+  });
   await page.route('https://**/*',route=>route.abort());
   await page.goto(url);
   const scene = page.locator('main > section:not([inert])');
@@ -34,6 +37,17 @@ async function explore(browser, mobile) {
     await wait();
     assert.equal(await scene.getAttribute('class'),name,selector+' failed');
   };
+  // The miniature's local origin must stay centered as the dial and pendants turn.
+  const checkMiniatures = async (selector, count) => {
+    const offsets = await scene.locator(selector).evaluateAll(prints=>prints.map(print=>{
+      const {x,y,width,height}=print.viewBox.baseVal;
+      const center=new DOMPoint(x+width/2,y+height/2).matrixTransform(print.getScreenCTM());
+      const origin=new DOMPoint().matrixTransform(print.ownerSVGElement.ownerSVGElement.getScreenCTM());
+      return Math.hypot(center.x-origin.x,center.y-origin.y);
+    }));
+    assert.equal(offsets.length,count);
+    assert(offsets.every(distance=>distance<1),selector+' off center');
+  };
   const drag = async (x,y,dx,dy)=>{
     await page.mouse.move(x,y);
     await page.mouse.down();
@@ -47,9 +61,11 @@ async function explore(browser, mobile) {
   assert((await point('.moon'))[1] < before[1]);
   await visit('.submerged','ocean');
   await visit('.wreck','clock');
+  await checkMiniatures('.planet > svg > svg > svg',7);
   const dial = await point('.hub');
   await drag(dial[0],dial[1]-80,110,89);
   await visit('.planet[data-go="vines"]','forest');
+  await checkMiniatures('.tendril button > svg > svg > svg',3);
   await visit('[data-pull="sun"]','day');
   await visit('.sun','day');
   await page.waitForFunction(()=>document.querySelector('.sun svg')?.style.rotate);

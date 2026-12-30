@@ -1,8 +1,14 @@
 # Profile 素材
 
-[观察之眼](assets/atlas/eye.png) 是用户提供的 1585 × 992 原图。显示时按 [构图总稿](modules/scene/composition/canvas.js) 的圆心与直径取景。圆窗内的图案和其他场景的 SVG 分开绘制。
+[观察之眼](assets/atlas/eye.png) 是用户提供的 1585 × 992 原图。显示时按 [构图总稿](modules/scene/composition/canvas.js) 的圆心与直径取景。圆窗、楼里的第五扇窗和鲸眼共用这张图。
 
-[树木](assets/vegetation/tree.png) 保留透明背景的原稿，运行时使用同尺寸的 [WebP](assets/vegetation/tree.webp)。原稿使用内置图像生成工具，WebP 由 Sharp 以 quality 87、effort 5 导出。
+[分层画稿](assets/etchings/) 以原图为风格参考，使用内置图像生成工具逐张绘制，由 Sharp 按原尺寸导出 WebP（quality 89、effort 5）。[景片](modules/eye/plates.js) 负责取景和对齐。替换画稿时要校对火山口、地平线和鲸眼的位置。
+
+- `horizon` 和 `basalt` 分别是远山和近岩。中间是 `volcano`、`woods`、`dunes` 或 `town`。
+- `strata` 是岩层，`gear` 单独转动。`depths` 是海底，`whale` 和鱼群单独游动。
+- `sun`、`moon` 和 `canopy` 也用于窗景。月相由 SVG 遮罩控制，星轨、桥和楼房立面由代码绘制。
+
+旧版[树木](assets/vegetation/tree.png) 保留透明背景的原稿与同尺寸的 [WebP](assets/vegetation/tree.webp)。原稿使用内置图像生成工具，WebP 由 Sharp 以 quality 87、effort 5 导出。
 
 [罗盘](assets/mark.svg) 和 [纸纹](assets/grain.svg) 沿用原站设计。地图图稿与路线表保存在 [map](map/) 目录。
 
