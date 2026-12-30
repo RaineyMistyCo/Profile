@@ -1,0 +1,185 @@
+/* The original street stays available under ?frame=street. */
+body.is-atlas {
+  --paper: #fbf8f2;
+  --ink: #17352d;
+  --rust: #a33e19;
+  --line: #bda98e99;
+  background: linear-gradient(#fbf8f2dc, #fbf8f2dc), url("../../assets/grain.svg");
+  display: flex;
+  flex-direction: column;
+}
+.is-atlas .site-header {
+  width: min(100%, var(--atlas-width));
+  min-height: var(--atlas-header);
+  padding-inline: min(var(--atlas-margin), 6.832rem);
+}
+.is-atlas #main {
+  flex: 1;
+  display: grid;
+  width: min(100%, var(--atlas-width));
+  margin-inline: auto;
+  container-type: inline-size;
+}
+.atlas {
+  display: grid;
+  grid-template-columns: minmax(0, var(--atlas-column)) minmax(0, 1fr);
+  align-items: center;
+  padding: max(2.75rem, 4.5svh) var(--atlas-margin) max(2.75rem, 6svh);
+  font-family: var(--serif);
+}
+.atlas-copy { min-width: 0; }
+.atlas-heading { margin-bottom: var(--atlas-gap); }
+.atlas-back {
+  display: inline-block;
+  padding-block: .5rem;
+  margin-bottom: var(--atlas-gap);
+  font: 500 clamp(.9rem, 1.18cqw, 1.25rem) var(--sans);
+  text-decoration: none;
+}
+.atlas h1 {
+  margin: 0 0 .2em -.035em;
+  font-size: var(--atlas-title);
+  line-height: .97;
+  letter-spacing: -.055em;
+  text-wrap: balance;
+}
+.atlas h1:focus { outline: 0; }
+.atlas h1 span { color: var(--rust); }
+.atlas[data-page="home"] h1 { white-space: nowrap; }
+.atlas:not([data-page="home"]) h1 { font-size: calc(var(--atlas-title) * .86); }
+.atlas[data-page="academy"] h1 { font-size: calc(var(--atlas-title) * 1.13); }
+.atlas-subtitle {
+  margin: 0;
+  font: clamp(1.17rem, 1.65cqw, 1.95rem)/1.25 var(--serif);
+  letter-spacing: .012em;
+}
+.atlas:not([data-page="home"]) .atlas-subtitle { letter-spacing: .2em; }
+.atlas[data-page="pittsburgh"] .atlas-subtitle,
+.atlas[data-page="sichuan"] .atlas-subtitle { letter-spacing: -.01em; }
+.atlas-subtitle small { display: block; letter-spacing: .25em; margin-top: .3em; }
+
+.atlas-entries a {
+  display: flex;
+  align-items: center;
+  min-height: var(--atlas-row);
+  gap: min(1.5cqw, 1.65rem);
+  border-bottom: 1px solid var(--line);
+  text-decoration: none;
+  font-size: clamp(1.3rem, min(2.45cqw, 4.2svh), 2.8rem);
+  line-height: 1.08;
+  letter-spacing: -.045em;
+  padding-block: .42em;
+  transition: color .2s;
+}
+.atlas-entries b {
+  font-size: .62em;
+  color: var(--rust);
+  font-weight: 400;
+  letter-spacing: .015em;
+  font-variant-numeric: tabular-nums;
+}
+.atlas-entries span { flex: 1; }
+.atlas-entries small {
+  display: block;
+  margin-top: .35em;
+  font: clamp(.87rem, 1.35cqw, 1.45rem)/1.3 var(--serif);
+  letter-spacing: .11em;
+}
+.atlas[data-page="home"] .atlas-entries span {
+  display: grid;
+  grid-template-columns: 55% 45%;
+  align-items: baseline;
+}
+.atlas[data-page="home"] .atlas-entries small { margin: 0; }
+.atlas[data-page="academy"] .atlas-entries small { letter-spacing: 0; }
+.atlas[data-page="academy"] .atlas-entries a { font-size: min(2.18cqw, 2.45rem); padding-block: .8em; }
+.atlas[data-page="pittsburgh"] .atlas-entries a { padding-block: .72em; }
+.atlas-entries a::after {
+  content: "";
+  width: .75em;
+  height: .55em;
+  background: currentColor;
+  clip-path: polygon(0 46%, 88% 46%, 62% 10%, 70% 10%, 100% 50%, 70% 90%, 62% 90%, 88% 54%, 0 54%);
+  transition: transform .2s;
+}
+.atlas-entries .is-pointed { color: var(--rust); }
+.atlas-entries .is-pointed::after { transform: translateX(.14em); }
+.atlas-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.9em;
+  margin-top: var(--atlas-gap);
+  font-size: clamp(1.08rem, 1.52cqw, 1.65rem);
+}
+.atlas-links a { text-decoration: none; padding-block: .3em; }
+.atlas-reading { font: 1rem/1.6 var(--sans); }
+.atlas-reading .placeholder { display: none; }
+.atlas-reading h3 { margin-bottom: .5em; }
+
+/* The artwork, engraved scale and touch targets share one square. */
+.atlas-window {
+  position: relative;
+  justify-self: center;
+  width: var(--atlas-diameter);
+  aspect-ratio: 1;
+  margin: 0;
+  isolation: isolate;
+}
+.atlas-picture, .atlas-window svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.atlas-picture { border-radius: 50%; overflow: hidden; background: #f3e9d9; }
+.atlas-picture img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  opacity: 0;
+  transition: opacity .24s ease-out;
+}
+.atlas-picture img.loaded { opacity: 1; }
+.atlas-dial { fill: none; stroke: #172428; stroke-width: 1.8; overflow: visible; pointer-events: none; }
+.atlas-targets { clip-path: circle(50%); }
+.atlas-targets path { fill: transparent; cursor: pointer; transition: fill .18s; }
+.atlas-targets .is-pointed path { fill: #ffe2a02b; }
+.atlas-targets a:focus-visible path { stroke: white; stroke-width: 5; filter: drop-shadow(0 0 3px #14282b); }
+
+@media (max-width: 54rem) and (min-aspect-ratio: 11/10) {
+  .atlas {
+    --atlas-column: 44%;
+    --atlas-diameter: min(89%, 75svh);
+    --atlas-row: clamp(2.35rem, 10svh, 3.35rem);
+    --atlas-title: min(7.4cqw, 12svh);
+    --atlas-gap: 2.3svh;
+    padding: 4svh 5%;
+  }
+  .atlas-back { padding-block: .2rem; }
+  .atlas-entries a, .atlas[data-page="academy"] .atlas-entries a {
+    font-size: clamp(1.1rem, 2.7vw, 1.35rem);
+    padding-block: .3em;
+  }
+  .atlas-subtitle, .atlas-links { font-size: 1rem; }
+}
+@media (max-width: 35rem), (aspect-ratio < 11/10) {
+  .is-atlas .site-header { padding-inline: 4vw; }
+  .atlas {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    padding: clamp(1rem, 2.75svh, 2.25rem) 7%;
+    --atlas-gap: clamp(.9rem, 2.6svh, 2rem);
+    --atlas-title: clamp(2.65rem, 14vw, 5rem);
+    --atlas-row: clamp(2.75rem, 6.15svh, 4.5rem);
+  }
+  .atlas-copy { display: contents; }
+  .atlas-heading { grid-row: 1; text-align: center; }
+  .atlas-back { margin-bottom: .5rem; }
+  .atlas-window { grid-row: 2; width: var(--atlas-phone-diameter); margin-block: 1.3svh var(--atlas-gap); }
+  .atlas-entries, .atlas-reading, .atlas-links { width: min(100%, 30rem); justify-self: center; }
+  .atlas-entries a, .atlas[data-page="academy"] .atlas-entries a, .atlas[data-page="pittsburgh"] .atlas-entries a {
+    gap: .68em;
+    font-size: clamp(1.28rem, 5.55vw, 1.85rem);
+    padding-block: .48em;
+  }
+  .atlas-entries small { font-size: clamp(.82rem, 3.4vw, 1rem); }
+  .atlas-subtitle { font-size: clamp(1rem, 4.5vw, 1.35rem); }
+  .atlas-links { justify-content: center; }
+  .atlas-reading { margin-top: 0; }
+}

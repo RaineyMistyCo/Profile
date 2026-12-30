@@ -1,14 +1,9 @@
 (World => {
   'use strict';
-  World.createContent = (root, onClose, { localOnly = false } = {}) => {
-    const sheet = root.querySelector('[data-profile-sheet]');
-    const heading = sheet.querySelector('[data-sheet-title]');
-    const body = sheet.querySelector('[data-sheet-body]');
+  // Both the atlas and the street read the same published archive.
+  World.createArchive = (root, { localOnly = false } = {}) => {
     const library = root.querySelector('[data-profile-library]');
-    const links = [...root.querySelectorAll('.topic-nav a')];
-    const eyebrow = sheet.querySelector('[data-sheet-eyebrow]');
     const cache = new Map();
-    let request = 0, returnFocus = null;
     const fallback = id => {
       const section = library.querySelector(`section[id="${id}"]`);
       const copy = section.cloneNode(true);
@@ -28,18 +23,6 @@
       })());
       return cache.get(id);
     }
-    function updateNavigation(id) {
-      const index = links.findIndex(link => link.hash === '#' + id);
-      const number = i => String(i).padStart(2, '0');
-      eyebrow.textContent = `Personal archive  ·  ${number(index + 1)} / ${number(links.length)}`;
-      for (const [selector, offset] of [['[data-previous]', -1], ['[data-next]', 1]]) {
-        const target = links[(index + offset + links.length) % links.length];
-        const link = sheet.querySelector(selector);
-        link.href = target.hash;
-        link.querySelector('span').textContent = target.querySelector('small').textContent;
-      }
-    }
-
     // Only omit empty fields in the reading copy. Keep the editable snapshot intact.
     function prepareReadingCopy(fragment) {
       fragment.querySelectorAll('[id]').forEach(node => node.removeAttribute('id'));
@@ -63,6 +46,29 @@
           table.replaceWith(note);
         }
       });
+    }
+
+    return { load, prepareReadingCopy };
+  };
+
+  World.createContent = (root, onClose, { localOnly = false } = {}) => {
+    const sheet = root.querySelector('[data-profile-sheet]');
+    const heading = sheet.querySelector('[data-sheet-title]');
+    const body = sheet.querySelector('[data-sheet-body]');
+    const links = [...root.querySelectorAll('.topic-nav a')];
+    const eyebrow = sheet.querySelector('[data-sheet-eyebrow]');
+    const { load, prepareReadingCopy } = World.createArchive(root, { localOnly });
+    let request = 0, returnFocus = null;
+    function updateNavigation(id) {
+      const index = links.findIndex(link => link.hash === '#' + id);
+      const number = i => String(i).padStart(2, '0');
+      eyebrow.textContent = `Personal archive  ·  ${number(index + 1)} / ${number(links.length)}`;
+      for (const [selector, offset] of [['[data-previous]', -1], ['[data-next]', 1]]) {
+        const target = links[(index + offset + links.length) % links.length];
+        const link = sheet.querySelector(selector);
+        link.href = target.hash;
+        link.querySelector('span').textContent = target.querySelector('small').textContent;
+      }
     }
 
     function close(restoreFocus = true) {

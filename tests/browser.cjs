@@ -4,7 +4,8 @@ const path = require('node:path');
 const assert = require('node:assert/strict');
 const [mode, folder] = process.argv.slice(2);
 const capture = mode === 'capture';
-const url = 'http://profile.test/index.html';
+const home = 'http://profile.test/index.html';
+const url = home + '?frame=street';
 const git = require('node:child_process').execFileSync;
 const cache = new Map();
 function load(file) {
@@ -26,6 +27,62 @@ function load(file) {
       return route.fulfill({contentType:type,body:load(file)});
     });
     page.setDefaultTimeout(3500);
+    if (!capture && mode !== 'geometry') {
+      await page.goto(home);
+      const atlas = page.locator('[data-atlas]');
+      const at = async id => {
+        await page.waitForSelector('[data-atlas][data-page="' + id + '"]');
+        await page.waitForSelector('.atlas-picture img.loaded');
+      };
+      const entry = id => atlas.locator('.atlas-copy [data-to="' + id + '"]');
+      const target = id => atlas.locator('.atlas-targets [data-to="' + id + '"]');
+      await at('home');
+      assert.equal(await atlas.locator('.atlas-entries a').count(),4);
+      await entry('academy').hover();
+      assert(await target('academy').evaluate(el=>el.classList.contains('is-pointed')));
+      await target('academy').click();
+      await at('academy');
+      await entry('pittsburgh').focus();
+      await page.keyboard.press('Enter');
+      await at('pittsburgh');
+      await target('coursework').click();
+      await at('coursework');
+      await page.goBack();
+      await at('pittsburgh');
+      await page.keyboard.press('Escape');
+      await at('academy');
+      await target('sichuan').click();
+      await at('sichuan');
+      await atlas.locator('.atlas-back').click();
+      await at('academy');
+      await atlas.locator('.atlas-back').click();
+      await at('home');
+      for (const id of ['workshop','resume','interests','biography','social-links']) {
+        await entry(id).click();
+        await at(id);
+        if (id === 'workshop') {
+          await entry('technical-skills').click();
+          await atlas.locator('table').waitFor();
+          await page.goBack();
+          await at(id);
+        } else await atlas.locator('.atlas-reading > *').first().waitFor();
+        await atlas.locator('.atlas-back').click();
+        await at('home');
+      }
+      await page.goto(home+'#experience-2');
+      await at('experience');
+      await atlas.locator('.atlas-reading article').first().waitFor();
+      await page.goto(home);
+      for (const [width,height] of [[320,568],[390,844],[768,1024],[844,390],[1440,900]]) {
+        await page.setViewportSize({width,height});
+        await at('home');
+        const bounds = await atlas.locator('figure').boundingBox();
+        assert(Math.abs(bounds.width-bounds.height)<1);
+        assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+        if (width===390 || width===1440) assert(await page.evaluate(()=>document.documentElement.scrollHeight<=innerHeight+1));
+      }
+      console.log('Atlas picture, directory, linked records, history and layout passed');
+    }
     if (mode === 'geometry') {
       // Change the master in memory only. Exercise the production renderer.
       const master = 'modules/scene/composition/canvas.js';
@@ -55,7 +112,7 @@ function load(file) {
       for (const size of [{width:1440,height:900},{width:390,height:844}]) {
         await page.setViewportSize(size);
         for (const shape of ['circle','square','rectangle']) {
-          await page.goto(url+'?frame='+shape);
+          await page.goto(home+'?frame='+shape);
           const frame = page.locator('[data-world-viewport]');
           const box = await frame.boundingBox();
           assert(Math.abs(box.width / box.height - (shape==='rectangle' ? 1.5 : 1)) < .001);
@@ -245,7 +302,7 @@ function load(file) {
         parent.remove();
       });
       await page.unrouteAll();
-      await page.goto(require('node:url').pathToFileURL(path.resolve('index.html')).href+'#education');
+      await page.goto(require('node:url').pathToFileURL(path.resolve('index.html')).href+'?frame=street#education');
       await page.waitForSelector(open);
       const plain = await browser.newPage({javaScriptEnabled:false});
       await plain.goto(path.resolve('index.html'));
@@ -253,7 +310,18 @@ function load(file) {
       assert(await plain.locator('.scene-reference').evaluate(n=>n.naturalWidth>0));
       const touch = await browser.newPage({viewport:{width:390,height:844},hasTouch:true,isMobile:true,reducedMotion:'reduce'});
       touch.on('pageerror',e=>errors.push(e.message));
-      await touch.goto(path.resolve('index.html'));
+      const local = require('node:url').pathToFileURL(path.resolve('index.html')).href;
+      await touch.goto(local);
+      // Tap the drawn entrances themselves, independent of the link bounding boxes.
+      for (const [u,v,id] of [[.18,.49,'academy'],[.32,.52,'pittsburgh'],[.78,.64,'projects']]) {
+        await touch.waitForSelector('.atlas-picture img.loaded');
+        const frame = await touch.locator('.atlas-window').boundingBox();
+        await touch.touchscreen.tap(frame.x + u*frame.width, frame.y + v*frame.height);
+        await touch.waitForSelector('[data-page="'+id+'"]');
+      }
+      await touch.locator('.atlas-links a').tap();
+      await touch.locator('.atlas-reading article').first().waitFor();
+      await touch.goto(local + '?frame=street');
       const svg=touch.locator('[data-world-svg]');
       const before=await svg.getAttribute('viewBox');
       const box=await svg.boundingBox();

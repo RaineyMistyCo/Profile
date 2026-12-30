@@ -7,6 +7,48 @@
   const sky = { x: 1014, y: ground, radius: 492 };
 
   World.geometry = {
+    // 图鉴首页及各级视窗。排版共用同一套尺寸，局部插画可单独替换。
+    atlas: {
+      page: {
+        'atlas-width': '112rem', 'atlas-margin': '6.1%',
+        'atlas-header': 'clamp(4rem, 8.1svh, 6rem)', 'atlas-column': '32%',
+        'atlas-diameter': 'min(83%, 80svh)', 'atlas-title': 'clamp(3rem, min(6.05cqw, 10svh), 7rem)',
+        'atlas-row': 'clamp(3.6rem, min(5.7cqw, 9.2svh), 6.5rem)',
+        'atlas-gap': 'clamp(1.6rem, min(3cqw, 4.8svh), 3.25rem)',
+        'atlas-phone-diameter': 'min(78vw, 40svh, 24rem)'
+      },
+      ticks: 80,
+      // crop = 圆内画面的左、上、宽、高（原图像素）。换成独立方图后可省略。
+      // 入口用 1000 × 1000 的局部坐标，标记热区和原画一起等比缩放。
+      illustrations: {
+        world: {
+          src: 'assets/atlas/world.png', crop: [637, 125, 754, 772],
+          alt: '学院、工作室与图书馆沿桥而立，桥下有白鲸和地下齿轮。',
+          targets: {
+            academy: 'M28 365 L171 330 207 225 286 225 333 430 333 586 29 586Z',
+            workshop: 'M594 373 L718 320 808 389 814 588 590 588Z',
+            resume: 'M816 408 L988 398 990 586 816 586Z',
+            interests: 'M20 610 H538 L450 790 282 951 80 849Z'
+          }
+        },
+        academy: {
+          src: 'assets/atlas/academy.png', crop: [652, 123, 762, 780],
+          alt: '学院拱门下，两条石径分别通向匹兹堡大学的高塔与四川大学的红门。',
+          targets: {
+            pittsburgh: 'M168 620 L189 402 241 385 255 175 369 175 380 390 429 439 429 620Z',
+            sichuan: 'M592 443 L710 352 946 352 932 637 626 637Z'
+          }
+        },
+        pittsburgh: {
+          src: 'assets/atlas/pittsburgh.png', crop: [652, 123, 761, 780],
+          alt: '匹兹堡大学的拱顶大厅里，书桌上放着课程笔记和一台打开的电脑。',
+          targets: {
+            coursework: 'M59 570 L379 563 503 752 90 843Z',
+            projects: 'M503 790 L653 691 680 519 999 530 978 901 502 830Z'
+          }
+        }
+      }
+    },
     paper, ground,
     viewHeight: { street: 800, expanded: 1024 },
     introReference: 'academy', // 标题下方的建筑，取它的顶边作为排版参照

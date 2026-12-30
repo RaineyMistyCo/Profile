@@ -8,7 +8,7 @@ const viewport = extract('<div class="world-viewport"', '</section>')
 const toolbar = extract('<div class="world-toolbar"', '</div>') +
   '<select aria-label="播放速度" data-world-speed><option>0.5</option><option selected>1</option><option>1.5</option><option>2</option></select></div>';
 const panel = extract('<nav class="topic-nav','</nav>') + '</nav><details data-profile-library hidden></details>' + extract('<aside class="profile-sheet"', '</aside>')+'</aside>';
-const scripts = extract('<script defer src="assets/vendor','<script defer src="app.js').replaceAll('src="','src="../');
+const scripts = extract('<script defer src="assets/vendor','<script defer src="modules/atlas/').replaceAll('src="','src="../');
 for (const [id,label] of Object.entries(pages)) {
   const nav = Object.entries(pages).map(([key,title]) =>
     '<a href="'+key+'.html"'+(id===key?' aria-current="page"':'')+'>'+title+'</a>').join('\n    ');

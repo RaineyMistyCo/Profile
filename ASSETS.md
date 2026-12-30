@@ -1,5 +1,11 @@
 # Profile artwork and library sources
 
+## Temporary atlas artwork
+
+The three PNGs under `assets/atlas/` are the original generated concept sheets for the home, Academy and Pittsburgh views from this design session. The page displays only the illustration inside each circular viewport. The header, certification component, menus, type, ticks and links are live elements. The buildings, desk and tools are imagined scenery. Replace each sheet with a square illustration by updating `atlas.illustrations` in `modules/scene/composition/canvas.js`, removing the crop and checking the clickable outlines.
+
+## Street artwork
+
 Six cutout illustrations were created with the built-in image_gen tool, using the user's supplied image as an art-direction reference. Their alpha transparency is preserved in PNG files. These are imagined buildings and landscape elements, not actual university buildings or personal photographs. The supplied reference is used only for the no-script fallback; the interactive scene is assembled from independent objects.
 
 Reference supplied by the user: codex-clipboard-13351701-221f-4d91-9ad0-76cbad3d9662.png.

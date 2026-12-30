@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <script src="adaptive-motion.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Rainey Misty / Tingxu Chen 的个人档案。在建筑、行人与地层构成的二维世界中探索学习、经历、技能和兴趣。">
+  <meta name="description" content="Rainey Misty / Tingxu Chen 的个人档案。走进学院、工作室、图书馆与海洋，探索我的求学经历、项目、技能和兴趣。">
   <meta name="theme-color" content="#f8f5ec">
   <title>Rainey Misty — Personal Portfolio</title>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
@@ -19,6 +19,23 @@
     <script async src="https://estate.raineymisty.com/member.js" referrerpolicy="no-referrer"></script>
   </header>
   <main id="main">
+    <section class="atlas" data-atlas hidden aria-labelledby="atlas-title">
+      <div class="atlas-copy">
+        <header class="atlas-heading">
+          <a class="atlas-back" hidden></a>
+          <h1 id="atlas-title" tabindex="-1"></h1>
+          <p class="atlas-subtitle"></p>
+        </header>
+        <nav class="atlas-entries" aria-label="场景目录"></nav>
+        <div class="atlas-reading sheet-body" hidden></div>
+        <nav class="atlas-links" aria-label="更多资料"></nav>
+      </div>
+      <figure class="atlas-window">
+        <div class="atlas-picture"></div>
+        <svg class="atlas-dial" viewBox="0 0 1000 1000" aria-hidden="true"></svg>
+        <svg class="atlas-targets" viewBox="0 0 1000 1000" role="group" aria-label="画中入口"></svg>
+      </figure>
+    </section>
     <section class="world-section" aria-label="个人档案交互场景">
       <header class="profile-intro">
         <h1>Rainey <em>Misty</em><span>.</span></h1>
@@ -132,6 +149,8 @@
   <script defer src="modules/playback/playback.js"></script>
   <script defer src="modules/reading-panel/content.js"></script>
   <script defer src="modules/topic-index/navigation.js"></script>
+  <script defer src="modules/atlas/pages.js"></script>
+  <script defer src="modules/atlas/atlas.js"></script>
   <script defer src="app.js"></script>
 </body>
 </html>
