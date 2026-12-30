@@ -1,0 +1,62 @@
+* { box-sizing:border-box }
+main::after { content:""; z-index:2; position:absolute; inset:0; background:url(../../assets/grain.svg); pointer-events:none; opacity:.7 }
+main, main > section { position:absolute; inset:0; overflow:hidden }
+:where(.observation) button { font:inherit; color:inherit; padding:0; border:none; background:none; cursor:pointer; touch-action:manipulation }
+:where(.observation) button:focus-visible { outline:2px dashed #b35d26; outline-offset:3px }
+.atlas-route,.scene-tip { position:absolute; display:flex; align-items:center; gap:1em; font-size:14px; letter-spacing:.08em }
+.atlas-route { top:2cqh; left:3cqw }
+.atlas-route button,.scene-tip { background:#fffbf1ed; padding:9px 14px; border-radius:24px }
+.scene-tip { bottom:2cqh; left:50%; transform:translateX(-50%); white-space:nowrap; gap:.5em; font-size:clamp(12px,2.9cqw,14px) }
+.scene-tip button { min-width:32px; min-height:28px }
+.atlas-route button:hover,.scene-tip button:hover { color:#ad431f }
+.eye { position:absolute; width:var(--eye); aspect-ratio:1; left:var(--center); top:50%; transform:translate(-50%,-50%); border-radius:50%; overflow:hidden }
+.eye img { position:absolute; pointer-events:none }
+.eye button { position:absolute; transform:translate(-50%,-50%); border-radius:50%; min-width:36px; min-height:36px }
+.eye button:hover { box-shadow:0 0 0 1px #a46e35aa,0 0 28px #ffc45788; background:#ffd67322 }
+main svg { display:block; width:100%; height:100%; overflow:visible }
+.land { touch-action:none; cursor:grab; user-select:none; background:linear-gradient(#fbf9f4 22%,#ffe4bc 90%) }
+.land:active { cursor:grabbing }
+.strip { position:absolute; width:100%; height:100%; will-change:transform }
+.coast { position:absolute; width:100%; height:100%; top:0; background:#7e3b29; border-top:4px solid #382d26 }
+.coast>svg { position:absolute; overflow:hidden }
+.ridge { width:var(--span); aspect-ratio:2; position:absolute; left:50%; bottom:100%; transform:translateX(-50%) }
+.tree { position:absolute; width:27%; bottom:0; filter:drop-shadow(2px 4px 1px #433b211f) }
+.gate { position:absolute; bottom:0; left:0; width:100%; height:68% }
+.tower,.facade { position:absolute; aspect-ratio:1; width:29%; bottom:0; left:44%; background:#ab542f; border:2px solid #522e22; box-shadow:inset 0 0 0 5px #dba364,inset 0 0 0 7px #663b2f; background-image:repeating-linear-gradient(#0000 0 6px,#55291e40 6px 7px) }
+.tower::before,.facade::before { content:""; position:absolute; top:-3%; left:-4%; width:108%; height:4%; background:linear-gradient(#854F31,#edbf7b 38%,#59311e 43%,#bc763b); border:1px solid #572f1f }
+.panes { position:absolute; inset:8% 9%; display:grid; grid-template-columns:1fr 1fr; gap:8% 12% }
+.panes>* { border-radius:50% 50% 0 0 / 35% 35% 0 0; background:#ffda8d; border:2px solid #372c23; position:relative; box-shadow:0 2px #ffe1a3,0 4px #663b2f; overflow:hidden }
+.panes>*::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg,transparent 48%,#3c3024 48% 52%,transparent 52%),linear-gradient(transparent 35%,#3c3024 35% 39%, transparent 39%); box-shadow:inset 0 0 12px #32211577 }
+.panes button:hover,.tower:hover { filter:brightness(1.2) }
+.panes svg { overflow:hidden }
+.facade { width:var(--building); right:0; bottom:50%; left:auto; transform:translateY(50%) }
+.house { background:linear-gradient(to right,transparent var(--split),#623725 var(--split)) }
+.panes [data-window] { background:#fff9e9 }
+.panes [data-window="moon"] { background:#122738 }
+.panes [data-window="whale"] { background:#cde6e4 }
+.panes [data-window="vines"] svg { width:220%; margin-left:-60%; height:100%; position:absolute; top:0 }
+.panes [data-window="desert"] svg { width:220%; margin-left:-60%; background:linear-gradient(#fff6d6,#e9ad68) }
+.panes [data-window="eye"]::after { background:none }
+.panes button:focus-visible { outline:3px solid #fff4ae }
+.dune-sun { position:absolute; left:67.2%; top:44%; width:16%; aspect-ratio:1; border-radius:50%; transform:translate(-50%,-50%) }
+.dune-sun:hover { box-shadow:0 0 26px #e79034 }
+.vines { height:var(--canopy); width:100%; position:absolute }
+.whale { width:var(--whale); position:absolute; left:-3%; top:50%; transform:translateY(-50%); aspect-ratio:1.3 }
+.sun,.moon { position:absolute; aspect-ratio:1 }
+.sun { width:var(--sun); left:50%; top:0; transform:translate(-50%,-54%); border-radius:50%; cursor:grab; touch-action:none; user-select:none }
+.sun:active { cursor:grabbing }
+.sun svg { pointer-events:none; will-change:rotate }
+.moon { width:var(--moon); right:-5%; top:50%; transform:translateY(-50%) }
+.night { background:#122738 }
+.ocean { background:linear-gradient(110deg,#d0e4df,#fdf9ef 81%) }
+@media(max-width:600px){.scene-tip { padding:6px 8px; gap:2px } .atlas-route { gap:4px }}
+@media(prefers-reduced-motion:no-preference){
+ .whale svg { animation:float 8s ease-in-out infinite alternate }
+ @keyframes float { to { transform:translateY(3%) rotate(-3deg) } }
+}
+[hidden] { display:none }
+main > section:focus { outline:none }
+.ridge>svg { overflow:hidden }
+.coast { background:linear-gradient(#7e3b29,#492324) }
+.land .tower { cursor:zoom-in }
+.panes { grid-template-rows:repeat(2,minmax(0,1fr)); grid-template-columns:repeat(3,minmax(0,1fr)) }

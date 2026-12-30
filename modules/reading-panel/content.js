@@ -1,6 +1,6 @@
 (World => {
   'use strict';
-  // Both the atlas and the street read the same published archive.
+  // The route map and the offline copy share one archive.
   World.createArchive = (root, { localOnly = false } = {}) => {
     const library = root.querySelector('[data-profile-library]');
     const cache = new Map();
@@ -51,61 +51,4 @@
     return { load, prepareReadingCopy };
   };
 
-  World.createContent = (root, onClose, { localOnly = false } = {}) => {
-    const sheet = root.querySelector('[data-profile-sheet]');
-    const heading = sheet.querySelector('[data-sheet-title]');
-    const body = sheet.querySelector('[data-sheet-body]');
-    const links = [...root.querySelectorAll('.topic-nav a')];
-    const eyebrow = sheet.querySelector('[data-sheet-eyebrow]');
-    const { load, prepareReadingCopy } = World.createArchive(root, { localOnly });
-    let request = 0, returnFocus = null;
-    function updateNavigation(id) {
-      const index = links.findIndex(link => link.hash === '#' + id);
-      const number = i => String(i).padStart(2, '0');
-      eyebrow.textContent = `Personal archive  ·  ${number(index + 1)} / ${number(links.length)}`;
-      for (const [selector, offset] of [['[data-previous]', -1], ['[data-next]', 1]]) {
-        const target = links[(index + offset + links.length) % links.length];
-        const link = sheet.querySelector(selector);
-        link.href = target.hash;
-        link.querySelector('span').textContent = target.querySelector('small').textContent;
-      }
-    }
-
-    function close(restoreFocus = true) {
-      request++;
-      sheet.hidden = true;
-      onClose();
-      if (restoreFocus && returnFocus?.isConnected) returnFocus.focus({ preventScroll: true });
-    }
-    sheet.querySelector('[data-sheet-close]').addEventListener('click', () => close());
-    window.addEventListener('keydown', event => { if (event.key === 'Escape' && !sheet.hidden) close(); });
-    return {
-      close,
-      async show(id, trigger) {
-        if (!World.topics[id]) return;
-        const token = ++request;
-        if (!sheet.contains(trigger)) returnFocus = trigger || document.activeElement;
-        updateNavigation(id);
-        sheet.hidden = false;
-        sheet.querySelector('.sheet-scroll').scrollTop = 0;
-        heading.textContent = World.topics[id].label;
-        body.textContent = '正在展开档案…';
-        World.animatePanel?.(sheet);
-        heading.focus({ preventScroll: true });
-        const content = await load(id);
-        if (token !== request) return;
-        const [title, subtitle] = content.title.split(' · ');
-        heading.textContent = title;
-        if (subtitle) {
-          const description = document.createElement('span');
-          description.textContent = subtitle;
-          heading.append(description);
-        }
-        const template = document.createElement('template');
-        template.innerHTML = content.html;
-        prepareReadingCopy(template.content);
-        body.replaceChildren(template.content);
-      }
-    };
-  };
 })(window.ProfileWorld);

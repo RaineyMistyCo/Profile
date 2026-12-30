@@ -1,0 +1,39 @@
+.atlas {
+  position:relative;
+  width:min(100% - 2 * var(--atlas-margin),70rem);
+  height:100%;
+  margin:auto;
+  display:grid;
+  grid-template-columns:32% minmax(0,1fr);
+  align-content:center;
+  column-gap:6%;
+  font:var(--body)/1.55 var(--serif);
+  overflow-wrap:anywhere;
+}
+.atlas-heading { border-top:1px solid var(--line); padding-top:var(--gap) }
+.atlas-heading h1 { font-size:calc(var(--title)*.72); margin:0; letter-spacing:.03em }
+.atlas-heading h1:focus { outline:0 }
+.atlas-subtitle { color:var(--rust); margin:var(--leading) 0 0; font:italic var(--body)/1.25 Georgia,serif }
+.atlas[data-stack] { grid-template-columns:100%; row-gap:var(--gap) }
+.atlas[data-stack] .atlas-heading { display:flex; align-items:baseline; gap:1em }
+.atlas[data-stack] h1 { font-size:min(7vw,1.8rem) }
+.atlas-spread,.atlas-flow { display:flex; flex-direction:column; gap:var(--gap); min-width:0 }
+.atlas-entries { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:1.35em }
+.atlas-entries a { display:flex; justify-content:space-between; align-items:center; min-height:var(--action); padding-block:var(--leading); border-bottom:1px solid var(--line); text-decoration:none }
+.atlas-entries a::after { content:"→"; color:var(--rust) }
+.atlas-links { display:flex; flex-wrap:wrap; gap:.4em 1.25em; line-height:1.8; font-size:max(14px,.92em) }
+.atlas-links a { text-decoration:none }
+.atlas-links a:hover { text-decoration:underline }
+.atlas-links a::before {content:"↗ ";color:var(--rust)}
+.atlas-reading { font:var(--body)/1.5 var(--sans) }
+.atlas-reading :is(.placeholder,button:disabled) { display:none }
+.atlas-reading :is(h3,p,dd,dl,ul) { margin:0 }
+.atlas-reading ul {padding-left:1.35em}
+.atlas-reading dt {color:var(--muted);font-size:.88em}
+.atlas-reading a {color:var(--rust)}
+.atlas-reading table {table-layout:fixed;width:100%;border-collapse:collapse}
+.atlas-reading :is(th,td) {text-align:left;border-bottom:1px solid var(--line);padding:var(--leading) .35em}
+.atlas-reading caption {text-align:left; color:var(--muted)}
+.atlas-pages {display:flex;align-items:center;justify-content:space-between;margin-top:auto;border-top:1px solid var(--line)}
+.atlas-pages button {min-height:var(--action);background:none;border:0;padding:0;color:var(--rust)}
+@container stage (max-width: 370px) { .atlas-entries { grid-template-columns:1fr } }

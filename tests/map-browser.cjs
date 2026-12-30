@@ -12,11 +12,11 @@ module.exports = async (page, url) => {
   await map.locator('[data-stop="bookplate"]').click();
   await at('bookplate');
   await page.goBack();
-  await at('workshop');
+  await at('home');
   assert.ok(await open.evaluate(el => el === document.activeElement));
   await open.click();
   await page.keyboard.press('Escape');
-  await at('workshop');
+  await at('home');
   await open.click();
   await mode.selectOption('3');
   const stops = await page.evaluate(() => ProfileWorld.routes.tours[3].stops);

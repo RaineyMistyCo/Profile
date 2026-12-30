@@ -1,5 +1,3 @@
-.is-atlas #main { position: relative; }
-.atlas[inert] { visibility: hidden; }
 .map-open, .route-map button, .route-map select {
   color: inherit;
   border: 0;

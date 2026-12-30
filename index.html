@@ -2,14 +2,13 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <script src="adaptive-motion.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Rainey Misty / Tingxu Chen 的个人档案。从工作室出发，走进学院、住处、图书馆、海洋与港口。">
+  <meta name="description" content="Rainey Misty / Tingxu Chen 的个人档案。从观察之眼出发，沿着山川、长桥和星轨探索这个小世界。">
   <meta name="theme-color" content="#f8f5ec">
   <title>Rainey Misty — Personal Portfolio</title>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="profile.css?v=atlas-fit1">
-  <link rel="stylesheet" href="map/map.css?v=paths2">
+  <link rel="stylesheet" href="profile.css?v=eye1">
+  <link rel="stylesheet" href="map/map.css?v=eye1">
 </head>
 <body>
   <a class="skip-link" href="#main">跳至主要内容</a>
@@ -19,69 +18,39 @@
     <span class="construction" data-estate-member>Under Construction</span>
     <script async src="https://estate.raineymisty.com/member.js" referrerpolicy="no-referrer"></script>
   </header>
-  <main id="main">
-    <section class="atlas" data-atlas hidden aria-labelledby="atlas-title">
-      <div class="atlas-copy">
+  <div id="main">
+    <div data-atlas data-page="home">
+      <nav class="atlas-route" aria-label="探索">
+        <button type="button" id="back" hidden>← 返回</button>
+        <button type="button" id="home" hidden>◎ 全景</button>
+        <a class="station-back" href="#home" hidden>← 返回</a>
+        <a class="to-eye" href="#home" hidden>◎ 全景</a>
+        <a class="tour-onward" hidden></a>
+      </nav>
+      <div class="observation">
+        <main aria-label="观察之眼" tabindex="-1"></main>
+        <footer class="scene-tip" aria-live="polite" hidden></footer>
+      </div>
+      <article class="atlas" aria-labelledby="place-title" hidden>
         <header class="atlas-heading">
-          <a class="atlas-back" hidden></a>
-          <h1 id="atlas-title" tabindex="-1"></h1>
+          <h1 id="place-title" tabindex="-1"></h1>
           <p class="atlas-subtitle"></p>
         </header>
         <div class="atlas-spread">
           <div class="atlas-flow">
-            <nav class="atlas-entries" aria-label="场景目录"></nav>
+            <nav class="atlas-entries" aria-label="地点目录"></nav>
             <div class="atlas-reading sheet-body" hidden></div>
             <nav class="atlas-links" aria-label="从这里出发"></nav>
           </div>
-          <nav class="atlas-pages" aria-label="本页内容翻页" hidden>
+          <nav class="atlas-pages" aria-label="翻页" hidden>
             <button type="button">← 上一页</button>
             <output aria-live="polite"></output>
             <button type="button">下一页 →</button>
           </nav>
         </div>
-      </div>
-      <figure class="atlas-window">
-        <div class="atlas-picture"></div>
-        <svg class="atlas-dial" viewBox="0 0 1000 1000" aria-hidden="true"></svg>
-        <svg class="atlas-targets" viewBox="0 0 1000 1000" role="group" aria-label="画中入口"></svg>
-      </figure>
-    </section>
-    <section class="world-section" aria-label="个人档案交互场景">
-      <header class="profile-intro">
-        <h1>Rainey <em>Misty</em><span>.</span></h1>
-        <div class="identity">
-          <span>Tingxu Chen</span>
-          <details class="profile-index">
-            <summary>目录</summary>
-            <div class="index-paper">
-              <nav class="topic-nav" aria-label="个人资料导航">
-                <a href="#biography"><span>Biography</span><small>个人介绍</small></a>
-                <a href="#education"><span>Education</span><small>教育</small></a>
-                <a href="#technical-skills"><span>Skills</span><small>技能</small></a>
-                <a href="#experience"><span>Experience</span><small>经历</small></a>
-                <a href="#resume"><span>Résumé</span><small>简历</small></a>
-                <a href="#interests"><span>Interests</span><small>兴趣</small></a>
-                <a href="#achievements"><span>Achievements</span><small>成就</small></a>
-                <a href="#social-links"><span>Contact</span><small>联系</small></a>
-              </nav>
-              <div class="world-toolbar" data-world-controls hidden>
-                <button type="button" data-earth-toggle aria-expanded="false"><span>展开地层</span></button>
-                <button type="button" data-play-toggle aria-pressed="false">暂停场景</button>
-                <button type="button" data-overview>回到全景</button>
-              </div>
-            </div>
-          </details>
-        </div>
-      </header>
-      <div class="world-viewport" data-world-viewport>
-        <svg class="world-svg" data-world-svg role="group" tabindex="-1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1120" aria-labelledby="world-title world-description">
-          <title id="world-title">Rainey Misty 的二维个人世界</title>
-          <desc id="world-description">建筑是学习与经历，树木是兴趣，行人带来介绍和联系，地下地层展开技能与成长记录。可点击或用 Tab 和回车探索，也可拖动画面。</desc>
-        </svg>
-        <noscript><img class="scene-reference" src="assets/backgrounds/reference.png" alt="建筑、树木、行人与多彩地下地层组成的纸质拼贴景观"></noscript>
-      </div>
-    </section>
-
+      </article>
+    </div>
+  </div>
     <details class="profile-library page-width" data-profile-library open>
       <summary>完整个人资料</summary>
 <!-- PROFILE_CONTENT_START -->
@@ -110,60 +79,18 @@
 <section id="achievements" aria-labelledby="achievements-heading"><h2 id="achievements-heading">Achievements · 比赛、项目与个人成就</h2><div class="table-wrap"><table><caption>仅填写有实际依据的成就</caption><thead><tr><th scope="col">名称</th><th scope="col">时间</th><th scope="col">内容</th><th scope="col">依据 / 证明</th></tr></thead><tbody><tr><td></td><td></td><td></td><td></td></tr></tbody></table></div></section>
 <!-- PROFILE_CONTENT_END -->
     </details>
-  </main>
-
-  <aside class="profile-sheet" data-profile-sheet role="dialog" aria-modal="false" aria-labelledby="sheet-title" hidden>
-    <header class="sheet-header"><p class="eyebrow" data-sheet-eyebrow></p><button type="button" class="sheet-close" data-sheet-close aria-label="关闭个人资料" title="关闭"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button></header>
-    <div class="sheet-scroll">
-      <h2 id="sheet-title" data-sheet-title tabindex="-1"></h2>
-      <div class="sheet-body" data-sheet-body></div>
-    </div>
-    <nav class="sheet-nav" aria-label="切换档案">
-      <a data-previous><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg><span></span></a>
-      <a data-next><span></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
-    </nav>
-  </aside>
-  <script defer src="assets/vendor/gsap.min.js?v=3.15.1"></script>
-  <script defer src="shared/utils.js"></script>
-  <script defer src="modules/scene/composition/canvas.js?v=paths1"></script>
-  <script defer src="modules/scene/composition/layers.js"></script>
-  <script defer src="modules/scene/composition/placement.js"></script>
-  <script defer src="modules/scene/interaction/targets.js"></script>
-  <script defer src="modules/scene/motion/settings.js"></script>
-  <script defer src="modules/topic-index/topics.js"></script>
-  <script defer src="modules/scene/core.js"></script>
-  <script defer src="modules/scene/landscape/objects.js"></script>
-  <script defer src="modules/scene/underground/strata.js"></script>
-  <script defer src="modules/scene/underground/objects.js"></script>
-  <script defer src="modules/scene/buildings/objects.js"></script>
-  <script defer src="modules/scene/vegetation/objects.js"></script>
-  <script defer src="modules/scene/characters/objects.js"></script>
-  <script defer src="modules/scene/characters/silhouettes.js"></script>
-  <script defer src="modules/scene/renderer/materials.js"></script>
-  <script defer src="modules/scene/renderer/masks.js"></script>
-  <script defer src="modules/scene/renderer/render.js"></script>
-  <script defer src="modules/scene/motion/parallax.js"></script>
-  <script defer src="modules/scene/motion/characters.js"></script>
-  <script defer src="modules/scene/motion/vegetation.js"></script>
-  <script defer src="modules/scene/motion/expansion.js"></script>
-  <script defer src="modules/scene/motion/clock.js"></script>
-  <script defer src="modules/reading-panel/motion.js"></script>
-  <script defer src="modules/scene/motion/engine.js"></script>
-  <script defer src="modules/scene/camera/framing.js"></script>
-  <script defer src="modules/scene/camera/camera.js"></script>
-  <script defer src="modules/scene/interaction/tooltip.js"></script>
-  <script defer src="modules/scene/interaction/gestures.js"></script>
-  <script defer src="modules/scene/interaction/keyboard.js"></script>
-  <script defer src="modules/scene/interaction/selection.js"></script>
-  <script defer src="modules/scene/scene.js"></script>
-  <script defer src="modules/playback/playback.js"></script>
-  <script defer src="modules/reading-panel/content.js?v=9993119"></script>
-  <script defer src="modules/topic-index/navigation.js"></script>
-  <script defer src="modules/atlas/pages.js?v=atlas6"></script>
-  <script defer src="map/routes.js?v=paths1"></script>
-  <script defer src="map/map.js?v=paths2"></script>
-  <script defer src="modules/atlas/fit.js?v=atlas-fit1"></script>
-  <script defer src="modules/atlas/atlas.js?v=paths2"></script>
-  <script defer src="app.js?v=9993119"></script>
+  <script defer src="shared/utils.js?v=eye1"></script>
+  <script defer src="modules/scene/composition/canvas.js?v=eye1"></script>
+  <script defer src="modules/atlas/pages.js?v=eye1"></script>
+  <script defer src="modules/atlas/fit.js?v=eye1"></script>
+  <script defer src="modules/topic-index/topics.js?v=eye1"></script>
+  <script defer src="modules/reading-panel/content.js?v=eye1"></script>
+  <script defer src="map/routes.js?v=eye1"></script>
+  <script defer src="map/map.js?v=eye1"></script>
+  <script defer src="map/reader.js?v=eye1"></script>
+  <script defer src="modules/eye/plates.js?v=eye1"></script>
+  <script defer src="modules/eye/ark.js?v=eye1"></script>
+  <script defer src="modules/eye/cycles.js?v=eye1"></script>
+  <script defer src="modules/eye/eye.js?v=eye1"></script>
 </body>
 </html>

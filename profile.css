@@ -3,10 +3,50 @@
 @import url("./shared/base.css");
 @import url("./layout/layout.css");
 @import url("./modules/navigation/navigation.css");
-@import url("./modules/intro/intro.css");
-@import url("./modules/topic-index/topic-index.css");
-@import url("./modules/scene/scene.css");
-@import url("./modules/playback/playback.css");
 @import url("./layout/responsive.css");
-@import url("./modules/reading-panel/content.css");
-@import url("./modules/atlas/atlas.css?v=atlas-fit1");
+@import url("./modules/eye/eye.css");
+@import url("./modules/eye/cycles.css");
+@import url("./map/reader.css");
+
+body {
+  --paper:#fcf9f4;
+  --atlas-margin:clamp(10px,4vw,68px);
+  background:var(--paper);
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+body.active {
+  height:100dvh;
+  display:grid;
+  grid-template-rows:auto minmax(0,1fr);
+  grid-template-columns:minmax(0,1fr);
+  overflow:hidden;
+}
+.site-header { min-height:clamp(3.25rem,7.8dvh,5.5rem); padding-block:.25rem }
+#main { position:relative; min-width:0; min-height:0; container:stage / size }
+[data-atlas] { position:absolute; inset:0; display:grid; grid-template-rows:auto minmax(0,1fr) }
+[data-atlas][inert], .observation[inert] { visibility:hidden }
+.observation { position:absolute; inset:0; font:15px Georgia,"Songti SC",serif; color:#293530 }
+.observation main:focus {outline:none}
+:where([data-atlas]:not([data-page="home"])) :is(#home,#back) { display:none }
+.atlas-route { font:13px/1.4 var(--serif); gap:6px; pointer-events:none }
+.atlas-route > * { pointer-events:auto }
+.atlas-route button { cursor:pointer; font:inherit }
+.atlas-route button:focus-visible { outline-offset:0 }
+.atlas-route .map-open { background:#fffaf0e6; padding:9px 14px; border:1px solid #80512130 }
+.atlas-route .map-open::before { content:"✧"; margin-right:.45em; font-size:1.1em }
+[data-atlas]:not([data-page="home"]) .atlas-route {
+  position:static; padding:1cqh var(--atlas-margin); flex-wrap:wrap; gap:0 1.25em;
+  font-size:clamp(13px,1.55cqw,18px)
+}
+.atlas-route a { text-decoration:none; padding-block:.45em }
+.atlas-route a:hover { text-decoration:underline }
+[data-atlas]:not([data-page="home"]) .map-open { margin-left:auto }
+@container stage (max-height:400px) or (max-width:440px) {
+  .atlas-route button,.atlas-route .map-open {padding:5px 8px}
+  .atlas-route {gap:4px;font-size:12px}
+  [data-atlas]:not([data-page="home"]) .atlas-route {gap:0 .7em; font-size:12px}
+}
+.profile-library { padding-block:2rem }
+.profile-library summary { cursor:pointer }
+.profile-library section { margin-block:2rem }
+.profile-library .table-wrap { overflow:auto }

@@ -7,6 +7,59 @@
   const sky = { x: 1014, y: ground, radius: 492 };
 
   World.geometry = {
+    // 构图试验。入口坐标相对原图中的圆，场景尺寸相对整幅视口。
+    compositions: {
+      eye: {
+        source: [1585, 992, 991, 495, 800],
+        doors: {
+          land: ['火山', 66, 42, 32, 17],
+          whale: ['鲸鱼', 27, 68, 21, 13],
+          sun: ['太阳', 50, 12, 15, 15],
+          moon: ['月亮', 67, 13, 11, 12],
+          ride: ['骑过长桥', 32, 51, 18, 10],
+          strata: ['地下', 71, 75, 18, 18]
+        }
+      },
+      terrain: ['火山', '森林', '沙漠', '城市'],
+      windows: [
+        ['whale', '鲸鱼'], ['vines', '森林'], ['sun', '太阳'],
+        ['moon', '月亮'], ['eye', '回到最初的圆'], ['desert', '沙漠']
+      ],
+      horizon: { initial: .84, high: .22, low: .92, underground: .38 },
+      // 同一组星位也记录访客走过的路。角度从正上方顺时针量起。
+      stars: [
+        ['sun', '日轮', 0], ['moon', '潮汐', 54], ['house', '灯火', 92],
+        ['clock', '星仪', 140], ['whale', '深海', 197], ['ride', '长桥', 257],
+        ['vines', '萤林', 301], ['land', '山川', 330]
+      ],
+      tides: { low: .79, high: .27, initial: .62 },
+      pendants: [['moon', .18, .45], ['sun', .5, .62], ['clock', .82, .36]],
+      // x、y 是场景起点。正负 1 表示从相应一侧进入。
+      entrance: {
+        land: [0, 1], vines: [0, -1], whale: [-1, 0],
+        sun: [0, -1], moon: [1, 0], house: [1, 0], clock: [0, 1], ride: [-1, 0],
+        ark: [0, 1]
+      },
+      fit(w, h) {
+        const portrait = w < h * 1.2;
+        const eye = Math.min(w * .89, h * (portrait ? .68 : .78));
+        const building = Math.min(w * (portrait ? .65 : .45), h * .73);
+        return {
+          eye, center: portrait ? w / 2 : w * .62,
+          span: Math.min(w * .88, h * 1.19), building,
+          split: w - building, whale: Math.min(w * .91, h * 1.05),
+          sun: Math.min(w * 1.35, h * 1.24), moon: Math.min(w * .92, h * .91),
+          canopy: Math.min(w * .95, h * .67),
+          dial: Math.min(w * .9, h * .82),
+          lunar: Math.min(w * .48, h * .45),
+          charm: Math.min(w * .21, h * .14),
+          arc: Math.min(w*.94,h*1.44),
+          pilot: portrait ? w / 2 : (w*.62-eye/2)/2,
+          altitude: portrait ? (h-eye)/4 : h*.51,
+          wings: portrait ? Math.min(w*.45,(h-eye)*.57) : (w*.62-eye/2)*.75
+        };
+      }
+    },
     // 图鉴首页及各级视窗。排版共用同一套尺寸，局部插画可单独替换。
     atlas: {
       page: {
@@ -83,36 +136,6 @@
             });
           }
           return points;
-        }
-      },
-      // crop = 圆内画面的左、上、宽、高（原图像素）。换成独立方图后可省略。
-      // 入口用 1000 × 1000 的局部坐标，标记热区和原画一起等比缩放。
-      illustrations: {
-        world: {
-          src: 'assets/atlas/world.png', crop: [637, 125, 754, 772],
-          alt: '学院、工作室与图书馆沿桥而立，桥下有白鲸和地下齿轮。',
-          targets: {
-            academy: 'M28 365 L171 330 207 225 286 225 333 430 333 586 29 586Z',
-            workshop: 'M594 373 L718 320 808 389 814 588 590 588Z',
-            resume: 'M816 408 L988 398 990 586 816 586Z',
-            interests: 'M20 610 H538 L450 790 282 951 80 849Z'
-          }
-        },
-        academy: {
-          src: 'assets/atlas/academy.png', crop: [652, 123, 762, 780],
-          alt: '学院拱门下，两条石径分别通向匹兹堡大学的高塔与四川大学的红门。',
-          targets: {
-            pittsburgh: 'M168 620 L189 402 241 385 255 175 369 175 380 390 429 439 429 620Z',
-            sichuan: 'M592 443 L710 352 946 352 932 637 626 637Z'
-          }
-        },
-        pittsburgh: {
-          src: 'assets/atlas/pittsburgh.png', crop: [652, 123, 761, 780],
-          alt: '匹兹堡大学的拱顶大厅里，书桌上放着课程笔记和一台打开的电脑。',
-          targets: {
-            coursework: 'M59 570 L379 563 503 752 90 843Z',
-            projects: 'M503 790 L653 691 680 519 999 530 978 901 502 830Z'
-          }
         }
       }
     },

@@ -160,26 +160,16 @@
       if (!w || !h) return;
       for (let level = 0; level < 3; level++) {
         const plan = World.geometry.atlas.compose(w, h, level);
-        const { inset, stacked, gap, sheet, minDisc, diameter, frame, variables } = plan;
-        atlas.toggleAttribute('data-inset', inset);
+        const { gap, sheet, variables } = plan;
+        const stacked = w < 650 && h > 290;
         atlas.toggleAttribute('data-stack', stacked);
-        atlas.toggleAttribute('data-inline', plan.inline);
-        atlas.toggleAttribute('data-grid', entries.childElementCount >= plan.gridAt);
-        atlas.style.setProperty('--disc', Math.floor(diameter) + 'px');
-        atlas.style.setProperty('--frame', frame);
         for (const [key, value] of Object.entries(variables)) {
           atlas.style.setProperty('--' + key, value + 'px');
         }
-        const top = Math.max(height(heading), inset ? diameter * frame : 0);
-        const remaining = sheet - Math.ceil(top) - gap * (stacked ? 2 : 1);
-        const budget = Math.floor(remaining - (stacked ? minDisc * frame : 0));
-        if (height(spread) > budget) {
+        const budget = sheet - (stacked ? Math.ceil(height(heading)+gap) : 0);
+        if (height(spread) > budget || height(heading) > sheet) {
           if (level < 2) continue;
           paginate(budget, page);
-        }
-        if (stacked) {
-          const disc = Math.min(diameter, (remaining - height(spread)) / frame);
-          atlas.style.setProperty('--disc', Math.floor(disc) + 'px');
         }
         break;
       }
