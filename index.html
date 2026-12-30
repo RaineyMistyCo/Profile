@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#f8f5ec">
   <title>Rainey Misty — Personal Portfolio</title>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="profile.css?v=atlas6">
+  <link rel="stylesheet" href="profile.css?v=atlas-fit1">
 </head>
 <body>
   <a class="skip-link" href="#main">跳至主要内容</a>
@@ -26,9 +26,18 @@
           <h1 id="atlas-title" tabindex="-1"></h1>
           <p class="atlas-subtitle"></p>
         </header>
-        <nav class="atlas-entries" aria-label="场景目录"></nav>
-        <div class="atlas-reading sheet-body" hidden></div>
-        <nav class="atlas-links" aria-label="更多资料"></nav>
+        <div class="atlas-spread">
+          <div class="atlas-flow">
+            <nav class="atlas-entries" aria-label="场景目录"></nav>
+            <div class="atlas-reading sheet-body" hidden></div>
+            <nav class="atlas-links" aria-label="更多资料"></nav>
+          </div>
+          <nav class="atlas-pages" aria-label="本页内容翻页" hidden>
+            <button type="button">← 上一页</button>
+            <output aria-live="polite"></output>
+            <button type="button">下一页 →</button>
+          </nav>
+        </div>
       </div>
       <figure class="atlas-window">
         <div class="atlas-picture"></div>
@@ -115,7 +124,7 @@
   </aside>
   <script defer src="assets/vendor/gsap.min.js?v=3.15.1"></script>
   <script defer src="shared/utils.js"></script>
-  <script defer src="modules/scene/composition/canvas.js?v=9993119"></script>
+  <script defer src="modules/scene/composition/canvas.js?v=atlas-fit1"></script>
   <script defer src="modules/scene/composition/layers.js"></script>
   <script defer src="modules/scene/composition/placement.js"></script>
   <script defer src="modules/scene/interaction/targets.js"></script>
@@ -150,7 +159,8 @@
   <script defer src="modules/reading-panel/content.js?v=9993119"></script>
   <script defer src="modules/topic-index/navigation.js"></script>
   <script defer src="modules/atlas/pages.js?v=atlas6"></script>
-  <script defer src="modules/atlas/atlas.js?v=atlas6"></script>
+  <script defer src="modules/atlas/fit.js?v=atlas-fit1"></script>
+  <script defer src="modules/atlas/atlas.js?v=atlas-fit1"></script>
   <script defer src="app.js?v=9993119"></script>
 </body>
 </html>

@@ -30,20 +30,18 @@ function load(file) {
     if (!capture && mode !== 'geometry') {
       await page.goto(home);
       const atlas = page.locator('[data-atlas]');
-      const at = async id => {
-        await page.waitForSelector('[data-atlas][data-page="' + id + '"]');
-        await page.waitForSelector('.atlas-picture img.loaded');
-      };
-      const entry = id => atlas.locator('.atlas-copy [data-to="' + id + '"]');
-      const target = id => atlas.locator('.atlas-targets [data-to="' + id + '"]');
+      const at = id => page.waitForSelector('[data-atlas][data-page="' + id + '"]');
+      const entry = id => atlas.locator('.atlas-copy [data-to="' + id + '"]:visible').first();
+      const target = id => atlas.locator('.atlas-picture [data-to="' + id + '"]');
+      await at('workshop');
+      await entry('home').click();
       await at('home');
-      assert.equal(await atlas.locator('.atlas-entries a').count(),4);
+      assert.equal(await atlas.locator('.atlas-entries a').count(), 6);
       await entry('academy').hover();
-      assert(await target('academy').evaluate(el=>el.classList.contains('is-pointed')));
+      assert(await target('academy').evaluate(el => el.classList.contains('is-pointed')));
       await target('academy').click();
       await at('academy');
-      await entry('pittsburgh').focus();
-      await page.keyboard.press('Enter');
+      await entry('pittsburgh').press('Enter');
       await at('pittsburgh');
       await target('coursework').click();
       await at('coursework');
@@ -51,13 +49,13 @@ function load(file) {
       await at('pittsburgh');
       await page.keyboard.press('Escape');
       await at('academy');
-      await target('sichuan').click();
+      await entry('sichuan').click();
       await at('sichuan');
       await atlas.locator('.atlas-back').click();
       await at('academy');
       await atlas.locator('.atlas-back').click();
       await at('home');
-      for (const id of ['workshop','resume','interests','biography','social-links']) {
+      for (const id of ['workshop','resume','room','ocean','port','biography','social-links']) {
         await entry(id).click();
         await at(id);
         if (id === 'workshop') {
@@ -65,23 +63,16 @@ function load(file) {
           await atlas.locator('table').waitFor();
           await page.goBack();
           await at(id);
-        } else await atlas.locator('.atlas-reading > *').first().waitFor();
+        }
         await atlas.locator('.atlas-back').click();
         await at('home');
       }
       await page.goto(home+'#experience-2');
-      await at('experience');
-      await atlas.locator('.atlas-reading article').first().waitFor();
-      await page.goto(home);
-      for (const [width,height] of [[320,568],[390,844],[768,1024],[844,390],[1440,900]]) {
-        await page.setViewportSize({width,height});
-        await at('home');
-        const bounds = await atlas.locator('figure').boundingBox();
-        assert(Math.abs(bounds.width-bounds.height)<1);
-        assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
-        if (width===390 || width===1440) assert(await page.evaluate(()=>document.documentElement.scrollHeight<=innerHeight+1));
-      }
-      console.log('Atlas picture, directory, linked records, history and layout passed');
+      await at('experience-2');
+      await require('./atlas-layout.cjs')(page, home);
+      assert.deepEqual(errors, []);
+      console.log('Atlas navigation, history, one-screen layout and pagination passed');
+      if (mode === 'atlas') return;
     }
     if (mode === 'geometry') {
       // Change the master in memory only. Exercise the production renderer.
@@ -312,15 +303,29 @@ function load(file) {
       touch.on('pageerror',e=>errors.push(e.message));
       const local = require('node:url').pathToFileURL(path.resolve('index.html')).href;
       await touch.goto(local);
+      await touch.locator('.atlas-picture [data-to="experience"]').tap();
+      await touch.waitForSelector('[data-page="experience"]');
+      await touch.locator('.atlas-back').tap();
+      await touch.waitForSelector('[data-page="workshop"]');
+      // Re-enable the archived plates only for the image hit-testing fixture.
+      await touch.evaluate(() => {
+        const pages = ProfileWorld.atlasPages;
+        pages.home.art = 'world';
+        pages.academy.art = 'academy';
+        pages.pittsburgh.art = 'pittsburgh';
+      });
+      await touch.locator('.atlas-route [data-to="home"]').tap();
       // Tap the drawn entrances themselves, independent of the link bounding boxes.
       for (const [u,v,id] of [[.18,.49,'academy'],[.32,.52,'pittsburgh'],[.78,.64,'projects']]) {
         await touch.waitForSelector('.atlas-picture img.loaded');
         const frame = await touch.locator('.atlas-window').boundingBox();
         await touch.touchscreen.tap(frame.x + u*frame.width, frame.y + v*frame.height);
         await touch.waitForSelector('[data-page="'+id+'"]');
+        assert(await touch.evaluate(()=>document.scrollingElement.scrollHeight <= innerHeight));
       }
       await touch.locator('.atlas-links a').tap();
-      await touch.locator('.atlas-reading article').first().waitFor();
+      await touch.locator('.atlas-entries [data-to="experience-2"]').tap();
+      await touch.waitForSelector('[data-page="experience-2"]');
       await touch.goto(local + '?frame=street');
       const svg=touch.locator('[data-world-svg]');
       const before=await svg.getAttribute('viewBox');

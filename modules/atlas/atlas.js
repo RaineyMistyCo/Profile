@@ -80,14 +80,18 @@
     const intro = text('nav', '');
     intro.className = 'atlas-intro';
     intro.setAttribute('aria-label', '个人资料');
-    intro.append(link('biography', 'Tingxu Chen'), link('pittsburgh', '匹兹堡大学 · 计算机科学'),
-      link('opportunities', '求职与合作'), link('documents', '简历'), link('social-links', '联系我'));
+    const identity = text('div', '');
+    const actions = text('div', '');
+    identity.append(link('biography', 'Tingxu Chen'), link('pittsburgh', '匹兹堡大学 · 计算机科学'));
+    actions.append(link('opportunities', '求职与合作'), link('documents', '简历'), link('social-links', '联系我'));
+    intro.append(identity, actions);
     subtitle.after(intro);
 
     for (const [name, value] of Object.entries(geometry.page)) {
       root.body.style.setProperty('--' + name, value);
     }
     dial(figure.querySelector('.atlas-dial'));
+    const fit = World.fitAtlas(atlas);
     function highlight(id) {
       for (const el of atlas.querySelectorAll('[data-to]')) {
         el.classList.toggle('is-pointed', el.dataset.to === id);
@@ -136,7 +140,8 @@
       const target = pages[id];
       const a = item(id);
       const caption = text('span', id === 'workshop' ? 'Workshop' : target.title);
-      caption.append(text('small', target.article ? target.object : target.name));
+      if (current === 'documents') caption.textContent = target.name;
+      else caption.append(text('small', target.article ? target.object : target.name));
       a.replaceChildren(text('b', number(i)), caption);
       return a;
     }
@@ -154,6 +159,7 @@
       const from = state.from;
       const exit = from || page.parent;
       const token = ++version;
+      fit.reset();
       current = id;
       atlas.dataset.page = id;
       root.title = id === 'workshop' ? originalTitle : page.title + ' — Rainey Misty';
@@ -179,11 +185,12 @@
       reading.replaceChildren();
       reading.hidden = true;
       heading.focus({ preventScroll: true });
-      window.scrollTo(0, 0);
 
       if (page.topic) {
+        fit.layout();
         const result = await archive.load(page.topic);
         if (token !== version) return;
+        fit.reset();
         const template = root.createElement('template');
         template.innerHTML = result.html;
         if (page.article) {
@@ -198,9 +205,9 @@
         reading.textContent = page.name + ' · 内容待补充';
       }
       reading.hidden = !reading.textContent.trim();
+      fit.layout(state.page ?? 0);
       if (state.focus != null) {
         atlas.querySelectorAll('a')[state.focus]?.focus({ preventScroll: true });
-        window.scrollTo(0, state.y);
       }
     }
 
@@ -228,7 +235,7 @@
       if (a === back) return goBack();
       const state = history.state?.atlas === current ? history.state : { atlas: current };
       const focus = [...atlas.querySelectorAll('a')].indexOf(a);
-      history.replaceState({ ...state, focus, y: window.scrollY }, '');
+      history.replaceState({ ...state, focus, page: fit.page }, '');
       history.pushState({ atlas: dest, from: current }, '', '#' + dest);
       render();
     });

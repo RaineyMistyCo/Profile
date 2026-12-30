@@ -10,12 +10,42 @@
     // 图鉴首页及各级视窗。排版共用同一套尺寸，局部插画可单独替换。
     atlas: {
       page: {
-        'atlas-width': '112rem', 'atlas-margin': '6.1%',
-        'atlas-header': 'clamp(4rem, 8.1svh, 6rem)', 'atlas-column': '32%',
-        'atlas-diameter': 'min(83%, 80svh)', 'atlas-title': 'clamp(3rem, min(6.05cqw, 10svh), 7rem)',
-        'atlas-row': 'clamp(3.6rem, min(5.7cqw, 9.2svh), 6.5rem)',
-        'atlas-gap': 'clamp(1.6rem, min(3cqw, 4.8svh), 3.25rem)',
-        'atlas-phone-diameter': 'min(78vw, 40svh, 24rem)'
+        'atlas-width': '112rem',
+        'atlas-margin': 'min(6.832rem, clamp(4vw, 12vw - 3.5rem, 6.1vw))',
+        'atlas-header': 'clamp(2.85rem, 8.1dvh, 6rem)'
+      },
+      // 单屏总稿。w、h 是扣除实际页头、安全区和左右页边距后的净尺寸，单位 px。
+      // 先试舒展版，再收间距、并排中英文，最后才用紧凑版或翻页。
+      compose(w, h, level) {
+        const limit = (min, x, max) => Math.max(min, Math.min(x, max));
+        const inset = w < 460 && h < 425;
+        const stacked = !inset && (w < 400 || h > w * 1.22 || (w < 510 && h > w * .9));
+        const column = stacked ? Math.min(w, 560) : Math.min(w * .54, Math.max(308, w * .36));
+        const edge = Math.max(5, h * [.05, .035, .02][level]);
+        const gap = limit(5, h * [.032, .017, .014][level], [32, 18, 10][level]);
+        const sheet = Math.floor(h - 2 * edge - 2);
+        const diameter = inset ? Math.min(w * .39, h * .43)
+          : stacked ? Math.min(w * .86, h * .47, 496)
+          : Math.min((w - column) * .89, sheet * .93);
+        // 预留圆框外刻度。竖排量完文字后再决定最终直径。
+        const frame = 1.07;
+        const minDisc = stacked ? Math.min(diameter, h * [.36, .29, .26][level]) : diameter;
+        const title = limit(23, Math.min(column * .187, h * [.112, .085, .079][level]), 104);
+        const row = limit([46, 38, 30][level], h * [.114, .068, .066][level], [102, 66, 54][level]);
+        const type = limit(16, Math.min(column * .079, row * .46), 40);
+        const label = limit(13, type * .64, 21);
+        return {
+          inset, stacked, sheet, gap, diameter, frame, minDisc,
+          inline: level > 0 || column < 340,
+          gridAt: level === 2 ? 4 : 7,
+          variables: {
+            column, gap, title, row, type, label,
+            body: limit(14, column * .044, level ? 16 : 19),
+            caption: limit(14, title * .35, 29),
+            leading: limit(2, gap * .42, 13),
+            action: limit(inset ? 23 : 26, h * .048, 42)
+          }
+        };
       },
       ticks: 80,
       // crop = 圆内画面的左、上、宽、高（原图像素）。换成独立方图后可省略。
