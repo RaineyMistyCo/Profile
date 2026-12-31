@@ -17,7 +17,7 @@
 .fold[inert] { grid-template-rows:0fr; opacity:0; transform:translateY(-.5em) }
 .fold>div { overflow:hidden }
 .fold span { display:block; transition:opacity .52s,transform .64s }
-.fold span+span { transition-delay:.1s; font-size:.9em }
+.fold span+span { transition-delay:.1s }
 .fold[inert] span { opacity:0; transform:translateY(.82em) }
 .reveal { pointer-events:auto }
 .reveal button { transition:color .35s,letter-spacing .5s }
@@ -53,14 +53,12 @@
 .chapter button,.stratum button,.leaves button,.windows-title button,.sun-type,.echo button {
   font:400 clamp(19px,2cqw,32px)/1.55 var(--song); letter-spacing:.16em; text-indent:.16em
 }
-.chapter { color:#863d21 }
+.chapter { color:#863d21; top:2% }
 .chapter .fold { color:#583522; line-height:1.8 }
 .chapter button,.stratum button { padding:0 .65em }
-.stratum { top:85%; color:#fff1cf; text-shadow:0 1px 5px #521500,0 1px 2px #421200 }
+.stratum { top:55%; color:#fff1cf; text-shadow:0 1px 5px #521500,0 1px 2px #421200 }
 .stratum button:hover,.echo button:hover { color:#ffd989 }
-.land:has(.chapter [aria-expanded=true]) .firmament {
-  mask-image:radial-gradient(ellipse 14em 5em at 50% 2em,transparent 40%,#000 96%)
-}
+
 
 /* 藤蔓之间留两栏，垂坠向翻开的那页两侧避让。 */
 .forest .vines { height:min(88cqw,49cqh) }
@@ -74,7 +72,7 @@
 .leaves button,.leaves .fold span { writing-mode:vertical-rl; text-orientation:upright }
 .leaves button { letter-spacing:.35em; text-indent:.35em; padding:.55em .15em }
 .leaves button::before { content:""; display:inline-block; height:1.35em; width:1px; margin-bottom:.6em; background:currentColor; opacity:.55 }
-.leaves .fold { display:block; max-width:5em; transition:max-width .65s,opacity .45s; font-size:clamp(12px,min(1.5cqw,2.3cqh),20px) }
+.leaves .fold { display:block; max-width:5em; transition:max-width .65s,opacity .45s; font-size:clamp(12px,min(1.5cqw,2.15cqh),20px) }
 .leaves .fold>div { display:flex; flex-direction:row-reverse; gap:.2em }
 .leaves .fold[inert] { max-width:0; transform:none; overflow:hidden }
 .page-0 { left:34% }
@@ -98,7 +96,7 @@
 }
 .lyrics:active { cursor:grabbing }
 .lyrics:focus-visible { outline:1px dotted #dfb679 }
-.lyrics.verses { left:calc(100% - var(--space)*.47); --dir:-1; font-size:min(2.9cqh,var(--space)*.12,24px) }
+.lyrics.verses { left:calc(100% - var(--space)*.47); --dir:-1; font-size:min(2.9cqh,var(--space)*.094,24px) }
 .lyrics span {
   position:absolute; translate:-50% -50%; top:calc(50% + var(--step)*var(--row));
   left:calc(45% + var(--bend)*42%); pointer-events:none; text-shadow:0 0 .8em #ffce7744
@@ -106,12 +104,12 @@
 .verses span { left:calc(55% - var(--bend)*42%) }
 
 .crossing {
-  top:6.5%; font-size:clamp(16px,1.5cqw,26px);
+  top:8%; font-size:clamp(15px,1.28cqw,21px);
   color:color-mix(in srgb,#fff1ce,#412b1c clamp(0%,(var(--daylight) - .42)*600%,100%))
 }
 .undertow {
   top:calc(80% + var(--arch)*.33); color:#e0faff; font-size:min(3.4cqh,4.7cqw,32px);
-  letter-spacing:.55em; text-shadow:0 1px 6px #00395c,0 0 14px #95ebffa6
+  letter-spacing:.35em; text-shadow:0 1px 6px #00395c,0 0 14px #95ebffa6
 }
 .undertow i,.tidal-line i,.submerged-line i { display:inline-block; font-style:normal }
 .undertow i { animation:water-ink 3.8s calc(var(--i)*-.41s) infinite ease-in-out }
@@ -124,7 +122,7 @@
 .echo button { animation:breathing-ink 5s ease-in-out alternate infinite }
 .echo i { font-style:normal }
 .ink-bubble { position:absolute; width:6px; height:6px; border:1px solid #d9f8ff; border-radius:50%; box-shadow:0 0 5px #92efff }
-.echo .fold { line-height:2.35; transition:line-height .75s,opacity .65s,grid-template-rows .75s }
+.echo .fold { line-height:1.75; transition:line-height .75s,opacity .65s,grid-template-rows .75s }
 .echo .fold[inert] { line-height:1.4 }
 .echo .fold span { animation:glowing-ink 5s infinite alternate }
 .echo .fold span+span { animation-delay:-2s }
@@ -140,7 +138,7 @@
 .sun-type span { position:absolute; top:0; left:0; translate:-50% -50%; transform-origin:50% calc(50% - min(65cqh,71cqw)) }
 .tidal-line,.submerged-line {
   --drown:clamp(0,(.73 - var(--lift))*3.7,1);
-  --ink-y:calc(var(--waterline)*.36 + var(--drown)*54cqh);
+  --ink-y:calc(var(--waterline)*.23 + var(--drown)*54cqh);
   --cut:calc(50% + var(--waterline) - var(--ink-y));
   left:calc(18% + 58%*var(--drown)); top:var(--ink-y);
   transition:left 1.25s,top 1.25s,clip-path 1.25s;
@@ -153,7 +151,7 @@
 
 .windows-title { left:calc(var(--split)/2); top:46%; transition:top .67s,left .67s; color:#713a22 }
 .windows-title button { min-height:42px }
-.windows-title span { display:block; font-size:.86em; letter-spacing:.15em; line-height:1.7 }
+.windows-title span { display:block; font-size:clamp(14px,1.2cqw,19px); line-height:1.75 }
 .windows-title:where([data-view]:not([data-view=""])) { top:10%; font-size:15px }
 .windows-title[data-view] button { font-size:clamp(16px,1.5cqw,23px) }
 .windows-title:is([data-view=desert],[data-view=vines]) { top:24%; left:calc(var(--split)*.34); text-align:left }
@@ -167,11 +165,11 @@
   }
   .overview .constellation { top:var(--altitude); width:var(--wings) }
   .pen-name { font-size:min(13cqi,var(--altitude)*.39); margin:.18em 0 }
-  .echo { left:38%; top:27%; padding:.45em }
+  .echo { left:39%; top:26%; padding:.45em }
   .echo button { font-size:18px }
   .echo .fold { font-size:13px; line-height:1.55 }
-  .crossing { top:7%; font-size:clamp(13px,3.5cqw,21px) }
-  .tidal-line,.submerged-line { writing-mode:vertical-rl; left:calc(15% + 64%*var(--drown)); font-size:min(4.6cqw,3cqh); --ink-y:calc(var(--waterline)*.4 + var(--drown)*50cqh) }
+  .crossing { top:8%; font-size:clamp(13px,3.5cqw,21px) }
+  .tidal-line,.submerged-line { writing-mode:vertical-rl; left:calc(26% + 64%*var(--drown)); font-size:min(4.6cqw,3cqh); --ink-y:calc(var(--waterline)*.4 + var(--drown)*50cqh) }
   .house .windows-title,.house .windows-title[data-view] { left:50%; top:calc(var(--above)*.29); text-align:center }
   .house .windows-title[data-view]:not([data-view=""]) { top:calc(var(--above)*.13) }
   .clock { --dial:min(90cqw,64cqh) }
@@ -194,7 +192,7 @@
 @keyframes gentle-swing { from {rotate:-1.4deg} to {rotate:1.4deg} }
 @container stage (aspect-ratio < 6/5) and (aspect-ratio > 3/5) {
   .signature .fold { font-size:min(14px,1.9cqh); line-height:1.55 }
-  .signature .fold span { display:inline; margin:0 .5em }
+  .signature .fold span { display:block }
   .signature .byline { font-size:min(11px,1.5cqh) }
 }
 @container stage (aspect-ratio > 2/1) {
@@ -208,4 +206,64 @@
     from { clip-path:inset(-30% 100% -30% -5%); opacity:.25 }
     to { clip-path:inset(-30% -5%); opacity:1 }
   }
+}
+/* 正文在各自的留白内换行，不截断，不用缩放来容纳超长稿。 */
+.chapter .fold,.stratum .fold,.echo .fold,.interval,.crossing,.windows-title span,.sky-copy,.sea-copy {
+  white-space:normal; letter-spacing:.06em; text-align:justify; text-align-last:center;
+  line-height:1.72; margin-inline:auto; line-break:strict
+}
+.chapter .fold { width:17.4em; max-width:84cqw }
+.chapter .fold,.interval { font-size:clamp(14px,1.2cqw,19px) }
+.interval { top:17%; width:19.5em; max-width:84cqw }
+.land .firmament {
+  mask-image:radial-gradient(ellipse 18em 10em at 50% 4em,transparent 25%,#000 91%)
+}
+.stratum .fold { width:11em }
+.echo .fold { width:min(17.4em,94cqw - var(--whale)); font-size:clamp(14px,1.14cqw,19px) }
+.echo { padding:0 }
+.crossing { width:min(19em,82cqw); line-height:1.55 }
+.ride .firmament { mask-image:linear-gradient(transparent 5%,#000 27%) }
+.sky-copy,.sea-copy {
+  width:11em; font-size:clamp(14px,1.16cqw,19px); transition:opacity .45s,top 1.25s;
+  z-index:3
+}
+.sky-copy { left:18%; top:calc(var(--tide)*.23 + 1.5em); translate:-50% 0; opacity:clamp(0,(var(--lift) - .735)*14,1) }
+.sea-copy { left:76%; top:calc(var(--tide)*.23 + 54% + 1.5em); translate:-50% 0; opacity:clamp(0,(.5 - var(--lift))*14,1); color:#fff0d5 }
+.hauling :is(.sky-copy,.sea-copy) { transition:none }
+.windows-title span { width:min(26em,var(--split)*.76) }
+.windows-title:where([data-view]:not([data-view=""])) span { width:min(18em,var(--split)*.58); font-size:14px }
+.windows-title:is([data-view=sun],[data-view=moon],[data-view=eye]) span { width:10em }
+.house .firmament { opacity:.5 }
+.windows-title:not([data-view]),.windows-title[data-view=""] { top:43% }
+.ending { left:50%; top:8%; color:#703719; font-size:clamp(14px,1.38cqw,22px) }
+.day-note { opacity:clamp(0,1 - var(--night)*2,1) }
+.night-note { opacity:clamp(0,var(--night)*2 - 1,1); color:#fff0cb }
+@container stage (aspect-ratio < 6/5) {
+  .chapter { top:5% }
+  .interval { top:25% }
+  .echo .fold { width:17.4em; max-width:63cqw; font-size:14px; line-height:1.55 }
+  .echo { left:38%; top:26% }
+  .sky-copy,.sea-copy {
+    writing-mode:vertical-rl; height:11em; width:auto; translate:-100% -50%; line-height:1.5;
+    font-size:clamp(13px,3.5cqw,16px)
+  }
+  .sky-copy { top:calc(var(--tide)*.4); left:22% }
+  .sea-copy { top:calc(var(--tide)*.4 + 50%); left:86% }
+  .house .windows-title:is([data-view=""],:not([data-view])) { top:calc(var(--above)*.48) }
+  .windows-title span { width:min(25em,86cqw); line-height:1.58 }
+  .house .windows-title[data-view]:not([data-view=""]) span { width:min(20em,90cqw); font-size:14px }
+  .house .windows-title button { min-height:30px }
+  .house .prospect svg,.house .prospect:is([data-scene=vines],[data-scene=desert]) svg { top:62%; height:62% }
+  .ending { top:8% }
+}
+@container stage (aspect-ratio < 4/5) {
+  .ending { top:77% }
+  .night-note { text-shadow:0 1px 4px #19394e }
+}
+@container stage (height < 510px) and (aspect-ratio >= 6/5) {
+  .crossing { top:10%; font-size:14px; line-height:1.4 }
+  .chapter .fold { width:26em; line-height:1.45 }
+  .chapter button { font-size:18px }
+  .interval { top:14%; width:29em; line-height:1.45 }
+  .windows-title[data-view=whale] { top:12% }
 }

@@ -2,20 +2,35 @@
 window.EyeLettering=(()=>{
   const numerals='一二三四五六七八';
   const series=(count,make)=>Array.from({length:count},(_,i)=>make(numerals[i],i));
+  // 全角试排稿。每一项对应一份独立内容，同一份文字的动画副本不重复计数。
+  const headings=series(8,n=>'占位标题'+n);
+  const passage=[
+    '这里暂放一段文字，供排版时参考。',
+    '这段文字用于确认行距和阅读节奏。',
+    '此处暂放一段正文，方便核对字数。',
+    '这一行用来检查文字两侧的空白处。',
+    '这是一段排版样稿，正文仍待补充。',
+    '最后一行留在这里，方便检查末尾。'
+  ];
+  const short=['这一段暂时留给正文。','这里再预留一行短句。','下一行也在此处展开。'];
   const copy={
     name:['Full Name','Name','Here'],
-    intro:['个人简介占位','第二行文字占位'],
-    land:series(4,n=>['标题'+n,'第'+n+'段正文占位文字','补充信息占位']),
-    strata:series(4,n=>['副标题'+n,'第'+n+'段文字占位']),
-    leaves:series(2,n=>['标题'+n,'第'+n+'段正文占位','第二行文字占位']),
-    dial:series(7,n=>['标题'+n,'正文占位'+n]),
-    sun:series(8,n=>'标题'+n),
+    intro:passage.slice(0,2),
+    land:series(4,(n,i)=>[headings[i],passage.slice(i,i+3).join('')]),
+    between:series(4,n=>'这是第'+n+'段过渡文字，暂时放在两幅画之间。'+passage[0]+passage[1]),
+    strata:series(4,n=>['小标题'+n,short.slice(0,2).join('')]),
+    leaves:series(2,n=>['标题'+n,...short.slice(0,2)]),
+    dial:series(7,n=>['标题第'+n,'第'+n+'行占位文字']),
+    sun:series(8,n=>'第'+n+'组占位标题'),
     tide:'标题占位',
-    whale:['标题占位','第一行正文占位文字','第二行正文占位文字'],
-    bridge:series(4,n=>'第'+n+'段正文占位文字，后半句占位。'),
-    water:series(4,n=>'第'+n+'行占位文字'),
-    house:['标题占位',...series(6,n=>'标题'+n)],
-    captions:series(7,n=>'第'+n+'段正文占位')
+    sky:short.join(''),
+    sea:short.slice().reverse().join(''),
+    whale:['标题占位',passage.slice(0,4).join('')],
+    bridge:series(4,n=>'这是第'+n+'段正文，试着读完这两行。'+passage[0]),
+    water:series(4,n=>'这里是第'+n+'行占位文字'),
+    house:['标题占位',...headings.slice(0,6)],
+    captions:[passage.join(''),...series(6,(n,i)=>passage[i])],
+    ending:['这里暂时留下一句短短的文字。','另一句占位文字也在这里出现。']
   };
   const cycle=(a,n)=>a[(n%a.length+a.length)%a.length];
   const clamp=x=>Math.max(0,Math.min(1,x));
@@ -32,12 +47,14 @@ window.EyeLettering=(()=>{
       </button></h1>
       <div class="fold" inert><div>${lines(copy.intro)}</div></div>
     </div>`,
-    land:fold('chapter',copy.land[0])+fold('stratum',copy.strata[0]),
+    land:fold('chapter',copy.land[0])+'<p class="inscription interval"></p>'+fold('stratum',copy.strata[0]),
     vines:copy.leaves.map((page,i)=>fold('leaves page-'+i,page)).join(''),
     clock:['titles','verses'].map((side,index)=>`<div class="inscription lyrics ${side}" tabindex="0">
       ${copy.dial.map(pair=>`<span>${pair[index]}</span>`).join('')}</div>`).join(''),
     sun:`<div class="inscription sun-type">${lines(copy.sun)}</div>`,
-    moon:`<p class="inscription tidal-line">${letters(copy.tide)}</p>
+    ark:`<p class="inscription ending day-note">${copy.ending[0]}</p><p class="inscription ending night-note">${copy.ending[1]}</p>`,
+    moon:`<p class="inscription sky-copy">${copy.sky}</p><p class="inscription sea-copy">${copy.sea}</p>
+      <p class="inscription tidal-line">${letters(copy.tide)}</p>
       <p class="inscription submerged-line" aria-hidden="true">${letters(copy.tide)}</p>`,
     whale:fold('echo',copy.whale),
     ride:`<p class="inscription crossing"></p><p class="inscription undertow">${letters(copy.water[0])}</p>`,
@@ -157,6 +174,11 @@ window.EyeLettering=(()=>{
   function terrain(frame,position,level){
     const n=Math.round(position),d=position-n;
     const surface=clamp((level-.63)*8);
+    const gap=frame.querySelector('.interval');
+    const paragraph=cycle(copy.between,Math.floor(position));
+    if(gap.textContent!==paragraph)gap.textContent=paragraph;
+    gap.style.left=(50-(position-Math.floor(position)-.5)*24)+'%';
+    gap.style.opacity=surface*clamp((Math.abs(d)-.23)*7);
     for(const [selector,entries,opacity] of [['.chapter',copy.land,surface],['.stratum',copy.strata,1-surface]]){
       const el=frame.querySelector(selector);
       const [title,...body]=cycle(entries,n);
@@ -165,10 +187,11 @@ window.EyeLettering=(()=>{
         el.querySelector('button').textContent=title;
         el.querySelector('.fold div').innerHTML=lines(body);
       }
-      el.inert=opacity<.15;
-      el.style.opacity=opacity*clamp(1.5-3*Math.abs(d));
-      el.style.setProperty('--parallax',-d*30+'cqw');
-      el.style.setProperty('--rise',(level-.84)*40+'cqh');
+      el.inert=opacity<.15||Math.abs(d)>.25;
+      el.style.opacity=opacity*clamp(1.6-7*Math.abs(d));
+      el.style.setProperty('--parallax',-d*21+'cqw');
+      const shift=selector==='.chapter'?Math.max(-1,(level-.84)*40):(level-.38)*60;
+      el.style.setProperty('--rise',shift+'cqh');
     }
   }
   function bridge(frame,miles){
@@ -181,7 +204,7 @@ window.EyeLettering=(()=>{
     const near=Math.round(miles),drift=miles-near;
     const text=cycle(copy.water,near);
     if(water.textContent!==text)water.innerHTML=letters(text);
-    water.style.left=(50+drift*60)+'%';
+    water.style.left=(50+drift*40)+'%';
     water.style.opacity=clamp(3.5-7*Math.abs(drift));
   }
   return {mount,sunlight,terrain,bridge,lyrics};
