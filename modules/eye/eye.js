@@ -270,7 +270,7 @@
   function translate(data){
     const {position,level}=data;
     const strip=frame.querySelector('.strip');
-    EyeLettering.terrain(frame,level);
+    EyeLettering.terrain(frame,position,level);
     const track=strip.querySelector('.terrain');
     const n=terrain.length;
     strip.style.transform=`translateY(${level*100}%)`;
@@ -312,6 +312,10 @@
   function solar(button){
     const disc=button.querySelector('svg');
     let angle=0, speed=0, last=0, raf, hold;
+    function settle(){
+      speed=0;
+      EyeLettering.sunlight(button.parentElement,angle,true);
+    }
     const turn=delta=>{
       angle=(angle+delta)%(2*Math.PI);
       disc.style.rotate=angle+'rad';
@@ -325,14 +329,14 @@
       turn(speed*dt);
       speed*=Math.exp(-dt/940);
       if(Math.abs(speed)>.00004)raf=requestAnimationFrame(tick);
-      else speed=0;
+      else settle();
     }
     function spin(velocity){
       cancelAnimationFrame(raf);
       speed=clamp(velocity,-.012,.012);
       if(reduce.matches){
         turn(Math.sign(speed)*Math.PI/8);
-        speed=0;
+        settle();
         return;
       }
       last=performance.now();
@@ -363,10 +367,10 @@
       if(hold?.id!==e.pointerId)return;
       if(!hold.moved)spin(speed+.0036);
       else if(!reduce.matches && e.timeStamp-hold.time<95)spin(speed);
-      else speed=0;
+      else settle();
       hold=null;
     };
-    button.onpointercancel=()=>{hold=null;speed=0;};
+    button.onpointercancel=()=>{hold=null;settle();};
     button.onclick=e=>{if(!e.detail)spin(speed+.0036);};
     button.onkeydown=e=>{
       if(e.key==='ArrowLeft'||e.key==='ArrowRight'){

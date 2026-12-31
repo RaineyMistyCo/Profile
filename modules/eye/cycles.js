@@ -201,6 +201,7 @@ window.Cycles = (() => {
       const f=(low-level)/(low-high);
       frame.classList.toggle('hauling',dragging);
       frame.style.setProperty('--tide',level*100+'%');
+      frame.style.setProperty('--waterline',level*100+'cqh');
       frame.style.setProperty('--lunar-x',(72-32*f)+'%');
       frame.style.setProperty('--lift',1-.6*f);
       frame.style.setProperty('--shadow',(.6*f).toFixed(2));
@@ -237,7 +238,10 @@ window.Cycles = (() => {
     watcher.observe(canopy);
     for(const cord of frame.querySelectorAll('.tendril')){
       const fruit=cord.querySelector('button');
-      const pull=y=>cord.style.setProperty('--pull',y+'px');
+      const pull=y=>{
+        cord.style.setProperty('--pull',y+'px');
+        frame.style.setProperty('--tug',y*.32+'px');
+      };
       track(fruit,()=>({}),p=>{
         cord.classList.add('hauling');
         pull(clamp(p.dy,0,frame.clientHeight*.21));
@@ -256,14 +260,25 @@ window.Cycles = (() => {
       return Math.atan2(e.clientY-r.y-r.height/2,e.clientX-r.x-r.width/2);
     };
     let spin=0,velocity=0,last,held=false;
+    const scrollText=EyeLettering.lyrics(frame);
+    const reading=()=>frame.matches(':has(.lyrics:is(:hover,:focus-visible))');
     function draw(){
       dial.style.setProperty('--spin',spin+'rad');
+      scrollText(spin);
+    }
+    draw();
+    for(const text of frame.querySelectorAll('.lyrics')){
+      track(text,()=>{held=true;velocity=0;return {start:spin};},p=>{
+        const sign=text.classList.contains('titles')?-1:1;
+        spin=p.start+sign*p.dy/Math.max(32,text.clientHeight*.18);
+        draw();
+      },()=>{held=false;});
     }
     function tick(t){
       if(!frame.isConnected)return;
       const dt=Math.min(48,t-last||0);
       last=t;
-      if(!held&&!frame.closest("[inert]")&&!reduce.matches){
+      if(!held&&!frame.closest("[inert]")&&!reduce.matches&&!reading()){
         spin+=dt*(velocity+.000055);
         velocity*=Math.exp(-dt/780);
         draw();
@@ -286,9 +301,10 @@ window.Cycles = (() => {
       if(e.timeStamp-p.last>95)velocity=0;
     });
     frame.onkeydown=e=>{
-      if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+      if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)){
         e.preventDefault();
-        spin+=(e.key==='ArrowLeft'?-1:1)*Math.PI*2/7;
+        velocity=0;
+        spin=(Math.round(spin*7/(2*Math.PI))+(e.key==='ArrowLeft'||e.key==='ArrowUp'?-1:1))*Math.PI*2/7;
         draw();
       }
     };

@@ -16,7 +16,13 @@
 }
 .fold[inert] { grid-template-rows:0fr; opacity:0; transform:translateY(-.5em) }
 .fold>div { overflow:hidden }
-.fold span { font-family:var(--roman); letter-spacing:.06em; font-style:italic }
+.fold span { display:block; transition:opacity .52s,transform .64s }
+.fold span+span { transition-delay:.1s; font-size:.9em }
+.fold[inert] span { opacity:0; transform:translateY(.82em) }
+.reveal { pointer-events:auto }
+.reveal button { transition:color .35s,letter-spacing .5s }
+.reveal button[aria-expanded=true] { letter-spacing:.26em }
+.signature .fold { font-size:clamp(13px,3.8cqi,18px) }
 .signature {
   container-type:inline-size; width:calc(var(--pilot)*1.88); left:var(--pilot); top:49%;
   transition:top 1s cubic-bezier(.2,.65,.25,1)
@@ -42,90 +48,160 @@
 .signature:has([aria-expanded=true]) .byline::before,.signature:has([aria-expanded=true]) .byline::after { width:4em }
 .overview:has(.constellation) .signature { top:32% }
 .overview .constellation { top:68%; width:min(var(--wings),62cqh) }
-.ink-star {
-  display:inline-block; width:.57em; height:.79em; margin:0 .94em;
-  background:currentColor; clip-path:polygon(50% 0,62% 40%,100% 50%,62% 60%,50% 100%,38% 60%,0 50%,38% 40%)
+
+.chapter,.stratum { left:50%; top:4%; translate:calc(-50% + var(--parallax,0px)) var(--rise,0px); touch-action:none }
+.chapter button,.stratum button,.leaves button,.windows-title button,.sun-type,.echo button {
+  font:400 clamp(19px,2cqw,32px)/1.55 var(--song); letter-spacing:.16em; text-indent:.16em
 }
-.chapter { left:50%; top:3.3%; translate:-50% 0 }
-.chapter button,.leaves button,.sun-type,.echo button {
-  font:400 clamp(20px,2cqw,34px)/1.5 var(--song); letter-spacing:.32em; text-indent:.32em
-}
-.chapter button { color:#8c3f23; padding:0 .6em; touch-action:none }
-.chapter .fold { color:#69432c; line-height:2.1; font-size:clamp(12px,3.45cqw,18px) }
+.chapter { color:#863d21 }
+.chapter .fold { color:#583522; line-height:1.8 }
+.chapter button,.stratum button { padding:0 .65em }
+.stratum { top:85%; color:#fff1cf; text-shadow:0 1px 5px #521500,0 1px 2px #421200 }
+.stratum button:hover,.echo button:hover { color:#ffd989 }
 .land:has(.chapter [aria-expanded=true]) .firmament {
-  mask-image:radial-gradient(ellipse 14em 4em at 50% 1.8em,transparent 35%,#000 95%)
+  mask-image:radial-gradient(ellipse 14em 5em at 50% 2em,transparent 40%,#000 96%)
 }
-.leaves { top:80%; left:50%; color:#684321; transition:opacity .3s }
-.leaves .fold { font-size:clamp(13px,1.15cqw,18px) }
-.forest:has(.hauling) .leaves { opacity:0 }
-.forest .mist { transition:translate .65s }
-.forest:has(.leaves [aria-expanded=true]) .mist { translate:0 38% }
-@container stage (height < 570px) {
-  .forest:has(.leaves [aria-expanded=true]) .tendril:has([data-pull=sun]) { height:calc(50% + var(--pull,0px)) }
+
+/* 藤蔓之间留两栏，垂坠向翻开的那页两侧避让。 */
+.forest .vines { height:min(88cqw,49cqh) }
+.forest .tendril { transition:height .72s,translate .65s }
+.forest .hauling { transition:none }
+.leaves {
+  top:calc(53% + var(--tug,0px)); color:#5e381e; transition:opacity .48s,top .5s;
+  display:flex; flex-direction:row-reverse; align-items:center; justify-content:center;
+  width:19cqw; height:min(38cqh,290px)
 }
-.echo { left:calc(49% + var(--whale)*.5); top:50%; color:#fff1cf; text-shadow:0 1px 4px #002b46 }
-.echo button { font-size:clamp(19px,2.05cqw,34px); letter-spacing:.18em; text-indent:.18em }
-.echo .fold { line-height:1.55; font-size:clamp(13px,1.1cqw,18px) }
-.echo button:hover { color:#ffc97f }
-.ocean:has(.echo [aria-expanded=true]) .iris { scale:1.75 }
+.leaves button,.leaves .fold span { writing-mode:vertical-rl; text-orientation:upright }
+.leaves button { letter-spacing:.35em; text-indent:.35em; padding:.55em .15em }
+.leaves button::before { content:""; display:inline-block; height:1.35em; width:1px; margin-bottom:.6em; background:currentColor; opacity:.55 }
+.leaves .fold { display:block; max-width:5em; transition:max-width .65s,opacity .45s; font-size:clamp(12px,min(1.5cqw,2.3cqh),20px) }
+.leaves .fold>div { display:flex; flex-direction:row-reverse; gap:.2em }
+.leaves .fold[inert] { max-width:0; transform:none; overflow:hidden }
+.page-0 { left:34% }
+.page-1 { left:66% }
+.forest:has(.hauling) .leaves { transition:none }
+.forest:has(.page-0 [aria-expanded=true]) .page-1,
+.forest:has(.page-1 [aria-expanded=true]) .page-0 { opacity:.4 }
+.forest:has(.page-0 [aria-expanded=true]) .tendril:has([data-pull=moon]),
+.forest:has(.page-1 [aria-expanded=true]) .tendril:has([data-pull=sun]) { translate:-3cqw }
+.forest:has(.page-1 [aria-expanded=true]) .tendril:has([data-pull=clock]),
+.forest:has(.page-0 [aria-expanded=true]) .tendril:has([data-pull=sun]) { translate:3cqw }
+
+/* 刻度两侧共用一圈角度，字形始终正立。 */
+.lyrics {
+  --space:calc((100cqw - var(--dial))/2);
+  --step:min(10cqh,6cqw);
+  --dir:1;
+  color:#ffe4b2; width:calc(var(--space)*.93); height:calc(var(--step)*5.6);
+  left:calc(var(--space)*.47); top:50%; pointer-events:auto; cursor:grab; touch-action:none;
+  font-size:min(3.6cqh,var(--space)*.135,34px); letter-spacing:.2em
+}
+.lyrics:active { cursor:grabbing }
+.lyrics:focus-visible { outline:1px dotted #dfb679 }
+.lyrics.verses { left:calc(100% - var(--space)*.47); --dir:-1; font-size:min(2.9cqh,var(--space)*.12,24px) }
+.lyrics span {
+  position:absolute; translate:-50% -50%; top:calc(50% + var(--step)*var(--row));
+  left:calc(45% + var(--bend)*42%); pointer-events:none; text-shadow:0 0 .8em #ffce7744
+}
+.verses span { left:calc(55% - var(--bend)*42%) }
+
 .crossing {
   top:6.5%; font-size:clamp(16px,1.5cqw,26px);
   color:color-mix(in srgb,#fff1ce,#412b1c clamp(0%,(var(--daylight) - .42)*600%,100%))
 }
-.schools { top:81%; left:24%; color:#fff1ce; text-shadow:0 1px 4px #002b46; letter-spacing:.04em }
-.schools span { font:italic 1.12em var(--roman) }
-.sun-type { left:50%; top:calc(min(62.2cqh,67.8cqw) + min(4.4cqh,30px)); font-size:min(4cqh,clamp(19px,2.05cqw,34px));
-  color:color-mix(in srgb,#783b1e,#fff2d3 calc(100% * var(--twilight,0))) }
-.tidal-line {
-  left:18%; top:calc(var(--tide)*.36); opacity:clamp(0,(var(--lift) - .62)*6,1);
-  transition:top 1.25s,opacity .65s
+.undertow {
+  top:calc(80% + var(--arch)*.33); color:#e0faff; font-size:min(3.4cqh,4.7cqw,32px);
+  letter-spacing:.55em; text-shadow:0 1px 6px #00395c,0 0 14px #95ebffa6
 }
-.submerged-line {
-  left:76%; top:64%; z-index:3; color:#ffebc2; text-shadow:0 1px 4px #002b46;
-  opacity:clamp(0,(.62 - var(--lift))*7,1); transition:opacity .65s
+.undertow i,.tidal-line i,.submerged-line i { display:inline-block; font-style:normal }
+.undertow i { animation:water-ink 3.8s calc(var(--i)*-.41s) infinite ease-in-out }
+@keyframes water-ink {
+  0%,100% { transform:translateY(-.1em) skewX(-3deg); opacity:.68 }
+  50% { transform:translateY(.14em) skewX(3deg); opacity:1 }
 }
+
+.echo { left:calc(49% + var(--whale)*.5); top:50%; color:#fff1cf; text-shadow:0 1px 4px #002b46; padding:1.2em }
+.echo button { animation:breathing-ink 5s ease-in-out alternate infinite }
+.echo i { font-style:normal }
+.ink-bubble { position:absolute; width:6px; height:6px; border:1px solid #d9f8ff; border-radius:50%; box-shadow:0 0 5px #92efff }
+.echo .fold { line-height:2.35; transition:line-height .75s,opacity .65s,grid-template-rows .75s }
+.echo .fold[inert] { line-height:1.4 }
+.echo .fold span { animation:glowing-ink 5s infinite alternate }
+.echo .fold span+span { animation-delay:-2s }
+@keyframes breathing-ink { to { opacity:.74; transform:translateY(-.16em) } }
+@keyframes glowing-ink { to { text-shadow:0 0 10px #a8ebff; color:#eefcff } }
+.ocean:has(.echo [aria-expanded=true]) .iris { scale:1.75 }
+
+.sun-type {
+  left:50%; top:calc(min(62.2cqh,67.8cqw) + min(4.4cqh,30px));
+  font-size:min(4cqh,clamp(19px,2.05cqw,34px));
+  color:color-mix(in srgb,#783b1e,#fff2d3 calc(100% * var(--twilight,0)))
+}
+.sun-type span { position:absolute; top:0; left:0; translate:-50% -50%; transform-origin:50% calc(50% - min(65cqh,71cqw)) }
+.tidal-line,.submerged-line {
+  --drown:clamp(0,(.73 - var(--lift))*3.7,1);
+  --ink-y:calc(var(--waterline)*.36 + var(--drown)*54cqh);
+  --cut:calc(50% + var(--waterline) - var(--ink-y));
+  left:calc(18% + 58%*var(--drown)); top:var(--ink-y);
+  transition:left 1.25s,top 1.25s,clip-path 1.25s;
+  font-size:clamp(18px,1.8cqw,30px); z-index:3; letter-spacing:.24em
+}
+.tidal-line { clip-path:inset(0 0 calc(100% - var(--cut)) 0) }
+.submerged-line { color:#ffebc2; text-shadow:0 1px 4px #002b46; clip-path:inset(var(--cut) 0 0 0) }
+.submerged-line i { animation:water-ink 3.8s calc(var(--i)*-.41s) infinite ease-in-out }
 .hauling :is(.tidal-line,.submerged-line) { transition:none }
-.submerged-line { font:italic clamp(20px,2cqw,32px) var(--roman); letter-spacing:.03em }
-.windows-title { left:calc(var(--split)/2); top:46%; transition:top .62s }
-.house:has(.show-view) .windows-title { top:8%; color:#7a4227 }
-.windows-title button { min-height:44px; font:400 clamp(20px,2.3cqw,39px) var(--roman); letter-spacing:-.04em }
-.windows-title em { color:#a44825 }
-.house:has(.show-view) .windows-title button { font-size:clamp(16px,1.6cqw,23px) }
-.crossing { font-family:var(--roman); letter-spacing:.06em }
+
+.windows-title { left:calc(var(--split)/2); top:46%; transition:top .67s,left .67s; color:#713a22 }
+.windows-title button { min-height:42px }
+.windows-title span { display:block; font-size:.86em; letter-spacing:.15em; line-height:1.7 }
+.windows-title:where([data-view]:not([data-view=""])) { top:10%; font-size:15px }
+.windows-title[data-view] button { font-size:clamp(16px,1.5cqw,23px) }
+.windows-title:is([data-view=desert],[data-view=vines]) { top:24%; left:calc(var(--split)*.34); text-align:left }
+.windows-title[data-view=moon] { left:calc(var(--split)*.76); top:26% }
+.windows-title[data-view=sun] { left:calc(var(--split)*.2); top:16% }
+.windows-title[data-view=eye] { top:14%; left:calc(var(--split)*.22) }
+
 @container stage (aspect-ratio < 6/5) {
   .signature,.overview:has(.constellation) .signature {
     top:calc(100% - var(--altitude)); width:min(94cqw,56cqh)
   }
   .overview .constellation { top:var(--altitude); width:var(--wings) }
   .pen-name { font-size:min(13cqi,var(--altitude)*.39); margin:.18em 0 }
-  .echo { left:38%; top:29% }
-  .chapter { top:4% }
-  .crossing { top:7%; font-size:clamp(14px,4cqw,21px) }
-  .leaves { top:81% }
-  .leaves .fold { font-size:min(3.6cqw,16px); letter-spacing:.04em }
-  .echo:has([aria-expanded=true]) { left:38%; top:26% }
+  .echo { left:38%; top:27%; padding:.45em }
   .echo button { font-size:18px }
-  .echo .fold { font-size:13px; line-height:1.42 }
-  .tidal-line,.submerged-line { writing-mode:vertical-rl; font-size:min(4cqw,2.2cqh) }
-  .tidal-line { left:16%; top:max(14cqh,calc(var(--tide)*.4)) }
-  .submerged-line { left:78%; top:60%; font-size:20px; writing-mode:horizontal-tb }
-
-  .schools { left:50%; top:78%; font-size:min(3.7cqw,18px) }
-  .windows-title { left:50%; top:calc(var(--above)*.28) }
-  .house:has(.show-view) .windows-title { top:calc(var(--above)*.11) }
+  .echo .fold { font-size:13px; line-height:1.55 }
+  .crossing { top:7%; font-size:clamp(13px,3.5cqw,21px) }
+  .tidal-line,.submerged-line { writing-mode:vertical-rl; left:calc(15% + 64%*var(--drown)); font-size:min(4.6cqw,3cqh); --ink-y:calc(var(--waterline)*.4 + var(--drown)*50cqh) }
+  .house .windows-title,.house .windows-title[data-view] { left:50%; top:calc(var(--above)*.29); text-align:center }
+  .house .windows-title[data-view]:not([data-view=""]) { top:calc(var(--above)*.13) }
+  .clock { --dial:min(90cqw,64cqh) }
+  .lyrics,.lyrics.verses {
+    --space:calc((100cqh - var(--dial))/2); --step:calc(var(--space)*.17);
+    top:calc(var(--space)*.50); left:50%; width:88cqw; font-size:min(5cqw,var(--space)*.132)
+  }
+  .lyrics.verses { top:calc(100% - var(--space)*.50); font-size:min(4cqw,var(--space)*.116) }
+  .lyrics span,.verses span { left:calc(50% + var(--bend)*var(--dir)*34%) }
+  .forest .tendril:has([data-pull=moon]) { left:13%!important; translate:0!important; animation-name:gentle-swing }
+  .forest .tendril:has([data-pull=clock]) { left:87%!important; translate:0!important; animation-name:gentle-swing }
+  .forest .tendril button { width:min(18cqw,12cqh) }
+  .forest .tendril { animation-name:gentle-swing }
+  .leaves { top:calc(51% + var(--tug,0px)); width:24cqw }
+  .page-0 { left:32% }
+  .page-1 { left:68% }
+  .leaves .fold { font-size:min(3.3cqw,2.4cqh,17px); line-height:1.3 }
+  .leaves button { font-size:min(4.6cqw,24px); padding:0 }
 }
+@keyframes gentle-swing { from {rotate:-1.4deg} to {rotate:1.4deg} }
 @container stage (aspect-ratio < 6/5) and (aspect-ratio > 3/5) {
   .signature .fold { font-size:min(14px,1.9cqh); line-height:1.55 }
-  .signature .fold br { display:none }
-  .signature .fold span { margin-left:1em }
+  .signature .fold span { display:inline; margin:0 .5em }
   .signature .byline { font-size:min(11px,1.5cqh) }
 }
 @container stage (aspect-ratio > 2/1) {
   .overview:has(.constellation) .signature { top:28% }
 }
 @media(prefers-reduced-motion:no-preference) {
-  .byline,.inscription:not(.chapter,.crossing,.windows-title) { animation:ink-arrival 1s .25s backwards }
-
+  .byline,.leaves,.echo { animation:ink-arrival 1s .25s backwards }
   .pen-name { animation:ink-write 1.35s .12s both }
   @keyframes ink-arrival { from { opacity:0; transform:translateY(.48em) } }
   @keyframes ink-write {

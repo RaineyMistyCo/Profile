@@ -1,87 +1,188 @@
-// 文案与动作分开。未写的个人经历留空，不替作者讲述。
+// 只在这里编排样稿，交互按场景与序号运行。
 window.EyeLettering=(()=>{
-  const interests=['机器人','计算机系统','游戏设计','人工智能'];
-  const crossing=['四川大学','Sichuan University','匹兹堡大学','University of Pittsburgh'];
-  const star='<i class="ink-star" aria-hidden="true"></i>';
-  const fold= (style,title,body)=>`<div class="inscription ${style}">
-    <button type="button" aria-expanded="false">${title}</button>
-    <div class="fold" inert><div>${body}</div></div></div>`;
-  const pages={
-    eye:`<div class="signature">
-      <h1><button type="button" aria-expanded="false">
-        <span class="byline" lang="en">Tingxu Chen</span>
-        <span class="pen-name" lang="en">Rainey <em>Misty</em></span>
-      </button></h1>
-      <div class="fold" inert><div>四川大学　·　匹兹堡大学<br><span lang="en">Computer Science</span></div></div>
-    </div>`,
-    land:fold('chapter','项目与实践','<span lang="en">RoboMaster　·　Capstone　·　Hackathon</span>'),
-    sun:`<p class="inscription sun-type">${interests[0]}</p>`,
-    moon:'<p class="inscription tidal-line">文学创作</p><p class="inscription submerged-line" lang="en">Rainey Misty</p>',
-    whale:fold('echo','个人项目',
-      '<span lang="en">GameCoach</span><br>英雄联盟选人和对局助手<br><span lang="en">Fineprint</span><br>保单与医疗账单核对'),
-    vines:fold('leaves','万象之书','中文文字开放世界<br>从王都西门出发，用对话和行动续写故事。'),
-    ride:`<p class="inscription crossing"></p>
-      <p class="inscription schools">双学位经历 ${star} <span lang="en">Computer Science</span></p>`,
-    house:`<div class="inscription windows-title"><button type="button" lang="en" aria-label="RaineyMisty & Co.，轮看六扇窗">RaineyMisty <em>&amp; Co.</em></button></div>`
+  const numerals='一二三四五六七八';
+  const series=(count,make)=>Array.from({length:count},(_,i)=>make(numerals[i],i));
+  const copy={
+    name:['Full Name','Name','Here'],
+    intro:['个人简介占位','第二行文字占位'],
+    land:series(4,n=>['标题'+n,'第'+n+'段正文占位文字','补充信息占位']),
+    strata:series(4,n=>['副标题'+n,'第'+n+'段文字占位']),
+    leaves:series(2,n=>['标题'+n,'第'+n+'段正文占位','第二行文字占位']),
+    dial:series(7,n=>['标题'+n,'正文占位'+n]),
+    sun:series(8,n=>'标题'+n),
+    tide:'标题占位',
+    whale:['标题占位','第一行正文占位文字','第二行正文占位文字'],
+    bridge:series(4,n=>'第'+n+'段正文占位文字，后半句占位。'),
+    water:series(4,n=>'第'+n+'行占位文字'),
+    house:['标题占位',...series(6,n=>'标题'+n)],
+    captions:series(7,n=>'第'+n+'段正文占位')
   };
-  const mod=(n,length)=>(n%length+length)%length;
-  function write(node,value){
-    if(node.textContent===value)return;
-    node.textContent=value;
-    if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
-      node.getAnimations().forEach(a=>a.cancel());
-      node.animate([{opacity:0,transform:'translateY(.32em)'},{opacity:1,transform:'none'}],{duration:390});
+  const cycle=(a,n)=>a[(n%a.length+a.length)%a.length];
+  const clamp=x=>Math.max(0,Math.min(1,x));
+  const lines=values=>values.map(v=>`<span>${v}</span>`).join('');
+  const fold=(style,[title,...body])=>`<div class="inscription reveal ${style}">
+    <button type="button" aria-expanded="false">${title}</button>
+    <div class="fold" inert><div>${lines(body)}</div></div></div>`;
+  const letters=s=>Array.from(s,(c,i)=>`<i style="--i:${i}">${c}</i>`).join('');
+  const pages={
+    eye:`<div class="signature reveal">
+      <h1><button type="button" aria-expanded="false">
+        <span class="byline" lang="en">${copy.name[0]}</span>
+        <span class="pen-name" lang="en">${copy.name[1]} <em>${copy.name[2]}</em></span>
+      </button></h1>
+      <div class="fold" inert><div>${lines(copy.intro)}</div></div>
+    </div>`,
+    land:fold('chapter',copy.land[0])+fold('stratum',copy.strata[0]),
+    vines:copy.leaves.map((page,i)=>fold('leaves page-'+i,page)).join(''),
+    clock:['titles','verses'].map((side,index)=>`<div class="inscription lyrics ${side}" tabindex="0">
+      ${copy.dial.map(pair=>`<span>${pair[index]}</span>`).join('')}</div>`).join(''),
+    sun:`<div class="inscription sun-type">${lines(copy.sun)}</div>`,
+    moon:`<p class="inscription tidal-line">${letters(copy.tide)}</p>
+      <p class="inscription submerged-line" aria-hidden="true">${letters(copy.tide)}</p>`,
+    whale:fold('echo',copy.whale),
+    ride:`<p class="inscription crossing"></p><p class="inscription undertow">${letters(copy.water[0])}</p>`,
+    house:`<div class="inscription windows-title"><button type="button">${copy.house[0]}</button><span>${copy.captions[0]}</span></div>`
+  };
+  function reveal(box){
+    const button=box.querySelector('button'),body=box.querySelector('.fold');
+    let pinned=false, hovering=false;
+    function show(open){
+      body.inert=!open;
+      button.setAttribute('aria-expanded',String(open));
     }
+    box.onpointerenter=e=>{
+      if(e.pointerType==='mouse'){
+        hovering=true;
+        show(true);
+      }
+    };
+    box.onpointerleave=()=>{
+      hovering=false;
+      if(!pinned)show(false);
+    };
+    button.onclick=()=>{
+      pinned=!pinned;
+      show(pinned||hovering);
+    };
+    button.onblur=()=>{pinned=false;if(!hovering)show(false);};
   }
   function mount(frame,name){
     frame.insertAdjacentHTML('beforeend',pages[name]||'');
-    const fold=frame.querySelector('.fold');
-    if(fold){
-      const trigger=frame.querySelector('[aria-expanded]');
-      trigger.onclick=()=>{
-        fold.inert=!fold.inert;
-        trigger.setAttribute('aria-expanded',String(!fold.inert));
-      };
-    }
-    if(name==='house') mountWindows(frame);
+    frame.querySelectorAll('.reveal').forEach(reveal);
+    if(name==='house')mountWindows(frame);
+    if(name==='whale')lightBubbles(frame);
+    if(name==='sun')sunlight(frame,0);
+    if(name==='ride')frame.querySelector('.diver').before(frame.querySelector('.undertow'));
+  }
+  function lightBubbles(frame){
+    const title=frame.querySelector('.echo button');
+    title.innerHTML=letters(copy.whale[0]);
+    const bubbles=frame.querySelector('.bubbles');
+    bubbles.addEventListener('animationiteration',e=>{
+      if(frame.inert||e.animationName!=='breathe'||!e.target.matches('i:nth-child(3n)'))return;
+      const glyph=title.children[[...bubbles.children].indexOf(e.target)%title.children.length];
+      if(!glyph||!glyph.getClientRects().length)return;
+      const to=glyph.getBoundingClientRect(),from=e.target.getBoundingClientRect();
+      const x=to.left+to.width/2-from.left,y=to.bottom-from.top;
+      const glint=document.createElement('span');
+      glint.className='ink-bubble';
+      bubbles.append(glint);
+      glint.style.left=e.target.style.left;
+      glint.style.top=e.target.style.top;
+      glint.animate([
+        {opacity:0,transform:'scale(.45)'},
+        {opacity:.7,transform:`translate(${x*.45}px,${y*.5-18}px)`},
+        {opacity:0,transform:`translate(${x}px,${y}px) scale(1.25)`}
+      ],1700).onfinish=()=>glint.remove();
+      glyph.animate([{textShadow:'0 0 2px transparent'},{textShadow:'0 0 9px #fff,0 0 18px #a8eaff',color:'#fff'},{textShadow:'0 0 2px transparent'}],{delay:1250,duration:1250});
+    });
   }
   function mountWindows(frame){
     const windows=[...frame.querySelectorAll('[data-window]')];
-    const title=frame.querySelector('.windows-title button');
+    const box=frame.querySelector('.windows-title');
+    const title=box.querySelector('button');
     let pinned=-1;
     function preview(){
       const focused=windows.findIndex(el=>el.matches(':focus-visible'));
       const hovered=windows.findIndex(el=>el.matches(':hover,:active'));
       const index=focused>=0?focused:hovered>=0?hovered:pinned;
       windows.forEach((el,i)=>el.classList.toggle('show-view',i===index));
+      box.dataset.view=windows[index]?.dataset.window||'';
+      title.textContent=copy.house[index+1];
+      box.querySelector('span').textContent=copy.captions[index+1];
     }
     for(const el of windows){
-      for(const event of ['pointerenter','pointerleave','focus','blur','pointerup']){
-        el.addEventListener(event,preview);
-      }
+      for(const event of ['pointerenter','pointerleave','focus','blur','pointerup'])el.addEventListener(event,preview);
     }
     title.onclick=()=>{
       pinned=pinned===windows.length-1?-1:pinned+1;
       preview();
     };
   }
-  function sunlight(frame,angle){
-    write(frame.querySelector('.sun-type'),interests[mod(Math.round(angle*interests.length/(2*Math.PI)),interests.length)]);
+  // 角度按整圈折返，换行发生在圆弧背面。
+  function displacement(index,phase,count){
+    const d=index+phase;
+    return d-count*Math.round(d/count);
   }
-  function terrain(frame,level){
-    const el=frame.querySelector('.chapter');
-    el.inert=level<=.68;
-    el.style.opacity=Math.min(1,Math.max(0,(level-.68)*10));
+  function lyrics(frame){
+    const columns=[...frame.querySelectorAll('.lyrics')].map(el=>[...el.children]);
+    return spin=>{
+      const count=copy.dial.length;
+      for(let i=0;i<count;i++){
+        const d=displacement(i,spin*count/(2*Math.PI),count);
+        const angle=d*.43, distance=Math.abs(d);
+        const y=Math.sin(angle)*2.55;
+        const bend=1-Math.cos(angle);
+        for(const [side,column] of columns.entries()){
+          const row=column[i];
+          row.style.setProperty('--row',side?y:-y);
+          row.style.setProperty('--bend',bend);
+          row.style.opacity=clamp(1-distance*.325)**1.35;
+          row.style.scale=1-.13*distance;
+        }
+      }
+    };
+  }
+  function sunlight(frame,angle,settled=false){
+    const spans=frame.querySelector('.sun-type').children;
+    const phase=angle*spans.length/(2*Math.PI);
+    for(let i=0;i<spans.length;i++){
+      const d=displacement(i,settled?Math.round(phase):phase,spans.length);
+      const x=Math.sign(d)*Math.abs(d)**2;
+      spans[i].style.transition=settled?'rotate .42s,opacity .35s':'none';
+      spans[i].style.rotate=Math.max(-1,Math.min(1,x))*33+'deg';
+      spans[i].style.opacity=clamp(1-Math.abs(x)*2);
+    }
+  }
+  function terrain(frame,position,level){
+    const n=Math.round(position),d=position-n;
+    const surface=clamp((level-.63)*8);
+    for(const [selector,entries,opacity] of [['.chapter',copy.land,surface],['.stratum',copy.strata,1-surface]]){
+      const el=frame.querySelector(selector);
+      const [title,...body]=cycle(entries,n);
+      if(el.dataset.slot!==title){
+        el.dataset.slot=title;
+        el.querySelector('button').textContent=title;
+        el.querySelector('.fold div').innerHTML=lines(body);
+      }
+      el.inert=opacity<.15;
+      el.style.opacity=opacity*clamp(1.5-3*Math.abs(d));
+      el.style.setProperty('--parallax',-d*30+'cqw');
+      el.style.setProperty('--rise',(level-.84)*40+'cqh');
+    }
   }
   function bridge(frame,miles){
-    const line=frame.querySelector('.crossing');
-    const index=Math.floor(miles);
-    const entry=crossing[mod(index,crossing.length)];
+    const line=frame.querySelector('.crossing'),water=frame.querySelector('.undertow');
+    const index=Math.floor(miles),offset=miles-index-.5;
+    const entry=cycle(copy.bridge,index);
     if(line.textContent!==entry)line.textContent=entry;
-    // 只在前后两幅景物之间显字。逆行时，原句仍留在原来的桥段。
-    const offset=miles-index-.5;
-    line.style.opacity=Math.max(0,Math.min(1,2.1-Math.abs(offset)*6));
+    line.style.opacity=clamp(2.1-Math.abs(offset)*6);
     line.style.left=(50-offset*26)+'%';
+    const near=Math.round(miles),drift=miles-near;
+    const text=cycle(copy.water,near);
+    if(water.textContent!==text)water.innerHTML=letters(text);
+    water.style.left=(50+drift*60)+'%';
+    water.style.opacity=clamp(3.5-7*Math.abs(drift));
   }
-  return {mount,sunlight,terrain,bridge};
+  return {mount,sunlight,terrain,bridge,lyrics};
 })();

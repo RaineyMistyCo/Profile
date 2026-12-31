@@ -85,12 +85,19 @@ async function explore(browser, mobile) {
   assert(swimmer.x<0 && swimmer.x+swimmer.width<=page.viewportSize().width,'whale close-up lost');
   assert.equal(await scene.locator('.swimmer svg').getAttribute('viewBox'),'0 0 1881 836');
   await visit('.wreck','clock');
+  const activeRow=()=>scene.locator('.titles span').evaluateAll(rows=>rows.reduce((a,b)=>
+    Number(a.style.opacity)>Number(b.style.opacity)?a:b).textContent);
+  const firstRow=await activeRow();
+  await page.keyboard.press('ArrowDown');
+  assert.notEqual(await activeRow(),firstRow);
+  await page.keyboard.press('ArrowUp');
   await checkMiniatures('.planet > svg > g[clip-path] > svg > svg',7);
   const dial = await point('.hub');
   await drag(dial[0],dial[1]-80,110,89);
   await visit('.planet[data-go="vines"]','forest');
-  await visit('.leaves button','forest');
-  assert.equal(await scene.locator('.leaves .fold').evaluate(el=>el.inert),false);
+  assert.equal(await scene.locator('.leaves').count(),2);
+  await visit('.page-0 button','forest');
+  assert.equal(await scene.locator('.page-0 .fold').evaluate(el=>el.inert),false);
   const scales=await scene.locator('.vines > svg').evaluate(svg=>{
     const m=svg.getScreenCTM();
     return [Math.hypot(m.a,m.b),Math.hypot(m.c,m.d)];
@@ -99,9 +106,9 @@ async function explore(browser, mobile) {
   await checkMiniatures('.tendril button > svg > g[clip-path] > svg > svg',3);
   assert.equal(await scene.locator('[data-pull="clock"] image').getAttribute('href'),'assets/etchings/gear.webp');
   await visit('[data-pull="sun"]','day');
-  const firstWord=await scene.locator('.sun-type').textContent();
+  const firstWord=scene.locator('.sun-type span').first();
   for(let i=0;i<(mobile?4:1);i++) await scene.locator('.sun').press('ArrowRight');
-  await page.waitForFunction(word=>document.querySelector('.sun-type').textContent!==word,firstWord);
+  await page.waitForFunction(el=>Number(el.style.opacity)<.1,await firstWord.elementHandle());
   await visit('.sun','day');
   await page.waitForFunction(()=>document.querySelector('.sun svg')?.style.rotate);
   await visit('.sunship','ride');
