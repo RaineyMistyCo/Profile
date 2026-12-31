@@ -61,7 +61,7 @@ main > section[inert] * { animation-play-state:paused!important }
   animation:current 16s ease-in-out infinite alternate
 }
 @media(orientation:portrait) {
-  .water::before,.river::before { background-size:max(100%,90cqh) 100% }
+  .water::before { background-size:max(100%,90cqh) 100% }
 }
 @keyframes current { from{translate:-2% 0} to{translate:2% 0} }
 .shine { position:absolute; width:min(28cqw,30cqh); left:var(--lunar-x); top:0; height:80%; translate:-50% 0; transition:left 1.25s; animation:glint 3s ease-in-out infinite alternate }
@@ -112,11 +112,11 @@ main > section[inert] * { animation-play-state:paused!important }
 .hub { width:35%; top:50%; left:50%; box-shadow:0 0 26px #ffe5a87d }
 .hub:hover { scale:1.05 }
 /* 长桥。远山与近桥有各自的周期。 */
-.ride { touch-action:none; cursor:grab; --deck:60%; --daylight:1 }
+.ride { touch-action:none; cursor:grab; --deck:60%; --daylight:1; --arch:min(19cqw,19cqh) }
 .ride button {touch-action:none}
 .ride::before { content:""; position:absolute; inset:0; background:linear-gradient(#8eb9cf,#ffbc73 58%,#be7b64); opacity:calc(2.6 * var(--daylight) * (1 - var(--daylight))); pointer-events:none }
 .ride .firmament { max-height:48%; color:color-mix(in srgb,#f2cd86,#282324 calc(90% * var(--daylight))) }
-.ride .stardust { opacity:calc(1 - var(--daylight)*.55) }
+.ride .stardust { opacity:calc(1 - var(--daylight)*.94) }
 .ride .stardust svg { filter:drop-shadow(0 0 1.2px #cd893c) }
 .ride .west { filter:brightness(calc(3 - 2 * var(--daylight))) }
 .dusk { background:linear-gradient(#091e35,#284557 55%,#143455 84%,#0e2136); opacity:calc((1 - var(--daylight)) * (1 - var(--daylight))) }
@@ -124,16 +124,27 @@ main > section[inert] * { animation-play-state:paused!important }
 .ride .east,.ride .west { pointer-events:auto; position:absolute; width:min(16cqw,17cqh); aspect-ratio:1; border-radius:50% }
 .ride .east { left:22%; top:var(--sun-y) }
 .ride .west { right:20%; top:var(--moon-y) }
-.views { --span:min(78cqw,81cqh); position:absolute; width:112cqw; bottom:40%; left:50%; translate:-50% 0; pointer-events:none }
+.ranges { position:absolute; bottom:40%; display:flex; width:100%; height:min(25cqh,24cqw); pointer-events:none; translate:var(--range) 0; opacity:calc(.22 + .6*var(--daylight)) }
+.ranges svg { flex:none; overflow:hidden; scale:1.002 1 }
+.ranges svg:nth-child(even) { scale:-1.002 1 }
+.views { --span:min(80cqw,83cqh); position:absolute; width:108cqw; bottom:40%; left:50%; translate:-50% 0; pointer-events:none }
 .views .ridge { pointer-events:none; overflow:hidden }
 .views .ridge::after { content:""; position:absolute; inset:28% 6% 0; pointer-events:auto }
-.views .ridge[data-view="1"] { width:min(92cqw,97cqh) }
-.views .ridge[data-view="2"] { clip-path:polygon(0 100%,5% 92%,14% 68%,23% 36%,26% 18%,70% 26%,77% 64%,82% 72%,86% 79%,92% 89%,96% 96%,100% 100%) }
-.views .ridge[data-view="3"] { clip-path:polygon(0 100%,4% 89%,4% 77%,8% 73%,8% 54%,8% 0,91% 0,91% 57%,96% 65%,96% 85%,100% 100%) }
-.viaduct { position:absolute; top:var(--deck); display:flex; width:100%; height:min(17cqw,19cqh); translate:var(--distance) 0; pointer-events:none }
-.viaduct svg { mask-image:linear-gradient(black 51%,transparent 98%); flex:none; width:max(58cqw,78cqh); overflow:hidden }
+.views .ridge[data-view="1"] { width:min(94cqw,99cqh) }
+.views .ridge[data-view="2"] { width:min(100cqw,114cqh) }
+.views .ridge[data-view="3"] { overflow:visible }
+.footslope { position:absolute; bottom:0; width:54%; height:25%; left:-30%; overflow:hidden }
+.footslope + .footslope { left:auto; right:-24%; height:18%; scale:-1 1 }
+.viaduct { position:absolute; top:var(--deck); display:flex; width:100%; height:var(--arch); translate:var(--distance) 0; pointer-events:none }
+.viaduct svg { flex:none; width:max(51cqw,78cqh); overflow:hidden }
+.river { position:absolute; top:calc(var(--deck) + var(--arch)*.66); bottom:0; width:100%; overflow:hidden; pointer-events:none; background:#003764 }
+.river::before {
+  content:""; position:absolute; inset:-1% -5% 0; background:url(../../assets/etchings/depths.webp) center top/max(100%,88cqh) 125%;
+  animation:current 12s ease-in-out infinite alternate; filter:brightness(calc(.73 + .27*var(--daylight)))
+}
+.river::after { content:""; position:absolute; inset:0; box-shadow:inset 0 1px 0 #ffefd8b3; background:linear-gradient(#b5edff24,transparent 18%) }
 .cyclist { position:absolute; top:var(--deck); left:34%; width:min(16cqw,18cqh); aspect-ratio:240/209; translate:-50% -100%; filter:drop-shadow(0 0 1px #fff1ce) }
-.diver { position:absolute; bottom:4%; right:18%; width:min(36cqw,32cqh); animation:wander 11s ease-in-out alternate infinite; filter:drop-shadow(0 2px 2px #2844584d) }
+.diver { position:absolute; bottom:3%; right:18%; width:min(37cqw,27cqh); animation:wander 11s ease-in-out alternate infinite; filter:drop-shadow(0 2px 2px #2844584d) }
 @keyframes wander { from { translate:-9cqw 0; rotate:-4deg } 55% { translate:0 -3cqh; rotate:2deg } to { translate:7cqw 0; rotate:-2deg } }
 @media(max-width:600px){
   .submerged { width:52cqw;top:26% }

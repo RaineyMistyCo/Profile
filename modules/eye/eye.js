@@ -24,6 +24,10 @@
     return `<div class="eye"><div class="imprint"><img alt="" src="assets/atlas/eye.png" style="width:${100*w/d}%;left:${50-100*x/d}%;top:${50-100*y/d}%">
       <svg aria-hidden="true" style="position:absolute;pointer-events:none" viewBox="${x-d/2} ${y-d/2} ${d} ${d}">
         <path fill="#fff5e8" d="M828 508L829 498L841 484L851 483L860 501L860 507.5Z"/>
+        <g class="first-light" fill="#cf6924" opacity="0">
+          <path class="sun-path" fill="none" stroke="#d08b32" stroke-width="1.4" pathLength="1" stroke-dasharray=".16 1" d="M661 398A340 340 0 0 1 943 166"/>
+          <path class="sun-spark" d="M0 -9Q1 -1 8 0Q1 1 0 9Q-1 1 -8 0Q-1 -1 0 -9"/>
+        </g>
         <g class="journey"><svg x="826" y="476" width="37" height="32.2">${EyeRider.drawing()}</svg></g>
         <g class="embers">${motes(1121,365,7,'#c33e12')}</g>
         <g class="sunbeams" transform="translate(990 194)" stroke="#bf5811">
@@ -44,7 +48,9 @@
             <path d="M748 622L761 622L768 618L778 623L806 623L839 621Q865 615 865 624L861 628L842 638L831 641Q826 654 808 655L814 644Q787 641 769 630Q758 630 748 623"/>
           </clipPath>
           <clipPath id="rock-opening">
-            <path d="M1092 623H1232V708Q1214 717 1195 726Q1180 729 1162 727Q1136 725 1123 735L1092 751Z"/>
+            <path d="M1088 671Q1104 661 1114 649C1136 627 1168 617 1204 636Q1220 642 1234 643V688
+              C1215 698 1213 712 1197 720C1182 727 1165 724 1147 728Q1136 730 1127 739
+              Q1113 751 1088 753Z"/>
           </clipPath>
         </defs>
         <g clip-path="url(#deep-current)">
@@ -60,12 +66,47 @@
         </g>
         <g class="breath">${motes(876,618,5,'#f9f2d7')}</g>
         <g clip-path="url(#rock-opening)">
-          <circle cx="1162" cy="695" r="64" fill="#361c18"/>
-          <g class="cog-turn"><svg x="1097" y="630" width="130" height="130">${art.gear()}</svg></g>
+          <circle cx="1163" cy="697" r="67" fill="#361c18"/>
+          <g class="cog-turn"><svg x="1094" y="628" width="138" height="138">${art.gear()}</svg></g>
         </g>
       </svg></div>`+
       Object.entries(plan.eye.doors).map(([id,[title,x,y,w,h]])=>
         `<button data-go="${id}" aria-label="${title}" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%"></button>`).join('')+'</div><div class="chart"></div><div class="messenger"></div>';
+  }
+  // 首次打开才走一小段路。沿原画星轨和桥面走，圆窗和入口始终不动。
+  function dawn(section){
+    const print=section.querySelector('.imprint');
+    const paper=print.querySelector('img');
+    if(reduce.matches)return;
+    if(!paper.complete){
+      paper.addEventListener('load',()=>dawn(section),{once:true});
+      return;
+    }
+    if(section.inert)return;
+    const rider=print.querySelector('.journey');
+    const pedal=EyeRider.mount(rider);
+    const sky=print.querySelector('.first-light');
+    const path=sky.querySelector('.sun-path');
+    const spark=sky.querySelector('.sun-spark');
+    const length=path.getTotalLength();
+    const start=performance.now();
+    const duration=2200;
+    animate(print,{translate:'0 13px',scale:'.94'},{translate:'0 0',scale:'1'},1250);
+    function draw(now){
+      const t=section.inert||reduce.matches?1:clamp((now-start)/duration,0,1);
+      const x=-74*(1-t)**1.45;
+      rider.setAttribute('transform',`translate(${x} ${-x*.032})`);
+      pedal(x,37);
+      const u=Math.min(1,t*1.55);
+      const progress=.5-.5*Math.cos(Math.PI*u);
+      path.setAttribute('stroke-dashoffset',.16-progress);
+      const p=path.getPointAtLength(length*progress);
+      sky.setAttribute('opacity',Math.sin(Math.PI*u));
+      spark.setAttribute('transform',`translate(${p.x} ${p.y})`);
+      if(t<1)requestAnimationFrame(draw);
+      else sky.remove();
+    }
+    draw(start);
   }
   function motes(x,y,n,color){
     return Array.from({length:n},(_,i)=>
@@ -77,6 +118,51 @@
       `<button aria-label="${label}" data-window="${id}" data-print="${id}">${viewThrough(id)}</button>`:
       `<i data-print="${id}">${viewThrough(id)}</i>`).join('')+'</div>';
   }
+  // 两幅岩层首尾相接。保留铜轮前红岩的真实轮廓，和画稿用同一个投影。
+  const strata=new Image();
+  strata.src='assets/etchings/strata.webp';
+  function layStrata(section){
+    if(!strata.naturalWidth||!section.isConnected)return;
+    const span=Math.round(clamp(size.pitch*2/(main.clientHeight*.8*1.8),.45,1)*50)/50;
+    if(section.dataset.span===String(span))return;
+    section.dataset.span=span;
+    // 从原稿横向 39% 处开始，每隔 1% 取一个红岩上沿的高度。
+    const ridge=[72,70.6,69,67.7,66.7,65.7,64.8,64,63.2,62.6,62,61.8,61.6,
+      61.8,62,62.4,62.6,62.6,62.6,62.4,62,61.6,61,60.2,59.2,58.2,56.8,55.4,
+      54,52.6,51.4,50.4,49.8,49.2,49,48.8,49,49.2,49.6,50,50.2,50.4,50.4,50.2];
+    // 端点处取样的横向速度降为零，叠加跨缝的长波，使地层在接缝处继续倾斜。
+    const edge=t=>t<.16?t*t*(.32-t)/(.16*.16):t;
+    section.querySelectorAll('.outcrop').forEach((tile,i)=>{
+      const canvas=tile.querySelector('canvas');
+      const ctx=canvas.getContext('2d');
+      const width=canvas.width=1920, height=canvas.height=880;
+      const depth=t=>{
+        const phase=Math.PI*(i+t);
+        return .08+span*span*(.041*Math.sin(4*phase)+.023*Math.sin(3*phase));
+      };
+      const sample=t=>{
+        const u=i?1-t:t;
+        return .63+span*((u<.5?edge(u):1-edge(1-u))-.63);
+      };
+      for(let col=0;col<width;col++){
+        const t=(col+.5)/width;
+        const x=clamp(sample(t)*(strata.width-1),0,strata.width-1);
+        ctx.drawImage(strata,x,depth(t)*strata.height,1,.84*strata.height,col,0,1,height);
+      }
+      const lip=t=>{
+        const k=clamp(sample(t)*100-39,0,ridge.length-1);
+        const y=ridge[Math.floor(k)]*(1-k%1)+ridge[Math.ceil(k)]*(k%1);
+        return (y-100*depth(t))/.84;
+      };
+      const points=Array.from({length:101},(_,j)=>j+'% '+lip(j/100).toFixed(2)+'%');
+      const front=tile.querySelector('.cutaway');
+      front.style.clipPath='polygon(0 0,100% 0,'+points.reverse().join(',')+')';
+      const x=i ? .37 : .63;
+      front.style.setProperty('--shaft-x',100*x+'%');
+      front.style.setProperty('--lip',lip(x)+'%');
+    });
+  }
+  strata.onload=()=>main.querySelectorAll('.land').forEach(layStrata);
   function land(){
     const scenes = [
       art.volcano()+'<button class="crater" data-go="clock" aria-label="探入火山口"></button>',
@@ -84,7 +170,9 @@
       art.dunes()+'<button class="caravan" data-go="ride" aria-label="跟随驼队走上长桥"></button><button class="dune-sun" data-go="sun" aria-label="转动太阳"></button>',
       art.skyline()+'<button class="tower" data-go="house" aria-label="打开楼房">'+panes(false)+'</button>'
     ];
-    const ground=`<div class="outcrop"><button class="winding" data-go="clock" aria-label="地下齿轮">${art.gear()}</button></div>`;
+    const ground=`<div class="outcrop"><canvas aria-hidden="true"></canvas><div class="cutaway">
+      <button class="winding" data-go="clock" aria-label="地下齿轮">${art.gear()}</button>
+    </div></div>`;
     const belt=scenes.map((scene,i)=>`<div class="coast">
       <div class="ridge">${scene}</div>
       <div class="bluffs">${art.rocks(i===1||i===2)}</div>
@@ -102,6 +190,7 @@
   function resize(){
     size = plan.fit(main.clientWidth,main.clientHeight);
     for(const [key,v] of Object.entries(size)) main.style.setProperty('--'+key,v+'px');
+    main.querySelectorAll('.land').forEach(layStrata);
   }
   function updateChart(){
     if(state().name!=='eye')return;
@@ -254,12 +343,13 @@
     stack.push({frame,data,trigger});
     if(name!=='eye'&&name!=='ark')visited.add(name);
     if(name==='land'){
+      layStrata(frame);
       translate(data);
     }
     if(name==='sun') solar(frame.querySelector('.sun'));
     cycles.mount(frame,name,go,reduce);
     updateChart();
-    if(!below)return;
+    if(!below)return dawn(frame);
     frame.focus({preventScroll:true});
     const [x,y]=plan.entrance[name];
     const start={transform:`translate(${x*100}%,${y*100}%)`};
@@ -274,7 +364,7 @@
       }[name];
       const object=frame.querySelector(selector);
       // transform 中的百分比位移要在缩放之外计算。
-      const source=name==='ride'?below.querySelector('.imprint:not(.turning) .journey'):trigger;
+      const source=name==='ride'?below.querySelector('.journey'):trigger;
       const a=source.getBoundingClientRect(), b=object.getBoundingClientRect();
       const dx=a.x+a.width/2-b.x-b.width/2, dy=a.y+a.height/2-b.y-b.height/2;
       const scale=below.querySelector('.eye').clientWidth*ratio/b.width;
@@ -284,8 +374,7 @@
       animate(object,{transform:`translate(${dx}px,${dy}px) ${offset} rotate(${turn}deg) scale(${scale})`},
         {transform:`translate(0px,0px) ${offset} rotate(0deg) scale(1)`},980);
       if(name==='ride'){
-        animate(frame.querySelector('.viaduct'),{scale:'0.1 1'},{scale:'1 1'},880);
-        animate(frame.querySelector('.views'),{translate:'-33% 0'},{translate:'-50% 0'},1100);
+        animate(frame.querySelector('.views'),{translate:'-43% 0'},{translate:'-50% 0'},1100);
       }
     }else if(trigger?.matches('[data-window], .planet, .winding, .crater, .visitor, .memory, [data-pull], .pearl, .wreck')){
       const a=trigger.getBoundingClientRect();

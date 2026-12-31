@@ -55,6 +55,12 @@ async function explore(browser, mobile) {
     if(hold)await page.waitForTimeout(hold);
     await page.mouse.up();
   };
+  const arrival=scene.locator('.journey');
+  if(!mobile){
+    await page.waitForFunction(()=>document.querySelector('.journey').hasAttribute('transform'));
+    const start=await arrival.getAttribute('transform');
+    await page.waitForFunction(x=>document.querySelector('.journey').getAttribute('transform')!==x,start);
+  }else assert.equal(await arrival.getAttribute('transform'),null);
   await visit('[data-go="moon"]','night');
   const before = await point('.moon');
   await drag(...before,0,-101);
@@ -77,7 +83,16 @@ async function explore(browser, mobile) {
   await visit('.sun','day');
   await page.waitForFunction(()=>document.querySelector('.sun svg')?.style.rotate);
   await visit('.sunship','ride');
-  assert.equal(await scene.locator('.views .bluffs,.river,.ranges').count(),0);
+  const bridge=scene.locator('.viaduct');
+  const sea=scene.locator('.river');
+  assert.equal(await scene.locator('.views .bluffs').count(),0);
+  assert.equal(await scene.locator('.ranges').count(),1);
+  assert((await sea.evaluate(el=>getComputedStyle(el,'::before').backgroundImage)).includes('depths.webp'));
+  const arches=await bridge.boundingBox();
+  assert(arches.y+arches.height>(await sea.boundingBox()).y,'bridge ends above the water');
+  if(!mobile)await page.waitForFunction(x=>Math.abs(document.querySelector('.viaduct').getBoundingClientRect().x-x)>4,arches.x);
+  assert.equal(await scene.locator('.views .dunes').evaluate(el=>getComputedStyle(el.parentElement).clipPath),'none');
+  assert.equal(await scene.locator('.views .dunes image').getAttribute('href'),'assets/etchings/caravan.webp');
   assert((await scene.locator('.views').boundingBox()).width>page.viewportSize().width);
   assert.equal(await scene.locator('.views .ridge').count(),4);
   assert.equal(await scene.locator('.dunes image').count(),1,'second sun in the desert');
@@ -101,7 +116,8 @@ async function explore(browser, mobile) {
   await visit('[data-window="desert"]','land');
   const [width,height]=[page.viewportSize().width,page.viewportSize().height];
   // Start in the desert, pause halfway to the city, then complete a circuit.
-  await scene.locator('.strip').waitFor();
+  await scene.locator('.cutaway[style]').first().waitFor({state:'attached'});
+  assert.equal(await scene.locator('.ridge > .dunes').evaluate(el=>getComputedStyle(el).clipPath),'none');
   const pitch=(await scene.locator('.terrain').boundingBox()).width;
   const xOf=async selector=>(await scene.locator(selector).boundingBox()).x;
   const sun=await xOf('.dune-sun');

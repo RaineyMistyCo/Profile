@@ -10,12 +10,12 @@ window.EyePlates = (() => {
   const ridge = (name,baseline) =>
     svg(`0 ${baseline-887} 1774 887`,image(name,1774,887),'xMidYMax meet',name);
   const volcano = ()=>ridge('volcano',846);
-  const woods = ()=>svg('0 -227 1983 991.5',image('grove',1983,793),'xMidYMax meet','woods');
+  const woods = ()=>svg('0 -282 1983 991.5',image('pine-path',1983,793),'xMidYMax meet','woods');
   const rocks = dry=>dry ? svg('0 274 2172 222',image('scree',2172,724),'none') :
     svg('0 372 2172 240',image('basalt',2172,724),'none');
   const skyline = ()=>ridge('town',873);
   const dunes = (withSun=true)=>svg('0 0 1000 500',
-    (withSun?image('sun',160,160,592,140):'')+image('dunes',1000,400,0,122),'xMidYMax meet','dunes');
+    (withSun?image('sun',160,160,592,140):'')+image('caravan',1000,385,0,218),'xMidYMax meet','dunes');
   const hills = ()=>svg('0 256 2172 268',image('horizon',2172,724),'none','hills');
   let vineId=0;
   function vines(small=false,width=1200){
@@ -55,7 +55,7 @@ window.EyePlates = (() => {
   function portrait(id){
     const crops={
       land:['558 194 654 654','volcano',1774,887],
-      vines:['235 -15 790 790','grove',1983,793],
+      vines:['310 32 630 630','pine-path',1983,793],
       house:['-8 52 775 775','town',1774,887],
       whale:['62 -450 1780 1780','whale',1881,836]
     };
