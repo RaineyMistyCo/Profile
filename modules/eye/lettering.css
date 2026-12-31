@@ -109,9 +109,9 @@
 .verses span { left:calc(55% - var(--bend)*42%) }
 
 .crossing {
-  left:50%; top:6%; translate:-50% 0; width:min(39em,58cqw);
+  --thought-bottom:.425; left:50%; top:5%; translate:-50% 0; width:min(51em,64cqw);
   font-size:clamp(15px,min(1.3cqw,2.55cqh),21px); line-height:1.65;
-  text-align:justify; text-align-last:center; white-space:normal; line-break:strict; letter-spacing:.055em;
+  text-align:center; white-space:normal; line-break:strict; letter-spacing:.055em;
   color:#412b1c; text-wrap:pretty
 }
 .crossing.moonlit { color:#fff3d6 }
@@ -123,7 +123,7 @@
 }
 .ride .stardust { mask-image:radial-gradient(ellipse 58cqw 54cqh at 50% 12%,transparent 56%,#000 96%) }
 .crossing:not([inert]) { pointer-events:auto }
-.thought-title,.thought-body,.undertow span { display:block }
+.thought-title,.thought-body,.thought-body>span,.undertow span { display:block }
 .thought-title { font-size:1.18em; letter-spacing:.23em; text-indent:.23em; margin-bottom:.42em }
 .undertow {
   top:calc(80% + var(--arch)*.33); left:calc(28% + var(--drift)*12%); color:#e0faff;
@@ -173,7 +173,7 @@
   .echo { left:39%; top:26%; padding:.45em }
   .echo button { font-size:18px }
   .echo .fold { font-size:13px; line-height:1.55 }
-  .crossing { top:4%; width:90cqw; line-height:1.52; letter-spacing:.035em; font-size:clamp(14px,min(3.85cqw,2.36cqh),19px) }
+  .crossing { --thought-bottom:.475; top:4%; width:92cqw; line-height:1.52; letter-spacing:.035em; font-size:clamp(14px,min(3.85cqw,2.36cqh),19px) }
   .ride { --recede:.51 }
   .undertow { left:calc(26% + var(--drift)*6%); letter-spacing:.045em; font-size:clamp(12px,3.5cqw,19px) }
   .ride .diver { right:10%; width:min(31cqw,25cqh) }
@@ -229,8 +229,8 @@
 .echo { padding:0 }
 
 @container stage (aspect-ratio >= 6/5) {
-  .ride .east { translate:calc(-14cqw * var(--reading-space,0)) 0 }
-  .ride .west { translate:calc(14cqw * var(--reading-space,0)) 0 }
+  .ride .east { translate:calc(-16cqw * var(--reading-space,0)) 0 }
+  .ride .west { translate:calc(16cqw * var(--reading-space,0)) 0 }
 }
 @container stage (aspect-ratio < 6/5) {
   .ride .east,.ride .west { translate:0 calc(36cqh * var(--reading-space,0)) }
@@ -265,7 +265,7 @@
 @container stage (height < 510px) and (aspect-ratio >= 6/5) {
   .forest .vines { height:36cqh }
   .ending { top:7% }
-  .crossing { top:3%; width:66cqw; font-size:14px; line-height:1.36; letter-spacing:.025em }
+  .crossing { --thought-bottom:.47; top:3%; width:66cqw; font-size:14px; line-height:1.36; letter-spacing:.025em }
   .ride { --recede:.59 }
   .ride .ranges { opacity:calc(.7 - .54 * var(--recession,0)) }
   .thought-title { margin-bottom:.22em }
@@ -351,8 +351,8 @@
   [data-page=sky] .lunar-copy,.under .lunar-copy { width:min(23.5em,43cqw) }
   [data-page=sea] .under { top:59% }
 }
-@container stage (width < 380px) and (height < 550px) {
-  .crossing { top:3%; font-size:13px; line-height:1.4; width:92cqw }
+@container stage (width < 380px) and (height < 610px) {
+  .crossing { --thought-bottom:.485; top:3%; font-size:clamp(13px,3.9cqw,14px); line-height:1.36; letter-spacing:.02em; width:92cqw }
 }
 @container stage (height < 345px) and (aspect-ratio >= 6/5) {
   .crossing { font-size:13px; width:70cqw; line-height:1.3 }

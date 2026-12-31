@@ -112,7 +112,18 @@ async function measure(browser,[width,height]){
     for(let j=0;j<count;j++){
       if(j)await press('.crossing');
       const key='road'+i+'-'+j;
-      const text=await scene.locator('.thought-body').textContent();
+      const text=await scene.locator('.thought-body').evaluate((body,i)=>{
+        const frame=body.closest('.ride').getBoundingClientRect();
+        if(!BridgeThoughts.themes[i].parts.includes(body.textContent))throw Error('Thought text changed');
+        for(const line of body.children){
+          const range=document.createRange();
+          range.selectNodeContents(line);
+          for(const r of range.getClientRects()){
+            if(Math.abs(r.left+r.right-frame.left-frame.right)>3)throw Error('Off-centre thought: '+line.textContent);
+          }
+        }
+        return body.textContent;
+      },i);
       if(seen.has(text))throw Error('Repeated thought: '+key);
       seen.add(text);
       await record(key,'.thought-body',text.length===210);

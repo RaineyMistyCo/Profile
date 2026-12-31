@@ -223,20 +223,76 @@ window.EyeLettering=(()=>{
     chapter.style.setProperty('--parallax',-d*21+'cqw');
     chapter.style.setProperty('--rise',Math.max(-1,(level-.84)*40)+'cqh');
   }
+  // 优先在句末落行。短屏行数有限，才允许两句合行或在词间断开。
+  const words=typeof Intl.Segmenter==='function'?new Intl.Segmenter('zh',{granularity:'word'}):null;
+  function typesetThought(frame,body,text){
+    const css=getComputedStyle(body);
+    const em=parseFloat(css.fontSize),spacing=parseFloat(css.letterSpacing)||0;
+    const width=body.clientWidth;
+    const bottom=frame.clientHeight*parseFloat(css.getPropertyValue('--thought-bottom'));
+    const rows=Math.floor((bottom-body.parentElement.offsetTop-body.offsetTop)/parseFloat(css.lineHeight));
+    if(!width||rows<1){body.textContent=text;return;}
+    const stops=[{at:0,x:0}];
+    const boundaries=new Set();
+    if(words)for(const part of words.segment(text))boundaries.add(part.index);
+    const punctuation='。！？；，、：';
+    let x=0,lastSentence=0;
+    for(let i=0;i<text.length;i++){
+      const ch=text[i],at=i+1;
+      x+=(/[0-9.]/.test(ch) ? .65 : 1)*em+spacing;
+      if(at!==text.length&&(punctuation.includes(text[at])||(!punctuation.includes(ch)&&!boundaries.has(at))))continue;
+      const penalty='。！？'.includes(ch)?0:'，；：'.includes(ch)?6:ch==='、'?10:30;
+      stops.push({at,x,penalty,lastSentence});
+      if(!penalty)lastSentence=at;
+    }
+    // 每种行数保留到各个停顿处的最低代价，避免只剩两三个字掉到下一行。
+    let previous=[{cost:0,lines:[]}],best;
+    for(let row=1;row<=rows;row++){
+      const next=[];
+      for(let i=1;i<stops.length;i++){
+        const end=stops[i];
+        for(let j=i-1;j>=0;j--){
+          const start=stops[j],size=end.x-start.x;
+          if(size>width)break;
+          if(!previous[j])continue;
+          const short=Math.max(0,Math.min(14,width/em*.55)-size/em);
+          // 若必须拼行，优先合并两句完整的短句。
+          const split=end.lastSentence>start.at&&(start.penalty||end.penalty);
+          const cost=previous[j].cost+end.penalty-4+5*(1-size/width)**2+short**2*.4+(split?12:0);
+          if(!next[i]||cost<next[i].cost)next[i]={cost,lines:[...previous[j].lines,text.slice(start.at,end.at)]};
+        }
+      }
+      const result=next[stops.length-1];
+      if(result&&(!best||result.cost<best.cost))best=result;
+      previous=next;
+      if(!next.length)break;
+    }
+    const lines=best?.lines||[text];
+    body.replaceChildren(...lines.map(line=>{
+      const span=document.createElement('span');
+      span.textContent=line;
+      return span;
+    }));
+  }
   function bridge(frame,reduce){
     const line=frame.querySelector('.crossing'),water=frame.querySelector('.undertow');
     const title=line.querySelector('.thought-title'),body=line.querySelector('.thought-body');
     const {themes,next}=BridgeThoughts;
     let active,offset=0,speed=.00003;
+    const observer=new ResizeObserver(()=>{
+      if(!frame.isConnected)return observer.disconnect();
+      if(active!=null)typesetThought(frame,body,body.textContent);
+    });
+    observer.observe(frame);
     function change(){
       const theme=cycle(themes,active);
       const text=next(theme);
       line.classList.toggle('moonlit',cycle([false,true,true,false],active));
       title.textContent=theme.title;
-      body.textContent=text;
+      typesetThought(frame,body,text);
       line.setAttribute('aria-label',theme.title+'，'+text+' 换一段思绪');
-      // 留给整段约每秒五字的时间，点击后按剩余路程重新计时。
-      speed=Math.max(.06,.26-Math.max(-.26,offset))/(3500+text.length*200);
+      // 留给整段约每秒六字的时间，点击后按剩余路程重新计时。
+      speed=Math.max(.06,.26-Math.max(-.26,offset))/(3000+text.length*165);
     }
     line.onclick=()=>{
       if(active==null||line.inert)return;
