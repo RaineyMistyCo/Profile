@@ -8,8 +8,10 @@ main > section[inert] * { animation-play-state:paused!important }
 .stardust g:nth-child(3n+1) { animation:glisten 3.2s ease-in-out infinite alternate }
 .stardust g:nth-child(2n) { animation:glisten 2.3s -.9s ease-in-out infinite alternate-reverse }
 @keyframes glisten { to {opacity:.12} }
-.chart { position:absolute; width:var(--eye); aspect-ratio:1; left:var(--center); top:50%; transform:translate(-50%,-50%); pointer-events:none }
-.memory { position:absolute; width:clamp(28px,5.2%,44px); aspect-ratio:1; pointer-events:auto; transform:translate(-50%,-50%); animation:settle .85s .28s both }
+.chart { position:absolute; z-index:1; width:var(--eye); aspect-ratio:1; left:var(--center); top:50%; transform:translate(-50%,-50%); pointer-events:none }
+.vacant { position:absolute; width:5px; height:5px; border:1px solid #9a673d80; translate:-50% -50%; rotate:45deg }
+.memory { position:absolute; width:clamp(28px,5.2%,44px); aspect-ratio:1; pointer-events:auto; transform:translate(-50%,-50%) }
+.memory.found svg { animation:settle .85s .28s backwards }
 .memory svg { transition:scale .25s }
 .memory:hover svg,.memory:focus-visible svg { scale:1.32 }
 @keyframes settle { from { opacity:0; scale:2.6 } }
@@ -172,12 +174,17 @@ main > section[inert] * { animation-play-state:paused!important }
 }
 
 /* 走过的风景在鲸背上重逢。 */
-.visitor { position:absolute; left:var(--pilot); top:var(--altitude); width:var(--wings); translate:-50% -50%; animation:constellation 1.9s ease both }
+.constellation { position:absolute; left:var(--pilot); top:var(--altitude); width:var(--wings); aspect-ratio:240/150; translate:-50% -50% }
+.constellation[aria-hidden] { pointer-events:none }
+.constellation [data-star] { transform-box:fill-box; transform-origin:center; transition:scale .35s }
+.constellation [data-star] path { animation:twinkle 3.2s alternate infinite }
+@keyframes twinkle { to { opacity:.54 } }
+.constellation [data-star]:nth-child(odd) path { animation-delay:-1.6s }
+.constellation [data-star=whale] path { animation:none }
+.constellation [data-star].lit { scale:1.6; filter:drop-shadow(0 0 4px #ffb334) }
+.constellation [data-star].lit path { animation:none; fill:#d56513 }
 .visitor svg { animation:bob 5s ease-in-out infinite alternate }
-.visitor:hover svg { filter:drop-shadow(0 0 7px #ffaa34) }
-.visitor svg>path { transform-box:fill-box; animation:glisten 1.5s alternate infinite }
-.visitor svg>path:nth-child(odd) { animation-delay:-1.2s }
-@keyframes constellation { from { opacity:0; scale:.2; translate:-70% -10% } }
+.visitor:is(:hover,:focus-visible) svg { filter:drop-shadow(0 0 7px #ffaa34) }
 .ark { background:linear-gradient(#fffdfa,#fff2d7 85%,#ffb474); touch-action:none; cursor:grab }
 .ark button {touch-action:none}
 .ark::before { content:""; position:absolute; inset:0; background:linear-gradient(#65567a,#ffc380 64%,#e7622a); opacity:calc(4*var(--night)*(1 - var(--night))) }

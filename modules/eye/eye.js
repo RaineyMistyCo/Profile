@@ -5,8 +5,26 @@
   const main = document.querySelector('main');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const stack = [];
-  const visited = new Set();
   const {terrain, horizon} = plan;
+  const starIds=new Set(plan.stars.map(([id])=>id));
+  const starKey='profile.eye.stars.v1';
+  function savedStars(){
+    try {
+      const ids=JSON.parse(localStorage.getItem(starKey));
+      if(Array.isArray(ids))return ids.filter(id=>starIds.has(id));
+    } catch { /* 本地文件或隐私模式可能不允许存储。 */ }
+    return [];
+  }
+  const visited=new Set(savedStars());
+  const complete=()=>visited.size===starIds.size;
+  function discover(id){
+    if(!starIds.has(id)||visited.has(id))return;
+    // 多个标签页的脚印合并，重复访问同一站只记一颗。
+    savedStars().forEach(star=>visited.add(star));
+    visited.add(id);
+    try { localStorage.setItem(starKey,JSON.stringify([...visited])); }
+    catch { /* 仍保留本次探索。 */ }
+  }
   function viewThrough(id,outside=false) {
     switch(id){
       case 'eye': return '<svg viewBox="591 95 800 800"><image width="1585" height="992" href="assets/atlas/eye.png" style="clip-path:circle(389px at 991px 494px)"/></svg>';
@@ -230,17 +248,23 @@
   }
   const scenes = {
     eye, land, house:()=>art.orbits()+'<div class="foothills">'+art.hills()+'</div><div class="facade">'+panes(true)+'</div>',
-    ...cycles.scenes, ark:()=>SkyWhale.scene(visited)
+    ...cycles.scenes, ark:SkyWhale.scene
   };
   function resize(){
     size = plan.fit(main.clientWidth,main.clientHeight);
     for(const [key,v] of Object.entries(size)) main.style.setProperty('--'+key,v+'px');
     main.querySelectorAll('.land').forEach(layStrata);
   }
-  function updateChart(){
+  function updateChart(initial=false){
     if(state().name!=='eye')return;
-    frame.querySelector('.chart').innerHTML=cycles.chart(visited);
-    if(visited.size>=3)frame.querySelector('.messenger').innerHTML=SkyWhale.invitation();
+    const chart=frame.querySelector('.chart');
+    const previous=new Set([...chart.querySelectorAll('.memory')].map(b=>b.dataset.go));
+    if(previous.size===visited.size)return;
+    const fresh=new Set(initial?[]:[...visited].filter(id=>!previous.has(id)));
+    chart.innerHTML=cycles.chart(visited,fresh);
+    if(visited.has('whale')){
+      SkyWhale.invitation(frame,visited,complete(),fresh,reduce.matches);
+    }
   }
   // 坐标以相邻地标的间距为单位。地标走完四段，远山恰好走完一对镜像。
   function translate(data){
@@ -351,6 +375,7 @@
   }
   // Closing a loop returns to the original frame. No scene occurs twice on the trail.
   function go(name,trigger,index){
+    if(name==='ark'&&!complete())return;
     drag=null;
     const key=name==='strata'?'land':name;
     const at=stack.findIndex(entry=>entry.data.name===key);
@@ -386,15 +411,17 @@
     frame.setAttribute('aria-label',cycles.names[name]||'观察之眼');
     main.append(frame);
     stack.push({frame,data,trigger});
-    if(name!=='eye'&&name!=='ark')visited.add(name);
+    discover(name);
     if(name==='land'){
       layStrata(frame);
       translate(data);
     }
     if(name==='sun') solar(frame.querySelector('.sun'));
     cycles.mount(frame,name,go,reduce);
-    updateChart();
-    if(!below)return dawn(frame);
+    if(!below){
+      updateChart(true);
+      return dawn(frame);
+    }
     frame.focus({preventScroll:true});
     const [x,y]=plan.entrance[name];
     const start={transform:`translate(${x*100}%,${y*100}%)`};

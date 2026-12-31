@@ -422,13 +422,15 @@ window.Cycles = (() => {
       }
     };
   }
-  // A returned star remembers a place, not the number of clicks.
-  function chart(visited){
-    const points=plan.stars.filter(([id])=>visited.has(id));
-    return points.map(([id,label,a])=>{
+  // 第一颗星出现后，余下的星位只在刻度外留一道浅刻痕。
+  function chart(visited,fresh){
+    if(!visited.size)return '';
+    return plan.stars.map(([id,label,a])=>{
       const x=50+52.5*Math.sin(a*Math.PI/180), y=50-52.5*Math.cos(a*Math.PI/180);
-      return door(id,'memory',svg('-14 -14 28 28',dot(0,0,10,'#fff9eb','#a67239')+star(0,0,9,'#ae5624')),
-        `left:${x}%;top:${y}%`,label);
+      const style=`left:${x}%;top:${y}%`;
+      if(!visited.has(id))return `<i class="vacant" aria-hidden="true" style="${style}"></i>`;
+      return door(id,fresh.has(id)?'memory found':'memory',
+        svg('-14 -14 28 28',dot(0,0,10,'#fff9eb','#a67239')+star(0,0,9,'#ae5624')),style,label);
     }).join('');
   }
   return {

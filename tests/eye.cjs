@@ -56,6 +56,7 @@ async function explore(browser, mobile) {
     await page.mouse.up();
   };
   const arrival=scene.locator('.journey');
+  assert.equal(await scene.locator('.memory,.vacant,.constellation').count(),0);
   if(!mobile){
     await page.waitForFunction(()=>document.querySelector('.journey').hasAttribute('transform'));
     const start=await arrival.getAttribute('transform');
@@ -116,6 +117,22 @@ async function explore(browser, mobile) {
   assert(resting.concat(riding).every(p=>p.gap<.1),'shoe lost contact with pedal');
   assert(riding.every((p,i)=>p.angle!==resting[i].angle),'pedals stopped');
   await visit('.cyclist','overview');
+  assert.equal(await scene.locator('.memory').count(),6);
+  assert.equal(await scene.locator('.constellation [data-star]').count(),6);
+  assert.equal(await scene.locator('[data-go=ark],.silhouette').count(),0);
+  if(!mobile){
+    await scene.locator('.memory[data-go=moon]').hover();
+    assert.equal(await scene.locator('.constellation [data-star=moon].lit').count(),1);
+    await page.mouse.move(30,220);
+    assert.equal(await scene.locator('.constellation .lit').count(),0);
+  }
+  await visit('.eye [data-go=land]','land');
+  await page.keyboard.press('ArrowLeft');
+  await scene.locator('.tower').click();
+  await wait();
+  await visit('[data-window=eye]','overview');
+  assert.equal(await scene.locator('.memory').count(),8);
+  assert.equal(await scene.locator('.visitor .silhouette').count(),1);
   await visit('.visitor','ark');
   assert.equal(await scene.locator('.peak image').count(),1,'duplicate sun behind whale');
   const sky=await scene.boundingBox();
@@ -210,12 +227,46 @@ async function explore(browser, mobile) {
   await visit('.eye [data-go="strata"]','land');
   await visit('.coast:not([inert]) .winding','clock');
   await visit('.hub','overview');
+  await visit('.visitor','ark');
+  await visit('.ark-eye','overview');
+  await page.reload();
+  assert.equal(await scene.locator('.visitor').count(),1);
+  assert.equal(await scene.locator('.memory').count(),8);
+  assert.equal(await scene.locator('.found').count(),0,'replayed discoveries');
   assert.deepEqual(errors,[]);
+  await page.close();
+}
+// Seeing the land or whale in a miniature does not collect its star.
+async function oceanLast(browser){
+  const page=await browser.newPage({reducedMotion:'reduce'});
+  page.setDefaultTimeout(4500);
+  await page.route('https://**/*',route=>route.abort());
+  await page.goto(url);
+  const home=page.locator('.overview:not([inert])');
+  const visit=selector=>page.locator('main > section:not([inert]) '+selector).click();
+  await visit('.eye [data-go=strata]');
+  await visit('.coast:not([inert]) .winding');
+  await visit('.hub');
+  for(const [id,count] of [['sun',3],['sun',3],['moon',4],['ride',5],['vines',6],['house',7]]){
+    await visit('.memory[data-go=clock]');
+    await visit('.planet[data-go='+id+']');
+    await page.keyboard.press('Escape');
+    await visit('.hub');
+    assert.equal(await home.locator('.memory').count(),count);
+    assert.equal(await home.locator('.constellation').count(),0);
+  }
+  await page.reload();
+  assert.equal(await home.locator('.memory').count(),7);
+  assert.equal(await home.locator('.messenger > *').count(),0);
+  await visit('.eye [data-go=whale]');
+  await visit('.whale');
+  assert.equal(await home.locator('.visitor [data-star]').count(),8);
   await page.close();
 }
 (async()=>{
   const browser=await chromium.launch({channel:'msedge'});
   try{
+    await oceanLast(browser);
     await explore(browser,false);
     await explore(browser,true);
     console.log('Eye: desktop motion and touch loops passed');
