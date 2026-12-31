@@ -366,16 +366,29 @@ window.Cycles = (() => {
     tick(0);
   }
   function flight(frame){
-    let height=.5;
-    function rise(value){
-      height=clamp(value,0,1);
-      frame.style.setProperty('--height',height);
+    const sun=frame.querySelector('.sunset'), moon=frame.querySelector('.moonrise');
+    let time;
+    function setArc(disc,t){
+      const descent=clamp(t/.57,0,1)**2;
+      disc.style.setProperty('--descent',descent);
+      if(descent>=.86 && document.activeElement===disc)frame.focus({preventScroll:true});
+      disc.inert=descent>=.86;
     }
-    track(frame,()=>({level:height}),p=>rise(p.level-p.dy/frame.clientHeight*1.5),()=>{});
+    function setTime(value){
+      time=clamp(value,0,1);
+      // 下拉入夜。日落和月升在两边山后交接，沉下去的天体不再挡住拖动和键盘。
+      const dusk=clamp((time-.26)/.51,0,1);
+      frame.style.setProperty('--time',time);
+      frame.style.setProperty('--night',dusk*dusk*(3-2*dusk));
+      setArc(sun,time);
+      setArc(moon,1-time);
+    }
+    setTime(.21);
+    track(frame,()=>({start:time}),p=>setTime(p.start+p.dy/frame.clientHeight*1.65),()=>{});
     frame.onkeydown=e=>{
       if(e.key==='ArrowUp'||e.key==='ArrowDown'){
         e.preventDefault();
-        rise(height+(e.key==='ArrowUp'?.1:-.1));
+        setTime(time+(e.key==='ArrowDown'?.1:-.1));
       }
     };
   }

@@ -118,6 +118,24 @@ async function explore(browser, mobile) {
   await visit('.cyclist','overview');
   await visit('.visitor','ark');
   assert.equal(await scene.locator('.peak image').count(),1,'duplicate sun behind whale');
+  const sky=await scene.boundingBox();
+  const checkSky=async (up,down)=>{
+    const high=await scene.locator(up).boundingBox();
+    const low=await scene.locator(down).boundingBox();
+    assert(high.y<sky.y+.1*sky.height && low.y>=sky.y+sky.height,'sun and moon did not exchange places');
+    assert.equal(await scene.locator(down).evaluate(el=>el.inert),true);
+    assert.equal(await scene.locator(up).evaluate(el=>el.inert),false);
+  };
+  await drag(sky.width*.42,sky.y+sky.height*.2,0,sky.height*.59);
+  await checkSky('.moonrise','.sunset');
+  await visit('.moonrise','night');
+  await page.keyboard.press('Escape');
+  await wait();
+  await drag(sky.width*.42,sky.y+sky.height*.84,0,-sky.height*.69);
+  await checkSky('.sunset','.moonrise');
+  await visit('.sunset','day');
+  await page.keyboard.press('Escape');
+  await wait();
   await visit('.hamlet','house');
   if(!mobile){
     await page.keyboard.press('Tab');
@@ -133,6 +151,7 @@ async function explore(browser, mobile) {
   const [width,height]=[page.viewportSize().width,page.viewportSize().height];
   // Start in the desert, pause halfway to the city, then complete a circuit.
   await scene.locator('.cutaway[style]').first().waitFor({state:'attached'});
+  assert.equal(await scene.locator('canvas.bedrock').count(),1);
   assert.equal(await scene.locator('.ridge > .dunes').evaluate(el=>getComputedStyle(el).clipPath),'none');
   const pitch=(await scene.locator('.terrain').boundingBox()).width;
   const xOf=async selector=>(await scene.locator(selector).boundingBox()).x;
@@ -148,6 +167,8 @@ async function explore(browser, mobile) {
   }
   for(let i=1;i<=10;i++){
     await drag(width*.75,height*.56,-pitch/2,0,95);
+    const rock=await scene.locator('.bedrock').boundingBox();
+    assert(rock.x<0 && rock.x+rock.width>width,'uncovered edge of rock layer');
     if(i===1){
       await page.waitForTimeout(320);
       assert(Math.abs(await xOf('.dune-sun')-sun+pitch/2)<2,'free pan snapped to a landmark');

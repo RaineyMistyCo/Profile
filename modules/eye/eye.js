@@ -123,48 +123,60 @@
     });
     return art.masonry()+'<div class="panes">'+windows.join('')+'</div>';
   }
-  // 两幅岩层首尾相接。保留铜轮前红岩的真实轮廓，和画稿用同一个投影。
+  // 整条岩床跟随地表平移。视口宽度不到两个地标，左右各留一个地标供卷轴回绕。
   const strata=new Image();
   strata.src='assets/etchings/strata.webp';
   function layStrata(section){
     if(!strata.naturalWidth||!section.isConnected)return;
-    const span=Math.round(clamp(size.pitch*2/(main.clientHeight*.8*1.8),.45,1)*50)/50;
-    if(section.dataset.span===String(span))return;
-    section.dataset.span=span;
+    const aspect=2*size.pitch/(main.clientHeight*.8);
+    // 每隔画高的 1/16，记录原稿在折返点附近横走十个像素的岩纹落差。
+    const [first,last,leftSlope,rightSlope]=aspect<1.4 ?
+      [523,1383,[7,4,2,3,1,0,0,3,5,4,3,4,4,5,4,3,4],[4,3,2,-2,-1,0,1,2,-2,1,5,6,7,7,7,4,3]] :
+      aspect<2 ?
+      [275,1551,[7,6,4,2,4,4,7,8,8,3,3,7,5,4,5,4,7],[5,5,5,4,6,8,8,6,5,4,2,0,2,4,3,8,7]] :
+      [11,1735,[5,5,4,2,3,5,6,9,7,8,7,9,7,8,5,6,4],[1,1,2,1,3,1,2,3,3,3,2,1,-2,2,2,2,3]];
+    const canvas=section.querySelector('.bedrock');
+    const width=last-first, height=Math.round(.84*strata.height);
+    if(canvas.width===3*width)return;
+    canvas.width=3*width;
+    canvas.height=height;
+    const ctx=canvas.getContext('2d',{alpha:false});
+    const span=width/strata.width;
     // 从原稿横向 39% 处开始，每隔 1% 取一个红岩上沿的高度。
     const ridge=[72,70.6,69,67.7,66.7,65.7,64.8,64,63.2,62.6,62,61.8,61.6,
       61.8,62,62.4,62.6,62.6,62.6,62.4,62,61.6,61,60.2,59.2,58.2,56.8,55.4,
       54,52.6,51.4,50.4,49.8,49.2,49,48.8,49,49.2,49.6,50,50.2,50.4,50.4,50.2];
-    // 只在折返点附近弯折，绝大部分画幅按原速取样。
-    // 沿岩脉斜率校正两端的高度，保持长波穿过接缝的方向。
-    const turn=t=>t*Math.max(0,1-t/.045)**2;
-    const bend=x=>Math.max(0,1-x/.10)**3/30;
-    section.querySelectorAll('.outcrop').forEach((tile,i)=>{
-      const canvas=tile.querySelector('canvas');
-      const ctx=canvas.getContext('2d');
-      const width=canvas.width=1920, height=canvas.height=880;
-      const project=t=>{
-        const phase=Math.PI*(i+t);
-        const x=i?1-t:t;
-        const u=x-turn(x)+turn(1-x);
-        const tilt=bend(u)-(.3+.65*(1-span))*bend(1-u);
-        const wave=.041*Math.sin(4*phase)+.023*Math.sin(3*phase);
-        return {source:.63+(span-.005)*(u-.63), depth:.08+span*tilt+span*span*wave};
-      };
-      for(let col=0;col<width;col++){
-        const {source,depth}=project((col+.5)/width);
-        ctx.drawImage(strata,source*(strata.width-1),depth*strata.height,1,.84*strata.height,col,0,1,height);
+    // 横向一列对一列。只沿纵向抵消端点的坡度，长波不在接缝处换向。
+    const depth=phase=>.08+span*span*(.041*Math.sin(4*phase)+.023*Math.sin(3*phase));
+    for(let col=0;col<canvas.width;col++){
+      const offset=Math.abs(col-width);
+      const x=offset>width ? 2*width-offset : offset;
+      const y=depth(Math.PI*(col/width-1))*strata.height;
+      const distance=Math.min(x,width-x);
+      if(distance>=60){
+        ctx.drawImage(strata,first+x,y,1,height,col,0,1,height);
+        continue;
       }
+      const slopes=x<60 ? leftSlope : rightSlope;
+      const bend=(x<60 ? 2 : -2)*(1-distance/60)**3;
+      for(let j=0;j<16;j++){
+        const start=Math.round(height*j/16), h=Math.round(height*(j+1)/16)-start;
+        const shift=bend*slopes[j];
+        ctx.drawImage(strata,first+x,y+start+shift,1,h+bend*slopes[j+1]-shift,col,start,1,h);
+      }
+    }
+    section.querySelectorAll('.cutaway').forEach((front,i)=>{
       const lip=t=>{
-        const {source,depth}=project(t);
+        const u=i?1-t:t;
+        const source=(first+width*u)/strata.width;
         const k=clamp(source*100-39,0,ridge.length-1);
         const y=ridge[Math.floor(k)]*(1-k%1)+ridge[Math.ceil(k)]*(k%1);
-        return (y-100*depth)/.84;
+        return (y-100*depth(Math.PI*(i+t)))/.84;
       };
       const points=Array.from({length:101},(_,j)=>j+'% '+lip(j/100).toFixed(2)+'%');
-      const front=tile.querySelector('.cutaway');
       front.style.clipPath='polygon(0 0,100% 0,'+points.reverse().join(',')+')';
-      const x=i ? .37 : .63;
+      const shaft=(.63*strata.width-first)/width;
+      const x=i ? 1-shaft : shaft;
       front.style.setProperty('--shaft-x',100*x+'%');
       front.style.setProperty('--lip',lip(x)+'%');
     });
@@ -203,9 +215,9 @@
         '<button class="dune-sun" data-go="sun" aria-label="转动太阳">'+art.sky(false)+'</button>',
       art.skyline()+'<button class="tower" data-go="house" aria-label="打开楼房">'+panes(false)+'</button>'
     ];
-    const ground=`<div class="outcrop"><canvas aria-hidden="true"></canvas><div class="cutaway">
+    const ground=`<div class="cutaway">
       <button class="winding" data-go="clock" aria-label="地下齿轮">${art.gear()}</button>
-    </div></div>`;
+    </div>`;
     const belt=scenes.map((scene,i)=>`<div class="coast">
       <div class="ridge">${scene}</div>
       <div class="bluffs">${art.rocks(i===1||i===2)}</div>
@@ -213,7 +225,7 @@
     </div>`).join('');
     return art.orbits()+`<div class="strip">
       <div class="hinterland">${art.hills().repeat(5)}</div>
-      <div class="terrain">${belt}</div>
+      <div class="terrain">${belt}<canvas class="bedrock" aria-hidden="true"></canvas></div>
     </div>`;
   }
   const scenes = {
@@ -240,7 +252,7 @@
     const phase=position-n*Math.round(position/n);
     track.style.transform=`translateX(${-phase*100}%)`;
     strip.querySelector('.hinterland').style.transform=`translateX(${-phase*2/n*100}%)`;
-    for(const [i,tile] of [...track.children].entries()){
+    for(const [i,tile] of track.querySelectorAll('.coast').entries()){
       const slot=i+n*Math.round((phase-i)/n);
       tile.style.left=100*(slot-.5)+'%';
       tile.inert=Math.abs(slot-phase)>1.4;

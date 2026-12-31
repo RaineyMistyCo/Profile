@@ -17,11 +17,12 @@ window.SkyWhale = (() => {
     const art=EyePlates;
     const mountain=visited.has('land')?art.volcano():art.dunes(false);
     return `<div class="vault">${many(138,i=>`<i style="left:${i*173%101}%;top:${i*113%97}%;--s:${i%6?2:4}px;animation-delay:-${i*.7}s"></i>`)}</div>
-      <div class="cloudbank">${art.hills()}</div>
-      <button class="skycoin" data-go="sun" aria-label="日轮">${art.sky(false)}</button>
+      <button class="skycoin sunset" data-go="sun" aria-label="日轮">${art.sky(false)}</button>
+      <button class="skycoin moonrise" data-go="moon" aria-label="月亮">${art.sky(true)}</button>
+      <div class="cloudbank">${art.hills()}${art.hills()}</div>
       <div class="island">
         <button data-view="${visited.has('land')?0:2}" aria-label="山河" class="peak">${mountain}</button>
-        <button class="hamlet" data-go="house" aria-label="灯火">${art.skyline()}</button>
+        <button class="hamlet" data-go="house" aria-label="灯火">${art.skyline(true)}</button>
         <button data-go="vines" class="wood" aria-label="萤林">${art.woods()}</button>
         <div class="ark-body">${art.whale(true)}</div>
         <button data-go="eye" class="ark-eye" aria-label="重回圆中"><img src="assets/atlas/eye.png" alt="" draggable="false"></button>

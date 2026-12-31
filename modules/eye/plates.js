@@ -11,16 +11,19 @@ window.EyePlates = (() => {
     svg(`0 ${baseline-887} 1774 887`,image(name,1774,887),'xMidYMax meet',name);
   function volcano(active=false){
     if(!active)return ridge('volcano',846);
-    // 烟和山体在火口内重叠，山脚始终钉在原稿的地平线上。
-    const layer=(y,h)=>`<svg y="${y}" width="1774" height="${h}" overflow="hidden">
-      ${image('volcano',1774,887,0,-y)}</svg>`;
+    // 烟柱的外轮廓留在原画里，细烟丝从火口沿卷曲的气流向右上方散去。
+    const wisps=`<g class="wisps" transform="scale(2)" fill="none" stroke-linecap="round">
+      <path pathLength="1000" d="M444 178C444 160 428 160 452 148S421 119 464 118S506 145 511 103S540 85 558 94S596 96 592 72S604 49 626 63S660 67 666 49S684 30 706 38S735 58 761 34"/>
+      <path pathLength="1000" d="M440 177C444 161 427 158 451 143S440 130 451 124C463 116 468 96 486 112S517 115 505 95S520 63 548 79S578 84 585 61S610 48 623 54S650 71 660 53"/>
+      <path pathLength="1000" d="M448 178C445 154 468 162 468 144S485 141 501 136S507 91 531 93S554 114 576 105S592 90 601 74S621 74 638 76S660 67 665 57"/>
+    </g>`;
     const streams=[
       'M876 364C844 440 777 477 734 551S639 656 552 684Q478 725 328 791',
       'M890 364C858 439 902 463 835 537S821 567 755 660',
       'M907 364C932 459 955 487 988 531S996 591 1058 645',
       'M921 360Q972 441 1004 467C1088 526 1049 548 1144 614Q1214 678 1334 707'
     ];
-    return svg('0 -41 1774 887',`<g class="plume">${layer(0,348)}</g>${layer(343,544)}
+    return svg('0 -41 1774 887',`${image('volcano',1774,887)}${wisps}
       <path class="vent" fill="#ffea84" d="M840 357Q881 349 932 357Q902 371 840 357"/>
       <g class="lava" fill="none" stroke="#ffed8e" stroke-linecap="round">
         ${streams.map((d,i)=>`<path pathLength="1" stroke-width="${[6,3,4,3][i]}" d="${d}"/>`).join('')}
@@ -32,7 +35,14 @@ window.EyePlates = (() => {
   const woods = ()=>svg('0 -282 1983 991.5',image('pine-path',1983,793),'xMidYMax meet','woods');
   const rocks = dry=>dry ? svg('0 274 2172 222',image('scree',2172,724),'none') :
     svg('0 372 2172 240',image('basalt',2172,724),'none');
-  const skyline = ()=>ridge('town',873);
+  function skyline(lit=false){
+    if(!lit)return ridge('town',873);
+    const windows=[[208,580],[373,568],[424,568],[582,657],[620,657],[696,584],[784,582],
+      [887,675],[1247,620],[1345,689],[1369,530],[1549,533],[1660,413]];
+    return svg('0 -14 1774 887',image('town',1774,887)+
+      `<g class="lamps" fill="#ffe389">${windows.map(([x,y])=>
+        `<rect x="${x-6}" y="${y-11}" width="12" height="22" rx="5"/>`).join('')}</g>`,'xMidYMax meet','town');
+  }
   const dunes = (withSun=true)=>svg('0 0 1000 500',
     (withSun?image('sun',160,160,592,140):'')+image('caravan',1000,385,0,218),'xMidYMax meet','dunes');
   const hills = ()=>svg('0 256 2172 268',image('horizon',2172,724),'none','hills');
@@ -162,22 +172,24 @@ window.EyePlates = (() => {
       <path fill="#975337" d="M-138 290h276l-12 7h-252Z"/>
       <path stroke-width="6" stroke-dasharray="2 5" d="M-115 10V277 M117 10V277"/>
       </g>`;
-    // 瓦沟顺着四坡屋顶排布，背光的斜面压一层交叉排线。
-    const roof=`<path fill="#da6025" d="M-37 -11L151 -105H849L1037 -11Z"/>
-      <path fill="#a53c20" d="M151 -105L-37 -11H242Z"/>
-      <path fill="#f78832" d="M849 -105L754 -11H1037Z"/>
-      ${many(6,i=>{
-        const y=-105+i*15.6, x=151-i*31;
-        return `<path stroke="#76240e" stroke-width="2.4" d="M${x} ${y}H${1000-x}"/>
-          <path stroke="#ffac50" stroke-width="2" d="M${x} ${y+3}H${1000-x}"/>`;
-      })}
-      <path stroke="#732811" stroke-width="2.6" stroke-dasharray="10 3" d="${many(72,i=>
-        `M${152+i*9.8} -104l${i*5.1-183} 92`)}"/>
-      <path stroke="#552419" stroke-width="10" d="M152 -104L243 -11 M849 -104L754 -11 M143 -105H857"/>
-      <path stroke="#ff9e49" stroke-width="5" d="M152 -106L243 -13 M849 -106L754 -13 M143 -106H857"/>
-      <path fill="#e6995d" d="M728 -86v-58l11 -7h33v66l-11 5h-33Z M723 -140h44v8h-44Z"/>
-      <path fill="#874025" d="M761 -80v-60l11 -11v65Z"/>
-      <path fill="#be4b24" d="M721 -141l24 -16l29 9l-10 8Z"/>`;
+    // 正立面只能看见朝前的一坡。屋脊、瓦垄和檐口共用左右端点。
+    const roof=`<defs><pattern id="${stucco}-tiles" patternUnits="userSpaceOnUse" x="-20" y="-102" width="80" height="15">
+      ${many(5,i=>`<g transform="translate(${16*i} 0)">
+        <path fill="${['#db602b','#e57535','#cf5220','#ec7832','#dc5c24'][i]}" stroke="none" d="M0 0H16V15H0Z"/>
+        <path stroke="#84331b" stroke-width="2" d="M15 0V15 M0 13Q8 9 16 13"/>
+        <path stroke="#ffb454" d="M4 0V10"/>
+        <path stroke="#ab411e" stroke-width="1" d="M11 0V10"/>
+      </g>`)}
+    </pattern></defs>
+    <path fill="#872e17" d="M-20 -102H1020V-11H-20Z"/>
+    <path fill="url(#${stucco}-tiles)" d="M-20 -102H1020V-11H-20Z"/>
+    <path fill="#ae401e" d="M-23 -110H1023V-101H-23Z M-23 -18H1023V-11H-23Z"/>
+    <path stroke="#ffac56" stroke-width="3" d="M-21 -107H1021 M-21 -16H1021"/>
+    <path stroke="#71301e" stroke-dasharray="2 24" stroke-width="6" d="M-20 -105H1020"/>
+    <path fill="url(#${stucco})" d="M728 -78V-145H772V-78Z"/>
+    <path fill="#a05232" d="M761 -78V-145H772V-78Z M728 -142H772V-134H728Z"/>
+    <path fill="#ce5323" d="M720 -153H780V-142H720Z M724 -84H776V-77H724Z"/>
+    <path stroke="#ffbd71" d="M722 -150H778 M726 -81H774"/>`;
     return svg('0 0 1000 1000',plaster+`<g stroke="#4a281d" stroke-width="2" fill="none" stroke-linejoin="round">
       <path fill="url(#${stucco})" d="M0 0h1000v1000H0Z"/>
       ${roof}
