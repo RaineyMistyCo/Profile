@@ -109,12 +109,25 @@
 .verses span { left:calc(55% - var(--bend)*42%) }
 
 .crossing {
-  top:16%; cursor:text; font-size:clamp(15px,1.28cqw,21px);
-  color:color-mix(in srgb,#fff1ce,#412b1c clamp(0%,(var(--daylight) - .42)*600%,100%))
+  left:50%; top:6%; translate:-50% 0; width:min(39em,58cqw);
+  font-size:clamp(15px,min(1.3cqw,2.55cqh),21px); line-height:1.65;
+  text-align:justify; text-align-last:center; white-space:normal; line-break:strict; letter-spacing:.055em;
+  color:#412b1c; text-wrap:pretty
 }
+.crossing.moonlit { color:#fff3d6 }
+.ride .dusk { opacity:clamp(0,1.25 - var(--daylight)*1.65,1) }
+.ride { --recede:.36 }
+.ride .views .ridge {
+  transform-origin:50% 100%;
+  transform:translateX(-50%) scale(calc(1 - var(--recession,0)*var(--recede)))
+}
+.ride .stardust { mask-image:radial-gradient(ellipse 58cqw 54cqh at 50% 12%,transparent 56%,#000 96%) }
+.crossing:not([inert]) { pointer-events:auto }
+.thought-title,.thought-body,.undertow span { display:block }
+.thought-title { font-size:1.18em; letter-spacing:.23em; text-indent:.23em; margin-bottom:.42em }
 .undertow {
-  top:calc(80% + var(--arch)*.33); left:calc(29% + var(--drift)*20%); color:#e0faff; font-size:min(3.4cqh,4.7cqw,32px);
-  letter-spacing:.35em; text-shadow:0 1px 6px #00395c,0 0 14px #95ebffa6
+  top:calc(80% + var(--arch)*.33); left:calc(28% + var(--drift)*12%); color:#e0faff;
+  font-size:clamp(13px,min(2.6cqh,1.6cqw),24px); line-height:1.65; letter-spacing:.14em; text-shadow:0 1px 6px #00395c
 }
 .undertow i,.lunar-heading i { display:inline-block; font-style:normal }
 .undertow i { animation:water-ink 3.8s calc(var(--i)*-.41s) infinite ease-in-out }
@@ -160,8 +173,9 @@
   .echo { left:39%; top:26%; padding:.45em }
   .echo button { font-size:18px }
   .echo .fold { font-size:13px; line-height:1.55 }
-  .crossing { top:15%; font-size:clamp(14px,3.7cqw,20px) }
-  .undertow { left:calc(26% + var(--drift)*9%); letter-spacing:.12em; font-size:clamp(13px,3.85cqw,21px) }
+  .crossing { top:4%; width:90cqw; line-height:1.52; letter-spacing:.035em; font-size:clamp(14px,min(3.85cqw,2.36cqh),19px) }
+  .ride { --recede:.51 }
+  .undertow { left:calc(26% + var(--drift)*6%); letter-spacing:.045em; font-size:clamp(12px,3.5cqw,19px) }
   .ride .diver { right:10%; width:min(31cqw,25cqh) }
   .house .windows-title,.house .windows-title[data-view] { left:50%; top:calc(var(--above)*.29); text-align:center }
   .house .windows-title[data-view]:not([data-view=""]) { top:calc(var(--above)*.24) }
@@ -201,7 +215,7 @@
   }
 }
 /* 正文在各自的留白内换行，不截断，不用缩放来容纳超长稿。 */
-.chapter .fold,.echo .fold,.interval,.crossing,.windows-title span,.lunar-copy {
+.chapter .fold,.echo .fold,.interval,.windows-title span,.lunar-copy {
   white-space:normal; letter-spacing:.06em; text-align:justify; text-align-last:center;
   line-height:1.72; margin-inline:auto; line-break:strict
 }
@@ -213,15 +227,16 @@
 }
 .echo .fold { width:min(17.4em,94cqw - var(--whale)); font-size:clamp(14px,1.14cqw,19px) }
 .echo { padding:0 }
-.crossing { width:min(17.4em,82cqw); line-height:1.65; touch-action:none }
+
 @container stage (aspect-ratio >= 6/5) {
-  .ride .east { translate:calc(-11cqw * var(--reading-space,0)) 0 }
-  .ride .west { translate:calc(11cqw * var(--reading-space,0)) 0 }
+  .ride .east { translate:calc(-14cqw * var(--reading-space,0)) 0 }
+  .ride .west { translate:calc(14cqw * var(--reading-space,0)) 0 }
 }
 @container stage (aspect-ratio < 6/5) {
-  .ride .east,.ride .west { translate:0 calc(17cqh * var(--reading-space,0)) }
+  .ride .east,.ride .west { translate:0 calc(36cqh * var(--reading-space,0)) }
+  .ride .ranges { opacity:calc(.7 - .58 * var(--recession,0)) }
 }
-.ride .firmament { mask-image:radial-gradient(ellipse 17em 8em at 50% 20%,transparent 54%,#000 95%) }
+.ride .firmament { mask-image:radial-gradient(ellipse 62cqw 56cqh at 50% 18%,transparent 72%,#000 95%) }
 .windows-title span { width:min(27em,var(--split)*.83); font-size:clamp(16px,1.36cqw,21px); line-height:1.95; letter-spacing:.1em; margin-top:.6em }
 .windows-title:where([data-view]:not([data-view=""])) span { width:min(18em,var(--split)*.75) }
 
@@ -250,7 +265,10 @@
 @container stage (height < 510px) and (aspect-ratio >= 6/5) {
   .forest .vines { height:36cqh }
   .ending { top:7% }
-  .crossing { top:15%; font-size:14px; line-height:1.4 }
+  .crossing { top:3%; width:66cqw; font-size:14px; line-height:1.36; letter-spacing:.025em }
+  .ride { --recede:.59 }
+  .ride .ranges { opacity:calc(.7 - .54 * var(--recession,0)) }
+  .thought-title { margin-bottom:.22em }
   .chapter { top:6% }
   .chapter .fold { width:26em; line-height:1.45 }
   .chapter button { font-size:18px }
@@ -332,4 +350,10 @@
   [data-page=sky] .lunar-block { top:28% }
   [data-page=sky] .lunar-copy,.under .lunar-copy { width:min(23.5em,43cqw) }
   [data-page=sea] .under { top:59% }
+}
+@container stage (width < 380px) and (height < 550px) {
+  .crossing { top:3%; font-size:13px; line-height:1.4; width:92cqw }
+}
+@container stage (height < 345px) and (aspect-ratio >= 6/5) {
+  .crossing { font-size:13px; width:70cqw; line-height:1.3 }
 }

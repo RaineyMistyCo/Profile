@@ -18,7 +18,6 @@ function stressCopy(copy){
   copy.dial=copy.dial.map(()=>[fill(6),fill(14)]);
   copy.sun.fill(fill(12));
   copy.lunar.sky[1]=fill(180);copy.lunar.sea[1]=fill(150);copy.whale[1]=fill(300);
-  copy.bridge.fill(fill(250));copy.water.fill(fill(80));
   copy.captions=[300,150,180,100,150,150,180].map(fill);
   copy.ending.fill(fill(75));
 }
@@ -108,7 +107,18 @@ async function measure(browser,[width,height]){
     await rideTo(i);
     await record('water'+i,'.undertow',i===0);
     await rideTo(i+.5);
-    await record('road'+i,'.crossing',i===0);
+    const count=await page.evaluate(i=>BridgeThoughts.themes[i].parts.length,i);
+    const seen=new Set();
+    for(let j=0;j<count;j++){
+      if(j)await press('.crossing');
+      const key='road'+i+'-'+j;
+      const text=await scene.locator('.thought-body').textContent();
+      if(seen.has(text))throw Error('Repeated thought: '+key);
+      seen.add(text);
+      await record(key,'.thought-body',text.length===210);
+      const margin=await scene.evaluate(f=>f.querySelector('.cyclist').getBoundingClientRect().top-f.querySelector('.crossing').getBoundingClientRect().bottom);
+      if(margin<0)throw Error(width+' thought below rider: '+key+' '+margin);
+    }
   }
   await press('.cyclist');
   await press('.memory[data-go=house]');await record('hall','.windows-title span');

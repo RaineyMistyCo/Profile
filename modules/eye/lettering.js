@@ -28,8 +28,6 @@ window.EyeLettering=(()=>{
       pair:['上题占位','下题占位']
     },
     whale:['标题占位',passage.slice(0,5).join('')],
-    bridge:series(4,n=>'这是第'+n+'段正文，留出阅读的时间。'+passage[0]+passage[1]),
-    water:series(4,n=>'这里是第'+n+'行占位文字'),
     house:['标题占位',...headings.slice(0,6)],
     captions:[passage.join('')+'这里再留一行，检查段落的收尾。',...series(6,(n,i)=>passage[i]+passage[(i+1)%6])],
     ending:['占位','样稿']
@@ -67,7 +65,7 @@ window.EyeLettering=(()=>{
       </div>`;
     }).join(''),
     whale:fold('echo',copy.whale),
-    ride:`<p class="inscription crossing"></p><p class="inscription undertow">${letters(copy.water[0])}</p>`,
+    ride:`<button type="button" class="inscription crossing" aria-label="换一段思绪"><span class="thought-title"></span><span class="thought-body" aria-live="polite"></span></button><p class="inscription undertow"></p>`,
     house:`<div class="inscription windows-title"><button type="button">${copy.house[0]}</button><span>${copy.captions[0]}</span></div>`
   };
   function reveal(box){
@@ -225,21 +223,49 @@ window.EyeLettering=(()=>{
     chapter.style.setProperty('--parallax',-d*21+'cqw');
     chapter.style.setProperty('--rise',Math.max(-1,(level-.84)*40)+'cqh');
   }
-  function bridge(frame,miles){
+  function bridge(frame,reduce){
     const line=frame.querySelector('.crossing'),water=frame.querySelector('.undertow');
-    const index=Math.floor(miles),offset=miles-index-.5;
-    const entry=cycle(copy.bridge,index);
-    if(line.textContent!==entry)line.textContent=entry;
-    const visibility=clamp(2.4-Math.abs(offset)*7);
-    line.style.opacity=visibility;
-    line.style.pointerEvents=visibility>.95?'auto':'none';
-    line.style.left=(50-offset*12)+'%';
-    frame.style.setProperty('--reading-space',visibility);
-    const near=Math.round(miles),drift=miles-near;
-    const text=cycle(copy.water,near);
-    if(water.textContent!==text)water.innerHTML=letters(text);
-    water.style.setProperty('--drift',drift);
-    water.style.opacity=clamp(3.5-7*Math.abs(drift));
+    const title=line.querySelector('.thought-title'),body=line.querySelector('.thought-body');
+    const {themes,next}=BridgeThoughts;
+    let active,offset=0,speed=.00003;
+    function change(){
+      const theme=cycle(themes,active);
+      const text=next(theme);
+      line.classList.toggle('moonlit',cycle([false,true,true,false],active));
+      title.textContent=theme.title;
+      body.textContent=text;
+      line.setAttribute('aria-label',theme.title+'，'+text+' 换一段思绪');
+      // 留给整段约每秒五字的时间，点击后按剩余路程重新计时。
+      speed=Math.max(.06,.26-Math.max(-.26,offset))/(3500+text.length*200);
+    }
+    line.onclick=()=>{
+      if(active==null||line.inert)return;
+      change();
+      if(!reduce.matches){
+        body.getAnimations().forEach(a=>a.cancel());
+        body.animate([{opacity:0,translate:'0 .45em'},{opacity:1,translate:'0 0'}],{duration:480,easing:'ease-out'});
+      }
+    };
+    return miles=>{
+      const index=Math.floor(miles);
+      offset=miles-index-.5;
+      const visibility=clamp((.36-Math.abs(offset))*10);
+      if(visibility===0)active=null;
+      else if(active!==index){
+        active=index;
+        change();
+      }
+      line.style.opacity=visibility;
+      frame.style.setProperty('--recession',clamp((.46-Math.abs(offset))*5));
+      if(line.inert!==(visibility<.96))line.inert=visibility<.96;
+      frame.style.setProperty('--reading-space',visibility);
+      const near=Math.round(miles),drift=miles-near;
+      const text=cycle(themes,near).water;
+      if(water.textContent!==text)water.innerHTML=text.split(/(?<=，)/).map(part=>`<span>${letters(part)}</span>`).join('');
+      water.style.setProperty('--drift',drift);
+      water.style.opacity=clamp(2.2-10*Math.abs(drift));
+      return .000055+(speed-.000055)*visibility;
+    };
   }
   return {mount,sunlight,terrain,bridge,lyrics};
 })();
