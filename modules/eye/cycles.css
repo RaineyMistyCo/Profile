@@ -93,10 +93,7 @@ main > section[inert] * { animation-play-state:paused!important }
 .whale .swimmer { position:absolute; inset:0; animation:float 8s ease-in-out infinite alternate }
 .whale .swimmer svg { overflow:hidden }
 .whale .iris,.hub { position:absolute; width:2.7%; left:77%; top:33.5%; aspect-ratio:1; translate:-50% -50%; border-radius:50%; overflow:hidden; border:1px solid #f5ce8b; box-shadow:0 0 0 2px #071728,0 0 13px #ffc557; transition:scale .52s }
-.ocean .bubbles { left:calc(1% + min(var(--whale),58cqw)*.99) }
-@container stage (aspect-ratio < 6/5) {
-  .ocean .bubbles { left:93%; bottom:calc(46% + var(--whale)*.1) }
-}
+.whale .iris { width:2.03% }
 .whale:hover .iris,.whale:focus-visible .iris { scale:2.4 }
 .iris img,.hub img { width:198.125%; left:-73.875%; top:-11.875%; position:absolute; pointer-events:none }
 .pearl,.wreck { width:clamp(46px,7cqw,94px); aspect-ratio:1; position:absolute; border-radius:50%; z-index:1 }
@@ -165,7 +162,7 @@ main > section[inert] * { animation-play-state:paused!important }
   .submerged { height:min(60%,20cqw,16cqh) }
   .moon-halo,.night .moon { width:min(56cqw,36cqh) }
   .tendril button { width:min(23cqw,19cqh) }
-  .whale .iris { width:4.2% }
+  .whale .iris { width:3.15% }
   .whale:hover .iris {scale:1.4}
   .day .far,.shore {height:min(18cqh,27cqw)}
   .orchard { width:58cqw }

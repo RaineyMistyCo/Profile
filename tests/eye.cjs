@@ -82,12 +82,15 @@ async function explore(browser, mobile) {
   await visit('.submerged','ocean');
   await visit('.echo button','ocean');
   const swimmer=await scene.locator('.swimmer').boundingBox();
-  assert(swimmer.x>=0 && swimmer.x+swimmer.width<=page.viewportSize().width,'whale clipped');
+  assert(swimmer.x<0 && swimmer.x+swimmer.width<=page.viewportSize().width,'whale close-up lost');
+  assert.equal(await scene.locator('.swimmer svg').getAttribute('viewBox'),'0 0 1881 836');
   await visit('.wreck','clock');
   await checkMiniatures('.planet > svg > g[clip-path] > svg > svg',7);
   const dial = await point('.hub');
   await drag(dial[0],dial[1]-80,110,89);
   await visit('.planet[data-go="vines"]','forest');
+  await visit('.leaves button','forest');
+  assert.equal(await scene.locator('.leaves .fold').evaluate(el=>el.inert),false);
   const scales=await scene.locator('.vines > svg').evaluate(svg=>{
     const m=svg.getScreenCTM();
     return [Math.hypot(m.a,m.b),Math.hypot(m.c,m.d)];
@@ -220,7 +223,7 @@ async function explore(browser, mobile) {
     if(i===8)assert(Math.abs(await xOf('.dune-sun')-sun)<2,'landscape did not wrap');
   }
   assert(Math.abs(await xOf('.tower')-width/2)<pitch*.15);
-  assert.equal(await scene.locator('.tower').evaluate(el=>getComputedStyle(el).cursor),'zoom-in');
+  assert.equal(await scene.locator('.tower').evaluate(el=>getComputedStyle(el).cursor),'pointer');
   const bars=await scene.locator('.tower .panes i').evaluateAll(windows=>
     windows.map(el=>getComputedStyle(el,'::after').backgroundSize));
   assert.equal(bars.length,6);

@@ -270,7 +270,7 @@
   function translate(data){
     const {position,level}=data;
     const strip=frame.querySelector('.strip');
-    EyeLettering.terrain(frame,position,level);
+    EyeLettering.terrain(frame,level);
     const track=strip.querySelector('.terrain');
     const n=terrain.length;
     strip.style.transform=`translateY(${level*100}%)`;
@@ -306,8 +306,8 @@
     data.target=position;
     tick(start);
   }
-  function animate(el, from, to, duration=770){
-    return el.animate([from,to],{duration:reduce.matches?0:duration,easing:'cubic-bezier(.22,.78,.18,1)'});
+  function animate(el, from, to, duration=770,easing='cubic-bezier(.22,.78,.18,1)'){
+    return el.animate([from,to],{duration:reduce.matches?0:duration,easing});
   }
   function solar(button){
     const disc=button.querySelector('svg');
@@ -447,7 +447,12 @@
       const base=getComputedStyle(object).transform;
       const offset=base==='none'?'':base;
       animate(object,{transform:`translate(${dx}px,${dy}px) ${offset} rotate(${turn}deg) scale(${scale})`},
-        {transform:`translate(0px,0px) ${offset} rotate(0deg) scale(1)`},980);
+        {transform:`translate(0px,0px) ${offset} rotate(0deg) scale(1)`},980,
+        name==='whale'?'cubic-bezier(.42,.12,.26,1)':undefined);
+      if(name==='whale'){
+        frame.querySelector('.bubbles').animate(
+          [{opacity:0},{opacity:0,offset:.73},{opacity:1}],{duration:reduce.matches?0:980});
+      }
       if(name==='ride'){
         animate(frame.querySelector('.views'),{translate:'-43% 0'},{translate:'-50% 0'},1100);
       }

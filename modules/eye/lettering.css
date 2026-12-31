@@ -47,17 +47,25 @@
   background:currentColor; clip-path:polygon(50% 0,62% 40%,100% 50%,62% 60%,50% 100%,38% 60%,0 50%,38% 40%)
 }
 .chapter { left:50%; top:3.3%; translate:-50% 0 }
-.chapter button,.windows-title button,.stars-title,.zenith,.sun-type,.echo button {
+.chapter button,.leaves button,.sun-type,.echo button {
   font:400 clamp(20px,2cqw,34px)/1.5 var(--song); letter-spacing:.32em; text-indent:.32em
 }
 .chapter button { color:#8c3f23; padding:0 .6em; touch-action:none }
-.chapter .fold { color:#69432c; line-height:2.1 }
+.chapter .fold { color:#69432c; line-height:2.1; font-size:clamp(12px,3.45cqw,18px) }
 .land:has(.chapter [aria-expanded=true]) .firmament {
   mask-image:radial-gradient(ellipse 14em 4em at 50% 1.8em,transparent 35%,#000 95%)
 }
-.echo { left:77%; top:48%; color:#fff1cf; text-shadow:0 1px 4px #002b46 }
+.leaves { top:80%; left:50%; color:#684321; transition:opacity .3s }
+.leaves .fold { font-size:clamp(13px,1.15cqw,18px) }
+.forest:has(.hauling) .leaves { opacity:0 }
+.forest .mist { transition:translate .65s }
+.forest:has(.leaves [aria-expanded=true]) .mist { translate:0 38% }
+@container stage (height < 570px) {
+  .forest:has(.leaves [aria-expanded=true]) .tendril:has([data-pull=sun]) { height:calc(50% + var(--pull,0px)) }
+}
+.echo { left:calc(49% + var(--whale)*.5); top:50%; color:#fff1cf; text-shadow:0 1px 4px #002b46 }
 .echo button { font-size:clamp(19px,2.05cqw,34px); letter-spacing:.18em; text-indent:.18em }
-.echo .fold { line-height:2.5 }
+.echo .fold { line-height:1.55; font-size:clamp(13px,1.1cqw,18px) }
 .echo button:hover { color:#ffc97f }
 .ocean:has(.echo [aria-expanded=true]) .iris { scale:1.75 }
 .crossing {
@@ -77,29 +85,30 @@
   opacity:clamp(0,(.62 - var(--lift))*7,1); transition:opacity .65s
 }
 .hauling :is(.tidal-line,.submerged-line) { transition:none }
-.stars-title,.zenith {
-  color:#ffe1ab; top:50%; writing-mode:vertical-rl; letter-spacing:.64em; text-indent:.64em
-}
-.stars-title { left:calc((100% - var(--dial))/4) }
-.zenith { left:calc(100% - (100% - var(--dial))/4) }
+.submerged-line { font:italic clamp(20px,2cqw,32px) var(--roman); letter-spacing:.03em }
 .windows-title { left:calc(var(--split)/2); top:46%; transition:top .62s }
 .house:has(.show-view) .windows-title { top:8%; color:#7a4227 }
-.windows-title button { min-height:44px }
+.windows-title button { min-height:44px; font:400 clamp(20px,2.3cqw,39px) var(--roman); letter-spacing:-.04em }
+.windows-title em { color:#a44825 }
+.house:has(.show-view) .windows-title button { font-size:clamp(16px,1.6cqw,23px) }
+.crossing { font-family:var(--roman); letter-spacing:.06em }
 @container stage (aspect-ratio < 6/5) {
   .signature,.overview:has(.constellation) .signature {
     top:calc(100% - var(--altitude)); width:min(94cqw,56cqh)
   }
   .overview .constellation { top:var(--altitude); width:var(--wings) }
   .pen-name { font-size:min(13cqi,var(--altitude)*.39); margin:.18em 0 }
-  .echo { left:50%; top:31% }
+  .echo { left:38%; top:29% }
   .chapter { top:4% }
   .crossing { top:7%; font-size:clamp(14px,4cqw,21px) }
-  .stars-title,.zenith { writing-mode:horizontal-tb; left:50%; font-size:min(3.2cqh,24px) }
-  .stars-title { top:calc((100% - var(--dial))/4) }
-  .zenith { top:calc(100% - (100% - var(--dial))/4) }
+  .leaves { top:81% }
+  .leaves .fold { font-size:min(3.6cqw,16px); letter-spacing:.04em }
+  .echo:has([aria-expanded=true]) { left:38%; top:26% }
+  .echo button { font-size:18px }
+  .echo .fold { font-size:13px; line-height:1.42 }
   .tidal-line,.submerged-line { writing-mode:vertical-rl; font-size:min(4cqw,2.2cqh) }
   .tidal-line { left:16%; top:max(14cqh,calc(var(--tide)*.4)) }
-  .submerged-line { left:78%; top:60% }
+  .submerged-line { left:78%; top:60%; font-size:20px; writing-mode:horizontal-tb }
 
   .schools { left:50%; top:78%; font-size:min(3.7cqw,18px) }
   .windows-title { left:50%; top:calc(var(--above)*.28) }

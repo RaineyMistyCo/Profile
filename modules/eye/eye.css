@@ -67,7 +67,7 @@ main svg:where(:not(svg svg)) { display:block; width:100%; height:100%; overflow
 
 /* 窗户独立于砖墙，放大立面后仍是同一组位置。 */
 .tower,.facade { position:absolute; aspect-ratio:1; width:29%; bottom:0; left:44% }
-.land .tower { cursor:zoom-in; z-index:1; transition:scale .45s; transform-origin:bottom }
+.land .tower { cursor:pointer; z-index:1; transition:scale .45s; transform-origin:bottom }
 .tower::before { content:""; position:absolute; inset:-16% -2.3% 99%; clip-path:polygon(0 100%,0 28%,71% 28%,71% 0,77% 0,77% 28%,100% 28%,100% 100%) }
 .land .tower:is(:hover,:focus-visible) { scale:1.035 }
 .tower .panes { pointer-events:none }
@@ -135,9 +135,10 @@ main svg:where(:not(svg svg)) { display:block; width:100%; height:100%; overflow
 .dune-sun:is(:hover,:focus-visible) { filter:drop-shadow(0 0 13px #e79034) }
 .dune-sun:is(:hover,:focus-visible) svg { animation:revolve 22s linear infinite }
 .vines { height:var(--canopy); width:100%; position:absolute }
-.whale { width:min(var(--whale),58cqw); position:absolute; left:2%; top:50%; transform:translateY(-50%); aspect-ratio:1881/836 }
-@container stage (aspect-ratio < 6/5) {
-  .whale { left:4.5%; width:var(--whale); top:54% }
+/* 原特写只占原画右侧 1411 像素。带上左侧 470 像素一起入场，让视口自然裁掉尾巴。 */
+.whale {
+  width:calc(var(--whale)*1881/1411); left:calc(-3% - var(--whale)*470/1411);
+  position:absolute; top:50%; transform:translateY(-50%); aspect-ratio:1881/836
 }
 .sun,.moon { position:absolute; aspect-ratio:1 }
 .sun { width:var(--sun); left:50%; top:0; transform:translate(-50%,-54%); border-radius:50%; cursor:grab; touch-action:none; user-select:none }

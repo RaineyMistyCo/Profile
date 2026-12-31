@@ -1,19 +1,7 @@
 // 文案与动作分开。未写的个人经历留空，不替作者讲述。
 window.EyeLettering=(()=>{
-  const hours=['日中','日昳','晡时','日入','黄昏','人定','夜半','鸡鸣','平旦','日出','食时','隅中'];
-  const chapters=[
-    ['火山','山口的一点火，落进了林子。'],
-    ['萤林','风一吹，满树的萤火就散成了沙。'],
-    ['沙海','沙丘背后，有一扇窗还亮着。'],
-    ['灯火','隔着窗，又看见那座火山。']
-  ];
-  const crossing=[
-    '过了火山，桥下的水还是温的。',
-    '林子很静，只听得见车轮。',
-    '沙海里没有水，桥却还在往前。',
-    '城里最后一盏灯，远看像一点火。'
-  ];
-  const views={whale:'深海',vines:'萤林',sun:'日轮',moon:'潮汐',eye:'原点',desert:'沙海'};
+  const interests=['机器人','计算机系统','游戏设计','人工智能'];
+  const crossing=['四川大学','Sichuan University','匹兹堡大学','University of Pittsburgh'];
   const star='<i class="ink-star" aria-hidden="true"></i>';
   const fold= (style,title,body)=>`<div class="inscription ${style}">
     <button type="button" aria-expanded="false">${title}</button>
@@ -26,14 +14,15 @@ window.EyeLettering=(()=>{
       </button></h1>
       <div class="fold" inert><div>四川大学　·　匹兹堡大学<br><span lang="en">Computer Science</span></div></div>
     </div>`,
-    land:fold('chapter',chapters[0][0],chapters[0][1]),
-    sun:`<p class="inscription sun-type">${hours[0]}</p>`,
-    moon:'<p class="inscription tidal-line">海上生明月</p><p class="inscription submerged-line">天涯共此时</p>',
-    whale:fold('echo','海里有一头鲸','鲸的眼里，有一片海。'),
+    land:fold('chapter','项目与实践','<span lang="en">RoboMaster　·　Capstone　·　Hackathon</span>'),
+    sun:`<p class="inscription sun-type">${interests[0]}</p>`,
+    moon:'<p class="inscription tidal-line">文学创作</p><p class="inscription submerged-line" lang="en">Rainey Misty</p>',
+    whale:fold('echo','个人项目',
+      '<span lang="en">GameCoach</span><br>英雄联盟选人和对局助手<br><span lang="en">Fineprint</span><br>保单与医疗账单核对'),
+    vines:fold('leaves','万象之书','中文文字开放世界<br>从王都西门出发，用对话和行动续写故事。'),
     ride:`<p class="inscription crossing"></p>
-      <p class="inscription schools">四川大学 ${star} <span lang="en">University of Pittsburgh</span></p>`,
-    clock:`<p class="inscription stars-title">七星</p><p class="inscription zenith"></p>`,
-    house:`<div class="inscription windows-title"><button type="button" aria-label="窗外，轮看六扇窗">窗外</button></div>`
+      <p class="inscription schools">双学位经历 ${star} <span lang="en">Computer Science</span></p>`,
+    house:`<div class="inscription windows-title"><button type="button" lang="en" aria-label="RaineyMisty & Co.，轮看六扇窗">RaineyMisty <em>&amp; Co.</em></button></div>`
   };
   const mod=(n,length)=>(n%length+length)%length;
   function write(node,value){
@@ -65,7 +54,6 @@ window.EyeLettering=(()=>{
       const hovered=windows.findIndex(el=>el.matches(':hover,:active'));
       const index=focused>=0?focused:hovered>=0?hovered:pinned;
       windows.forEach((el,i)=>el.classList.toggle('show-view',i===index));
-      write(title,index<0?'窗外':views[windows[index].dataset.window]);
     }
     for(const el of windows){
       for(const event of ['pointerenter','pointerleave','focus','blur','pointerup']){
@@ -77,30 +65,23 @@ window.EyeLettering=(()=>{
       preview();
     };
   }
-  function starDial(frame){
-    const labels=[...frame.querySelectorAll('.planet')].map(el=>el.getAttribute('aria-label'));
-    const zenith=frame.querySelector('.zenith');
-    return angle=>write(zenith,labels[mod(Math.round(-angle*labels.length/(2*Math.PI)),labels.length)]);
-  }
   function sunlight(frame,angle){
-    write(frame.querySelector('.sun-type'),hours[mod(Math.round(angle*hours.length/(2*Math.PI)),hours.length)]);
+    write(frame.querySelector('.sun-type'),interests[mod(Math.round(angle*interests.length/(2*Math.PI)),interests.length)]);
   }
-  function terrain(frame,position,level){
+  function terrain(frame,level){
     const el=frame.querySelector('.chapter');
-    const [title,line]=chapters[mod(Math.round(position),chapters.length)];
-    write(el.querySelector('button'),title);
-    write(el.querySelector('.fold div'),line);
     el.inert=level<=.68;
     el.style.opacity=Math.min(1,Math.max(0,(level-.68)*10));
   }
   function bridge(frame,miles){
     const line=frame.querySelector('.crossing');
     const index=Math.floor(miles);
-    if(line.textContent!==crossing[mod(index,crossing.length)])line.textContent=crossing[mod(index,crossing.length)];
+    const entry=crossing[mod(index,crossing.length)];
+    if(line.textContent!==entry)line.textContent=entry;
     // 只在前后两幅景物之间显字。逆行时，原句仍留在原来的桥段。
     const offset=miles-index-.5;
     line.style.opacity=Math.max(0,Math.min(1,2.1-Math.abs(offset)*6));
     line.style.left=(50-offset*26)+'%';
   }
-  return {mount,sunlight,terrain,bridge,starDial};
+  return {mount,sunlight,terrain,bridge};
 })();

@@ -256,11 +256,8 @@ window.Cycles = (() => {
       return Math.atan2(e.clientY-r.y-r.height/2,e.clientX-r.x-r.width/2);
     };
     let spin=0,velocity=0,last,held=false;
-    const alignStar=EyeLettering.starDial(frame);
-    alignStar(0);
     function draw(){
       dial.style.setProperty('--spin',spin+'rad');
-      alignStar(spin);
     }
     function tick(t){
       if(!frame.isConnected)return;
