@@ -270,6 +270,7 @@
   function translate(data){
     const {position,level}=data;
     const strip=frame.querySelector('.strip');
+    frame.style.setProperty('--sky-ink',clamp((level-.68)*10,0,1));
     const track=strip.querySelector('.terrain');
     const n=terrain.length;
     strip.style.transform=`translateY(${level*100}%)`;
@@ -314,6 +315,7 @@
     const turn=delta=>{
       angle=(angle+delta)%(2*Math.PI);
       disc.style.rotate=angle+'rad';
+      EyeLettering.sunlight(button.parentElement,angle);
       button.parentElement.style.setProperty('--twilight',.5-.5*Math.cos(angle));
     };
     function tick(time){
@@ -406,7 +408,7 @@
     if(below) below.inert=true;
     frame=document.createElement('section');
     frame.className=({eye:'overview',whale:'ocean',moon:'night',sun:'day',vines:'forest'})[name]||name;
-    frame.innerHTML=markup;
+    frame.innerHTML=markup+EyeLettering.inscription(name);
     frame.tabIndex=-1;
     frame.setAttribute('aria-label',cycles.names[name]||'观察之眼');
     main.append(frame);

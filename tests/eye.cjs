@@ -56,6 +56,9 @@ async function explore(browser, mobile) {
     await page.mouse.up();
   };
   const arrival=scene.locator('.journey');
+  const title=await scene.locator('.pen-name').boundingBox();
+  const eye=await scene.locator('.eye').boundingBox();
+  assert(mobile ? title.y>eye.y+eye.height : title.x+title.width<eye.x,'signature covers the world');
   assert.equal(await scene.locator('.memory,.vacant,.constellation').count(),0);
   if(!mobile){
     await page.waitForFunction(()=>document.querySelector('.journey').hasAttribute('transform'));
@@ -86,6 +89,10 @@ async function explore(browser, mobile) {
   await checkMiniatures('.tendril button > svg > g[clip-path] > svg > svg',3);
   assert.equal(await scene.locator('[data-pull="clock"] image').getAttribute('href'),'assets/etchings/gear.webp');
   await visit('[data-pull="sun"]','day');
+  const interest=scene.locator('.sun-type a');
+  const firstWord=await interest.textContent();
+  for(let i=0;i<(mobile?4:1);i++) await scene.locator('.sun').press('ArrowRight');
+  await page.waitForFunction(word=>document.querySelector('.sun-type a').textContent!==word,firstWord);
   await visit('.sun','day');
   await page.waitForFunction(()=>document.querySelector('.sun svg')?.style.rotate);
   await visit('.sunship','ride');
