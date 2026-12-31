@@ -65,6 +65,10 @@ async function explore(browser, mobile) {
     const start=await arrival.getAttribute('transform');
     await page.waitForFunction(x=>document.querySelector('.journey').getAttribute('transform')!==x,start);
   }else assert.equal(await arrival.getAttribute('transform'),null);
+  await visit('.signature button','overview');
+  assert.equal(await scene.locator('.signature .fold').evaluate(el=>el.inert),false);
+  assert.equal(page.url(),url);
+  await visit('.signature button','overview');
   await visit('[data-go="moon"]','night');
   assert.equal(await scene.locator('.moon').evaluate(el=>getComputedStyle(el).cursor),'grab');
   await visit('.moon','night');
@@ -76,6 +80,9 @@ async function explore(browser, mobile) {
   await wait();
   assert((await point('.moon'))[1] < before[1]);
   await visit('.submerged','ocean');
+  await visit('.echo button','ocean');
+  const swimmer=await scene.locator('.swimmer').boundingBox();
+  assert(swimmer.x>=0 && swimmer.x+swimmer.width<=page.viewportSize().width,'whale clipped');
   await visit('.wreck','clock');
   await checkMiniatures('.planet > svg > g[clip-path] > svg > svg',7);
   const dial = await point('.hub');
@@ -89,10 +96,9 @@ async function explore(browser, mobile) {
   await checkMiniatures('.tendril button > svg > g[clip-path] > svg > svg',3);
   assert.equal(await scene.locator('[data-pull="clock"] image').getAttribute('href'),'assets/etchings/gear.webp');
   await visit('[data-pull="sun"]','day');
-  const interest=scene.locator('.sun-type a');
-  const firstWord=await interest.textContent();
+  const firstWord=await scene.locator('.sun-type').textContent();
   for(let i=0;i<(mobile?4:1);i++) await scene.locator('.sun').press('ArrowRight');
-  await page.waitForFunction(word=>document.querySelector('.sun-type a').textContent!==word,firstWord);
+  await page.waitForFunction(word=>document.querySelector('.sun-type').textContent!==word,firstWord);
   await visit('.sun','day');
   await page.waitForFunction(()=>document.querySelector('.sun svg')?.style.rotate);
   await visit('.sunship','ride');
@@ -169,6 +175,12 @@ async function explore(browser, mobile) {
   await page.keyboard.press('Escape');
   await wait();
   await visit('.hamlet','house');
+  if(mobile){
+    const facade=await scene.locator('.facade').boundingBox();
+    assert(Math.abs(facade.x+facade.width/2-195)<1 && facade.y>400);
+    await visit('.windows-title button','house');
+    assert.equal(await scene.locator('.show-view').getAttribute('data-window'),'whale');
+  }
   if(!mobile){
     await page.keyboard.press('Tab');
     await wait();

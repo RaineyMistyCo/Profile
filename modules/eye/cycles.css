@@ -92,7 +92,11 @@ main > section[inert] * { animation-play-state:paused!important }
 @keyframes school { to {translate:-24% -12%} }
 .whale .swimmer { position:absolute; inset:0; animation:float 8s ease-in-out infinite alternate }
 .whale .swimmer svg { overflow:hidden }
-.whale .iris,.hub { position:absolute; width:2.7%; left:69.4%; top:33.5%; aspect-ratio:1; translate:-50% -50%; border-radius:50%; overflow:hidden; border:1px solid #f5ce8b; box-shadow:0 0 0 2px #071728,0 0 13px #ffc557; transition:scale .52s }
+.whale .iris,.hub { position:absolute; width:2.7%; left:77%; top:33.5%; aspect-ratio:1; translate:-50% -50%; border-radius:50%; overflow:hidden; border:1px solid #f5ce8b; box-shadow:0 0 0 2px #071728,0 0 13px #ffc557; transition:scale .52s }
+.ocean .bubbles { left:calc(1% + min(var(--whale),58cqw)*.99) }
+@container stage (aspect-ratio < 6/5) {
+  .ocean .bubbles { left:93%; bottom:calc(46% + var(--whale)*.1) }
+}
 .whale:hover .iris,.whale:focus-visible .iris { scale:2.4 }
 .iris img,.hub img { width:198.125%; left:-73.875%; top:-11.875%; position:absolute; pointer-events:none }
 .pearl,.wreck { width:clamp(46px,7cqw,94px); aspect-ratio:1; position:absolute; border-radius:50%; z-index:1 }
@@ -204,7 +208,8 @@ main > section[inert] * { animation-play-state:paused!important }
 /* 左端墙脚压入鲸背最低处，让前景的背线裁出城镇下缘。 */
 .island .hamlet { width:22%; bottom:55.2%; left:55% }
 .island .wood { width:36%; bottom:49%; left:24%; clip-path:polygon(0 100%,0 50%,32% 23%,55% 60%,68% 46%,100% 100%) }
-.ark-body { position:absolute; top:22%; width:100%; aspect-ratio:1881/836; pointer-events:none }
+.ark-body { position:absolute; z-index:1; top:22%; width:100%; aspect-ratio:1881/836; pointer-events:none }
+.island .ark-eye { z-index:2 }
 .island .ark-eye { left:77%; top:47.9%; width:3%; aspect-ratio:1; border-radius:50%; translate:-50% -50%; box-shadow:0 0 0 2px #0f2437,0 0 0 3px #e9c989,0 0 12px #f9c97699 }
 .ark-eye img { position:absolute; left:-73.875%; top:-11.875%; width:198.125%; pointer-events:none }
 @keyframes sailing {from{translate:-52% -53%;rotate:-3deg}to{translate:-48% -46%;rotate:1deg}}
@@ -212,7 +217,6 @@ main > section[inert] * { animation-play-state:paused!important }
   .ride .firmament { top:9%; height:50% }
   .island { rotate:-18deg }
   .island .ark-eye { width:4.5% }
-  .island .hamlet { width:27%; left:55% }
   .forest .vines { height:47% }
   .mist { height:min(19cqh,26cqw) }
 }

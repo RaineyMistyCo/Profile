@@ -4,9 +4,9 @@
 @import url("./layout/layout.css");
 @import url("./modules/navigation/navigation.css");
 @import url("./layout/responsive.css");
-@import url("./modules/eye/eye.css?v=5d32b3739a");
-@import url("./modules/eye/cycles.css?v=fdc0fc16bb");
-@import url("./modules/eye/lettering.css?v=51db0382e1");
+@import url("./modules/eye/eye.css?v=4fef1f6711");
+@import url("./modules/eye/cycles.css?v=19f0ba9c98");
+@import url("./modules/eye/lettering.css?v=92af913853");
 @import url("./map/reader.css");
 
 body {

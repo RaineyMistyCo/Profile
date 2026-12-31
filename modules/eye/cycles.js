@@ -79,7 +79,7 @@ window.Cycles = (() => {
           path('M25 0Q13 -7 6 -7L-6 -12 -3 -6Q-16 -3 -20 -2L-32 -9 -28 -1 -33 8 -20 2Q-11 3 -6 6L-1 10 2 6Q17 7 25 0Z','#79bcd2aa','#8fc5d7',.65)+
           path('M-19 0Q4 1 23 0M9 -6Q6 -2 9 4','none','#113e5e',1.3)+dot(17,-2,1.35,ink)+'</g>';
       }))}</div>
-      <button class="whale" data-go="eye" aria-label="望进鲸的眼睛"><span class="swimmer">${art.whale()}
+      <button class="whale" data-go="eye" aria-label="望进鲸的眼睛"><span class="swimmer">${art.whale(true)}
         <span class="iris"><img alt="" draggable="false" src="assets/atlas/eye.png"></span></span></button>
       <div class="bubbles">${many(10,i=>`<i style="left:${rand(i)*65}%;top:${i*9}%;width:${rand(i+20)*11+4}%;animation-delay:-${i*.7}s"></i>`)}</div>
       ${door('moon','pearl',art.sky(true))}
@@ -256,8 +256,11 @@ window.Cycles = (() => {
       return Math.atan2(e.clientY-r.y-r.height/2,e.clientX-r.x-r.width/2);
     };
     let spin=0,velocity=0,last,held=false;
+    const alignStar=EyeLettering.starDial(frame);
+    alignStar(0);
     function draw(){
       dial.style.setProperty('--spin',spin+'rad');
+      alignStar(spin);
     }
     function tick(t){
       if(!frame.isConnected)return;
@@ -312,6 +315,7 @@ window.Cycles = (() => {
     function draw(){
       const h=frame.clientHeight;
       const phase=miles*Math.PI/2;
+      EyeLettering.bridge(frame,miles);
       frame.style.setProperty('--daylight',.5+.5*Math.cos(phase));
       frame.style.setProperty('--sun-y',(.08+.58*(1-Math.cos(phase)))*h+'px');
       frame.style.setProperty('--moon-y',(.08+.58*(1+Math.cos(phase)))*h+'px');
