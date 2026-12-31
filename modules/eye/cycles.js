@@ -201,7 +201,7 @@ window.Cycles = (() => {
       const f=(low-level)/(low-high);
       frame.classList.toggle('hauling',dragging);
       frame.style.setProperty('--tide',level*100+'%');
-      frame.style.setProperty('--waterline',level*100+'cqh');
+      frame.dataset.reading=level>=.57?'sky':level<=.36?'sea':'';
       frame.style.setProperty('--lunar-x',(72-32*f)+'%');
       frame.style.setProperty('--lift',1-.6*f);
       frame.style.setProperty('--shadow',(.6*f).toFixed(2));
@@ -315,6 +315,10 @@ window.Cycles = (() => {
     const rider=frame.querySelector('.cyclist');
     const pedal=EyeRider.mount(rider);
     let miles=0,velocity=0,last,held=false;
+    const paragraph=frame.querySelector('.crossing');
+    let reading=false;
+    paragraph.addEventListener('pointerenter',e=>{reading=e.pointerType==='mouse';});
+    paragraph.addEventListener('pointerleave',()=>{reading=false;});
     const stops=[...frame.querySelectorAll('.views .coast')];
     const span=()=>frame.clientWidth;
     // 入场时物体正在缩放，轮距和拱桥的平铺周期只取布局尺寸。
@@ -347,7 +351,10 @@ window.Cycles = (() => {
       const dt=Math.min(50,t-last||0);
       last=t;
       if(!held&&!frame.closest("[inert]")&&!reduce.matches){
-        miles+=(velocity+.000055)*dt;
+        // 正文完全显现的 0.4 段行程约 13 秒。悬停只暂停自动前进，不拦截拖动。
+        const travel=Math.abs(miles-Math.round(miles));
+        const speed=.000055-.000025*clamp((travel-.17)/.13,0,1);
+        miles+=(velocity+(reading?0:speed))*dt;
         velocity*=Math.exp(-dt/640);
         draw();
       }

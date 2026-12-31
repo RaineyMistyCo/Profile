@@ -3,7 +3,7 @@ window.EyeLettering=(()=>{
   const numerals='一二三四五六七八';
   const series=(count,make)=>Array.from({length:count},(_,i)=>make(numerals[i],i));
   // 全角试排稿。每一项对应一份独立内容，同一份文字的动画副本不重复计数。
-  const headings=series(8,n=>'占位标题'+n);
+  const headings=series(6,n=>'占位标题'+n);
   const passage=[
     '这里暂放一段文字，供排版时参考。',
     '这段文字用于确认行距和阅读节奏。',
@@ -17,19 +17,21 @@ window.EyeLettering=(()=>{
     name:['Full Name','Name','Here'],
     intro:passage.slice(0,2),
     land:series(4,(n,i)=>[headings[i],passage.slice(i,i+3).join('')]),
-    between:series(4,n=>'这是第'+n+'段过渡文字，暂时放在两幅画之间。'+passage[0]+passage[1]),
+    subtitles:series(4,n=>'第'+n+'组副标题'),
+    between:series(4,n=>'这是第'+n+'段过渡文字，暂时放在两幅画之间。'+passage[0]+passage[1]+passage[2]),
     strata:series(4,n=>['小标题'+n,short.slice(0,2).join('')]),
-    leaves:series(2,n=>['标题'+n,...short.slice(0,2)]),
+    leaves:series(2,n=>['竖排标题'+n,'这是第'+n+'页的首列占位文字。','第二列沿着竖向顺序来阅读。']),
     dial:series(7,n=>['标题第'+n,'第'+n+'行占位文字']),
-    sun:series(8,n=>'第'+n+'组占位标题'),
+    sun:series(6,n=>'第'+n+'组占位标题'),
     tide:'标题占位',
-    sky:short.join(''),
-    sea:short.slice().reverse().join(''),
-    whale:['标题占位',passage.slice(0,4).join('')],
-    bridge:series(4,n=>'这是第'+n+'段正文，试着读完这两行。'+passage[0]),
+    sky:passage.slice(0,3).join(''),
+    sea:passage.slice(2).join(''),
+    whale:['标题占位',passage.slice(0,5).join('')],
+    bridge:series(4,n=>'这是第'+n+'段正文，留出阅读的时间。'+passage[0]+passage[1]),
     water:series(4,n=>'这里是第'+n+'行占位文字'),
     house:['标题占位',...headings.slice(0,6)],
-    captions:[passage.join(''),...series(6,(n,i)=>passage[i])],
+    captions:[passage.join('')+'这里再留一行，检查段落的收尾。',...series(6,(n,i)=>passage[i]+passage[(i+1)%6])],
+    closing:short.slice(0,2).join(''),
     ending:['这里暂时留下一句短短的文字。','另一句占位文字也在这里出现。']
   };
   const cycle=(a,n)=>a[(n%a.length+a.length)%a.length];
@@ -37,6 +39,7 @@ window.EyeLettering=(()=>{
   const lines=values=>values.map(v=>`<span>${v}</span>`).join('');
   const fold=(style,[title,...body])=>`<div class="inscription reveal ${style}">
     <button type="button" aria-expanded="false">${title}</button>
+    ${style==='chapter'?'<div class="subhead" aria-hidden="true"></div>':''}
     <div class="fold" inert><div>${lines(body)}</div></div></div>`;
   const letters=s=>Array.from(s,(c,i)=>`<i style="--i:${i}">${c}</i>`).join('');
   const pages={
@@ -52,7 +55,7 @@ window.EyeLettering=(()=>{
     clock:['titles','verses'].map((side,index)=>`<div class="inscription lyrics ${side}" tabindex="0">
       ${copy.dial.map(pair=>`<span>${pair[index]}</span>`).join('')}</div>`).join(''),
     sun:`<div class="inscription sun-type">${lines(copy.sun)}</div>`,
-    ark:`<p class="inscription ending day-note">${copy.ending[0]}</p><p class="inscription ending night-note">${copy.ending[1]}</p>`,
+    ark:`<p class="inscription ending day-note">${copy.ending[0]}</p><p class="inscription ending night-note">${copy.ending[1]}</p><p class="inscription closing">${copy.closing}</p>`,
     moon:`<p class="inscription sky-copy">${copy.sky}</p><p class="inscription sea-copy">${copy.sea}</p>
       <p class="inscription tidal-line">${letters(copy.tide)}</p>
       <p class="inscription submerged-line" aria-hidden="true">${letters(copy.tide)}</p>`,
@@ -64,8 +67,12 @@ window.EyeLettering=(()=>{
     const button=box.querySelector('button'),body=box.querySelector('.fold');
     let pinned=false, hovering=false;
     function show(open){
+      open=open||box.classList.contains('pulled');
       body.inert=!open;
       button.setAttribute('aria-expanded',String(open));
+    }
+    if(box.classList.contains('chapter')){
+      box.addEventListener('pullchange',()=>show(pinned||hovering));
     }
     box.onpointerenter=e=>{
       if(e.pointerType==='mouse'){
@@ -124,9 +131,17 @@ window.EyeLettering=(()=>{
       const hovered=windows.findIndex(el=>el.matches(':hover,:active'));
       const index=focused>=0?focused:hovered>=0?hovered:pinned;
       windows.forEach((el,i)=>el.classList.toggle('show-view',i===index));
-      box.dataset.view=windows[index]?.dataset.window||'';
+      const view=windows[index]?.dataset.window||'';
+      if(box.dataset.view===view)return;
+      box.dataset.view=view;
       title.textContent=copy.house[index+1];
-      box.querySelector('span').textContent=copy.captions[index+1];
+      const caption=box.querySelector('span');
+      caption.textContent=copy.captions[index+1];
+      if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+        caption.getAnimations().forEach(a=>a.cancel());
+        caption.animate([{opacity:0,translate:'0 .6em'},{opacity:1,translate:'0 0'}],
+          {duration:480,delay:180,fill:'backwards'});
+      }
     }
     for(const el of windows){
       for(const event of ['pointerenter','pointerleave','focus','blur','pointerup'])el.addEventListener(event,preview);
@@ -174,6 +189,13 @@ window.EyeLettering=(()=>{
   function terrain(frame,position,level){
     const n=Math.round(position),d=position-n;
     const surface=clamp((level-.63)*8);
+    const chapter=frame.querySelector('.chapter');
+    const pulled=level>ProfileWorld.geometry.compositions.horizon.initial+.025;
+    if(chapter.classList.contains('pulled')!==pulled){
+      chapter.classList.toggle('pulled',pulled);
+      chapter.querySelector('.subhead').setAttribute('aria-hidden',String(!pulled));
+      chapter.dispatchEvent(new Event('pullchange'));
+    }
     const gap=frame.querySelector('.interval');
     const paragraph=cycle(copy.between,Math.floor(position));
     if(gap.textContent!==paragraph)gap.textContent=paragraph;
@@ -184,6 +206,7 @@ window.EyeLettering=(()=>{
       const [title,...body]=cycle(entries,n);
       if(el.dataset.slot!==title){
         el.dataset.slot=title;
+        if(el===chapter)el.querySelector('.subhead').textContent=cycle(copy.subtitles,n);
         el.querySelector('button').textContent=title;
         el.querySelector('.fold div').innerHTML=lines(body);
       }
@@ -199,12 +222,15 @@ window.EyeLettering=(()=>{
     const index=Math.floor(miles),offset=miles-index-.5;
     const entry=cycle(copy.bridge,index);
     if(line.textContent!==entry)line.textContent=entry;
-    line.style.opacity=clamp(2.1-Math.abs(offset)*6);
-    line.style.left=(50-offset*26)+'%';
+    const visibility=clamp(2.4-Math.abs(offset)*7);
+    line.style.opacity=visibility;
+    line.style.pointerEvents=visibility>.95?'auto':'none';
+    line.style.left=(50-offset*12)+'%';
+    frame.style.setProperty('--reading-space',visibility);
     const near=Math.round(miles),drift=miles-near;
     const text=cycle(copy.water,near);
     if(water.textContent!==text)water.innerHTML=letters(text);
-    water.style.left=(50+drift*40)+'%';
+    water.style.setProperty('--drift',drift);
     water.style.opacity=clamp(3.5-7*Math.abs(drift));
   }
   return {mount,sunlight,terrain,bridge,lyrics};

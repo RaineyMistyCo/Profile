@@ -58,10 +58,12 @@ async function measure(browser,[width,height]){
   };
   const back=async()=>{await page.keyboard.press('Escape');await page.waitForTimeout(35)};
   await press('.signature button');await record('home','.signature .fold');await press('.signature button');
-  await press('.eye [data-go=land]');await press('.chapter button');
+  await press('.eye [data-go=land]');
+  await page.keyboard.press('ArrowDown');
   for(let i=0;i<4;i++){
     if(i)await page.keyboard.press('ArrowRight');
     await record('land'+i,'.chapter .fold',i===0);
+    await record('subtitle'+i,'.subhead',false);
     const pitch=await scene.locator('.terrain').evaluate(el=>el.clientWidth);
     await scene.evaluate((f,pitch)=>f.dispatchEvent(new WheelEvent('wheel',{bubbles:true,deltaY:pitch/2/1.35})),pitch);
     await record('gap'+i,'.interval',i===0);
@@ -86,8 +88,8 @@ async function measure(browser,[width,height]){
     await press('.page-'+i+' button');await record('leaf'+i,'.page-'+i+' .fold');await press('.page-'+i+' button');
   }
   await press('[data-pull=sun]');
-  for(let i=0;i<8;i++){
-    if(i)for(let k=0;k<2;k++)await scene.locator('.sun').press('ArrowLeft');
+  for(let i=0;i<6;i++){
+    if(i)await scene.locator('.sun').press('ArrowLeft');
     await record('sun'+i,'.sun-type span:nth-child('+(i+1)+')',i===0);
   }
   await press('.sunship');
@@ -110,6 +112,7 @@ async function measure(browser,[width,height]){
   await press('[data-window=eye]');await press('.visitor');await record('day','.day-note');
   for(let i=0;i<9;i++)await page.keyboard.press('ArrowDown');
   await record('night','.night-note');
+  await record('closing','.closing',false);
   await page.close();
   return [width,results];
 }

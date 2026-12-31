@@ -335,7 +335,7 @@
       cancelAnimationFrame(raf);
       speed=clamp(velocity,-.012,.012);
       if(reduce.matches){
-        turn(Math.sign(speed)*Math.PI/8);
+        turn(Math.sign(speed)*2*Math.PI/button.parentElement.querySelector('.sun-type').childElementCount);
         settle();
         return;
       }

@@ -54,9 +54,25 @@
   font:400 clamp(19px,2cqw,32px)/1.55 var(--song); letter-spacing:.16em; text-indent:.16em
 }
 .chapter { color:#863d21; top:2% }
-.chapter .fold { color:#583522; line-height:1.8 }
+.chapter .fold { color:#583522 }
+.subhead {
+  color:#945127; font-size:clamp(14px,1.22cqw,19px); letter-spacing:.25em;
+  line-height:1.75; max-height:0; opacity:0; overflow:hidden;
+  transition:opacity .4s, max-height .45s,translate .45s; translate:0 -.4em
+}
+.pulled .subhead { max-height:2em; opacity:1; translate:0 0 }
 .chapter button,.stratum button { padding:0 .65em }
-.stratum { top:55%; color:#fff1cf; text-shadow:0 1px 5px #521500,0 1px 2px #421200 }
+.stratum {
+  top:55%; color:#fff6dc; text-shadow:0 1px 3px #230b02,0 0 6px #451900;
+  isolation:isolate
+}
+.stratum::before {
+  content:""; position:absolute; inset:-1.6em -2.4em; z-index:-1; pointer-events:none;
+  background:radial-gradient(ellipse closest-side,#351608f5 28%,#461704c9 63%,transparent);
+  filter:blur(3px)
+}
+.stratum button,.stratum .fold { font-weight:600 }
+.stratum .fold { font-size:clamp(15px,1.24cqw,19px) }
 .stratum button:hover,.echo button:hover { color:#ffd989 }
 
 
@@ -65,12 +81,12 @@
 .forest .tendril { transition:height .72s,translate .65s }
 .forest .hauling { transition:none }
 .leaves {
-  top:calc(53% + var(--tug,0px)); color:#5e381e; transition:opacity .48s,top .5s;
+  top:calc(55% + var(--tug,0px)); color:#5e381e; transition:opacity .48s,top .5s;
   display:flex; flex-direction:row-reverse; align-items:center; justify-content:center;
   width:19cqw; height:min(38cqh,290px)
 }
 .leaves button,.leaves .fold span { writing-mode:vertical-rl; text-orientation:upright }
-.leaves button { letter-spacing:.35em; text-indent:.35em; padding:.55em .15em }
+.leaves button { font-size:clamp(21px,2.2cqw,32px); letter-spacing:.26em; text-indent:.26em; padding:.25em .15em }
 .leaves button::before { content:""; display:inline-block; height:1.35em; width:1px; margin-bottom:.6em; background:currentColor; opacity:.55 }
 .leaves .fold { display:block; max-width:5em; transition:max-width .65s,opacity .45s; font-size:clamp(12px,min(1.5cqw,2.15cqh),20px) }
 .leaves .fold>div { display:flex; flex-direction:row-reverse; gap:.2em }
@@ -104,11 +120,11 @@
 .verses span { left:calc(55% - var(--bend)*42%) }
 
 .crossing {
-  top:8%; font-size:clamp(15px,1.28cqw,21px);
+  top:16%; cursor:text; font-size:clamp(15px,1.28cqw,21px);
   color:color-mix(in srgb,#fff1ce,#412b1c clamp(0%,(var(--daylight) - .42)*600%,100%))
 }
 .undertow {
-  top:calc(80% + var(--arch)*.33); color:#e0faff; font-size:min(3.4cqh,4.7cqw,32px);
+  top:calc(80% + var(--arch)*.33); left:calc(29% + var(--drift)*20%); color:#e0faff; font-size:min(3.4cqh,4.7cqw,32px);
   letter-spacing:.35em; text-shadow:0 1px 6px #00395c,0 0 14px #95ebffa6
 }
 .undertow i,.tidal-line i,.submerged-line i { display:inline-block; font-style:normal }
@@ -136,28 +152,30 @@
   color:color-mix(in srgb,#783b1e,#fff2d3 calc(100% * var(--twilight,0)))
 }
 .sun-type span { position:absolute; top:0; left:0; translate:-50% -50%; transform-origin:50% calc(50% - min(65cqh,71cqw)) }
-.tidal-line,.submerged-line {
-  --drown:clamp(0,(.73 - var(--lift))*3.7,1);
-  --ink-y:calc(var(--waterline)*.23 + var(--drown)*54cqh);
-  --cut:calc(50% + var(--waterline) - var(--ink-y));
-  left:calc(18% + 58%*var(--drown)); top:var(--ink-y);
-  transition:left 1.25s,top 1.25s,clip-path 1.25s;
-  font-size:clamp(18px,1.8cqw,30px); z-index:3; letter-spacing:.24em
+/* 月亮文字在两岸各自淡入，经过山脊时保留空白。 */
+.tidal-line,.submerged-line,.sky-copy,.sea-copy {
+  z-index:3; opacity:0; transition:opacity .28s, transform .5s;
+  transform:translate(1.4em,1em)
 }
-.tidal-line { clip-path:inset(0 0 calc(100% - var(--cut)) 0) }
-.submerged-line { color:#ffebc2; text-shadow:0 1px 4px #002b46; clip-path:inset(var(--cut) 0 0 0) }
+.tidal-line,.submerged-line { font-size:clamp(18px,1.8cqw,30px); letter-spacing:.24em }
+.tidal-line { left:20%; top:12% }
+.submerged-line { left:75%; top:55% }
+.sea-copy,.submerged-line { color:#fff0d5; text-shadow:0 1px 4px #002b46; transform:translate(-1.4em,-1em) }
 .submerged-line i { animation:water-ink 3.8s calc(var(--i)*-.41s) infinite ease-in-out }
-.hauling :is(.tidal-line,.submerged-line) { transition:none }
-
+.night[data-reading=sky] :is(.tidal-line,.sky-copy),
+.night[data-reading=sea] :is(.submerged-line,.sea-copy) {
+  opacity:1; transform:none; transition:opacity .48s .74s,transform .58s .66s
+}
+.night.hauling :is(.tidal-line,.submerged-line,.sky-copy,.sea-copy) { transition:opacity .15s,transform .3s }
 .windows-title { left:calc(var(--split)/2); top:46%; transition:top .67s,left .67s; color:#713a22 }
 .windows-title button { min-height:42px }
 .windows-title span { display:block; font-size:clamp(14px,1.2cqw,19px); line-height:1.75 }
-.windows-title:where([data-view]:not([data-view=""])) { top:10%; font-size:15px }
-.windows-title[data-view] button { font-size:clamp(16px,1.5cqw,23px) }
-.windows-title:is([data-view=desert],[data-view=vines]) { top:24%; left:calc(var(--split)*.34); text-align:left }
-.windows-title[data-view=moon] { left:calc(var(--split)*.76); top:26% }
-.windows-title[data-view=sun] { left:calc(var(--split)*.2); top:16% }
-.windows-title[data-view=eye] { top:14%; left:calc(var(--split)*.22) }
+.windows-title:where([data-view]:not([data-view=""])) { top:24% }
+.windows-title[data-view] button { font-size:clamp(18px,1.7cqw,26px) }
+.house .prospect svg,.house .prospect:is([data-scene=vines],[data-scene=desert]) svg {
+  width:53%; height:37%; left:50%; top:58%; translate:-50% -50%;
+}
+.house .prospect[data-scene=whale] svg { width:62% }
 
 @container stage (aspect-ratio < 6/5) {
   .signature,.overview:has(.constellation) .signature {
@@ -168,10 +186,14 @@
   .echo { left:39%; top:26%; padding:.45em }
   .echo button { font-size:18px }
   .echo .fold { font-size:13px; line-height:1.55 }
-  .crossing { top:8%; font-size:clamp(13px,3.5cqw,21px) }
-  .tidal-line,.submerged-line { writing-mode:vertical-rl; left:calc(26% + 64%*var(--drown)); font-size:min(4.6cqw,3cqh); --ink-y:calc(var(--waterline)*.4 + var(--drown)*50cqh) }
+  .crossing { top:15%; font-size:clamp(14px,3.7cqw,20px) }
+  .undertow { left:calc(26% + var(--drift)*9%); letter-spacing:.12em; font-size:clamp(13px,3.85cqw,21px) }
+  .ride .diver { right:10%; width:min(31cqw,25cqh) }
+  .tidal-line,.submerged-line { writing-mode:vertical-rl; font-size:min(5cqw,3cqh) }
+  .tidal-line { left:30%; top:23% }
+  .submerged-line { left:92%; top:62% }
   .house .windows-title,.house .windows-title[data-view] { left:50%; top:calc(var(--above)*.29); text-align:center }
-  .house .windows-title[data-view]:not([data-view=""]) { top:calc(var(--above)*.13) }
+  .house .windows-title[data-view]:not([data-view=""]) { top:calc(var(--above)*.24) }
   .clock { --dial:min(90cqw,64cqh) }
   .lyrics,.lyrics.verses {
     --space:calc((100cqh - var(--dial))/2); --step:calc(var(--space)*.17);
@@ -187,7 +209,7 @@
   .page-0 { left:32% }
   .page-1 { left:68% }
   .leaves .fold { font-size:min(3.3cqw,2.4cqh,17px); line-height:1.3 }
-  .leaves button { font-size:min(4.6cqw,24px); padding:0 }
+  .leaves button { font-size:clamp(19px,5.4cqw,25px); padding:0 }
 }
 @keyframes gentle-swing { from {rotate:-1.4deg} to {rotate:1.4deg} }
 @container stage (aspect-ratio < 6/5) and (aspect-ratio > 3/5) {
@@ -214,56 +236,75 @@
 }
 .chapter .fold { width:17.4em; max-width:84cqw }
 .chapter .fold,.interval { font-size:clamp(14px,1.2cqw,19px) }
-.interval { top:17%; width:19.5em; max-width:84cqw }
+.interval { top:14%; width:18.6em; max-width:84cqw }
 .land .firmament {
   mask-image:radial-gradient(ellipse 18em 10em at 50% 4em,transparent 25%,#000 91%)
 }
-.stratum .fold { width:11em }
+.stratum .fold { width:12em; letter-spacing:.04em }
 .echo .fold { width:min(17.4em,94cqw - var(--whale)); font-size:clamp(14px,1.14cqw,19px) }
 .echo { padding:0 }
-.crossing { width:min(19em,82cqw); line-height:1.55 }
-.ride .firmament { mask-image:linear-gradient(transparent 5%,#000 27%) }
-.sky-copy,.sea-copy {
-  width:11em; font-size:clamp(14px,1.16cqw,19px); transition:opacity .45s,top 1.25s;
-  z-index:3
+.crossing { width:min(17.4em,82cqw); line-height:1.65; touch-action:none }
+@container stage (aspect-ratio >= 6/5) {
+  .ride .east { translate:calc(-11cqw * var(--reading-space,0)) 0 }
+  .ride .west { translate:calc(11cqw * var(--reading-space,0)) 0 }
 }
-.sky-copy { left:18%; top:calc(var(--tide)*.23 + 1.5em); translate:-50% 0; opacity:clamp(0,(var(--lift) - .735)*14,1) }
-.sea-copy { left:76%; top:calc(var(--tide)*.23 + 54% + 1.5em); translate:-50% 0; opacity:clamp(0,(.5 - var(--lift))*14,1); color:#fff0d5 }
-.hauling :is(.sky-copy,.sea-copy) { transition:none }
+@container stage (aspect-ratio < 6/5) {
+  .ride .east,.ride .west { translate:0 calc(17cqh * var(--reading-space,0)) }
+}
+.ride .firmament { mask-image:radial-gradient(ellipse 17em 8em at 50% 20%,transparent 54%,#000 95%) }
+.sky-copy,.sea-copy { width:min(17.4em,34cqw); font-size:clamp(14px,1.16cqw,19px); translate:-50% 0 }
+.sky-copy { left:20%; top:calc(12% + 1.5em) }
+.sea-copy { left:75%; top:calc(55% + 1.5em) }
 .windows-title span { width:min(26em,var(--split)*.76) }
 .windows-title:where([data-view]:not([data-view=""])) span { width:min(18em,var(--split)*.58); font-size:14px }
-.windows-title:is([data-view=sun],[data-view=moon],[data-view=eye]) span { width:10em }
+
 .house .firmament { opacity:.5 }
 .windows-title:not([data-view]),.windows-title[data-view=""] { top:43% }
-.ending { left:50%; top:8%; color:#703719; font-size:clamp(14px,1.38cqw,22px) }
+.closing {
+  left:50%; top:12%; font-size:clamp(14px,1.18cqw,19px); letter-spacing:.08em;
+  color:color-mix(in srgb,#703719,#fff6de calc(var(--night)*100%))
+}
+.ending { left:50%; top:6%; color:#703719; font-size:clamp(14px,1.38cqw,22px) }
 .day-note { opacity:clamp(0,1 - var(--night)*2,1) }
 .night-note { opacity:clamp(0,var(--night)*2 - 1,1); color:#fff0cb }
 @container stage (aspect-ratio < 6/5) {
   .chapter { top:5% }
-  .interval { top:25% }
+  .interval { top:23% }
   .echo .fold { width:17.4em; max-width:63cqw; font-size:14px; line-height:1.55 }
   .echo { left:38%; top:26% }
   .sky-copy,.sea-copy {
-    writing-mode:vertical-rl; height:11em; width:auto; translate:-100% -50%; line-height:1.5;
+    writing-mode:vertical-rl; height:13.8em; width:auto; translate:-100% -50%; line-height:1.4;
     font-size:clamp(13px,3.5cqw,16px)
   }
-  .sky-copy { top:calc(var(--tide)*.4); left:22% }
-  .sea-copy { top:calc(var(--tide)*.4 + 50%); left:86% }
+  .sky-copy { top:23%; left:26% }
+  .sea-copy { top:62%; left:88% }
   .house .windows-title:is([data-view=""],:not([data-view])) { top:calc(var(--above)*.48) }
   .windows-title span { width:min(25em,86cqw); line-height:1.58 }
   .house .windows-title[data-view]:not([data-view=""]) span { width:min(20em,90cqw); font-size:14px }
   .house .windows-title button { min-height:30px }
-  .house .prospect svg,.house .prospect:is([data-scene=vines],[data-scene=desert]) svg { top:62%; height:62% }
-  .ending { top:8% }
+  .house .prospect svg,.house .prospect:is([data-scene=vines],[data-scene=desert],[data-scene=whale]) svg { top:69%; width:65%; height:42% }
+
 }
 @container stage (aspect-ratio < 4/5) {
-  .ending { top:77% }
+  .ending { top:73% }
+  .closing { top:79%; width:12em; white-space:normal; text-wrap:balance }
   .night-note { text-shadow:0 1px 4px #19394e }
 }
 @container stage (height < 510px) and (aspect-ratio >= 6/5) {
-  .crossing { top:10%; font-size:14px; line-height:1.4 }
+  .forest .vines { height:36cqh }
+  .submerged-line { top:45% }
+  .sea-copy { top:calc(45% + 1.4em); width:min(23.5em,43cqw); line-height:1.45 }
+  .ending { top:5% }
+  .closing { top:12%; font-size:13px }
+  .crossing { top:15%; font-size:14px; line-height:1.4 }
   .chapter .fold { width:26em; line-height:1.45 }
   .chapter button { font-size:18px }
-  .interval { top:14%; width:29em; line-height:1.45 }
-  .windows-title[data-view=whale] { top:12% }
+  .interval { top:14%; width:26em; line-height:1.3 }
+  .windows-title[data-view]:not([data-view=""]) { top:21% }
+}
+@container stage (aspect-ratio < 4/5) {
+  .ocean .whale { top:60% }
+  .ocean .bubbles { bottom:calc(38% + var(--whale)*.1) }
+  .ocean .shoal { top:73% }
+  .ocean .echo { top:30% }
 }
