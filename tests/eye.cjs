@@ -126,7 +126,15 @@ async function explore(browser, mobile) {
     assert.equal(await scene.locator(down).evaluate(el=>el.inert),true);
     assert.equal(await scene.locator(up).evaluate(el=>el.inert),false);
   };
-  await drag(sky.width*.42,sky.y+sky.height*.2,0,sky.height*.59);
+  await page.mouse.move(sky.width*.4,sky.y+sky.height*.4);
+  await page.mouse.wheel(0,300);
+  await page.mouse.wheel(0,300);
+  await page.waitForFunction(()=>document.querySelector('.ark').style.getPropertyValue('--time')==='1');
+  await checkSky('.moonrise','.sunset');
+  await page.mouse.wheel(0,-1000);
+  await page.waitForFunction(()=>document.querySelector('.ark').style.getPropertyValue('--time')==='0');
+  await checkSky('.sunset','.moonrise');
+  await drag(sky.width*.42,sky.y+sky.height*.2,0,sky.height*.65);
   await checkSky('.moonrise','.sunset');
   await visit('.moonrise','night');
   await page.keyboard.press('Escape');

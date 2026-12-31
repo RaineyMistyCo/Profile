@@ -365,9 +365,9 @@ window.Cycles = (() => {
     draw();
     tick(0);
   }
-  function flight(frame){
+  function flight(frame,reduce){
     const sun=frame.querySelector('.sunset'), moon=frame.querySelector('.moonrise');
-    let time;
+    let time,target,motion,dragging=false;
     function setArc(disc,t){
       const descent=clamp(t/.57,0,1)**2;
       disc.style.setProperty('--descent',descent);
@@ -384,10 +384,40 @@ window.Cycles = (() => {
       setArc(moon,1-time);
     }
     setTime(.21);
-    track(frame,()=>({start:time}),p=>setTime(p.start+p.dy/frame.clientHeight*1.65),()=>{});
+    function stopScroll(){
+      cancelAnimationFrame(motion);
+      target=null;
+    }
+    // 滚轮累加到上次的目标，手拖时从眼下的天色接手。
+    frame.addEventListener('wheel',e=>{
+      if(!e.deltaY||e.ctrlKey||e.metaKey||dragging||frame.inert||!ProfileWorld.exploring())return;
+      e.preventDefault();
+      const distance=clamp(frame.clientHeight*.9,480,900);
+      const unit=e.deltaMode===1?32:e.deltaMode===2?distance:1;
+      const next=clamp((target??time)+e.deltaY*unit/distance,0,1);
+      if(next===(target??time))return;
+      stopScroll();
+      if(reduce.matches)return setTime(next);
+      target=next;
+      const from=time,start=performance.now();
+      function tick(now){
+        if(frame.inert||!frame.isConnected||!ProfileWorld.exploring())return stopScroll();
+        const t=clamp((now-start)/220,0,1);
+        setTime(from+(next-from)*(1-(1-t)**3));
+        if(t<1)motion=requestAnimationFrame(tick);
+        else target=null;
+      }
+      motion=requestAnimationFrame(tick);
+    },{passive:false});
+    track(frame,()=>{
+      stopScroll();
+      dragging=true;
+      return {start:time};
+    },p=>setTime(p.start+p.dy/frame.clientHeight*1.65),()=>{dragging=false;});
     frame.onkeydown=e=>{
       if(e.key==='ArrowUp'||e.key==='ArrowDown'){
         e.preventDefault();
+        stopScroll();
         setTime(time+(e.key==='ArrowDown'?.1:-.1));
       }
     };
@@ -409,7 +439,7 @@ window.Cycles = (() => {
       if(name==='moon')mountTide(frame);
       if(name==='clock')mountClock(frame,reduce);
       if(name==='ride')mountRide(frame,reduce);
-      if(name==='ark')flight(frame);
+      if(name==='ark')flight(frame,reduce);
     }
   };
 })();
