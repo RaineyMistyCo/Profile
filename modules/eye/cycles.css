@@ -13,22 +13,31 @@ main > section[inert] * { animation-play-state:paused!important }
 .memory svg { transition:scale .25s }
 .memory:hover svg,.memory:focus-visible svg { scale:1.32 }
 @keyframes settle { from { opacity:0; scale:2.6 } }
-.tower::after,.winding::after,.gate::after,.crater::after,.dune-sun::after {
-  content:""; position:absolute; top:45%; left:50%; width:14px; height:14px;
+.tower::after,.winding::after,.gate::after,.dune-sun::after {
+  content:""; position:absolute; top:50%; left:50%; width:14px; height:14px;
   background:#fffbd1; clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);
   animation:spark 7s ease-in-out infinite both; animation-delay:var(--wait,0s); pointer-events:none
 }
 @keyframes spark { 0%,23%,100%{ opacity:0; transform:translate(-50%,-50%) scale(.2) } 10%{ opacity:.95; transform:translate(-50%,-50%) scale(1.35) rotate(90deg) } }
 
 .gate,.tower,.crater,.winding,.dune-sun { touch-action:none }
-.crater { position:absolute; left:40%; top:31%; width:20%; height:26% }
+.crater { position:absolute; left:50%; top:45%; translate:-50% -50%; width:14%; height:18%; min-height:38px; border-radius:50% }
+.plume { transform-origin:887px 348px; animation:waft 7s ease-in-out infinite alternate }
+@keyframes waft {
+  from { transform:skewX(4deg) scaleY(.94) }
+  to { transform:skewX(-5deg) scaleY(1.09) }
+}
+.vent { opacity:.56; transition:opacity .35s,filter .35s }
+.ridge:has(.crater:is(:hover,:focus-visible)) .vent {
+  opacity:1; filter:drop-shadow(0 0 8px #fff279) drop-shadow(0 0 20px #ff6b00)
+}
+.lava { stroke-dasharray:1; filter:drop-shadow(0 0 5px #ff4500) }
+.lava path,.cinders circle { opacity:0 }
 .winding { position:absolute; top:43%; left:68.4%; width:min(34cqw,28cqh); aspect-ratio:1; transform:translate(-50%,-50%);border-radius:50% }
-.winding:hover,.crater:hover { background:radial-gradient(closest-side,#ffdc7b66,transparent) }
+.winding:hover { background:radial-gradient(closest-side,#ffdc7b66,transparent) }
 .winding svg { animation:cog 42s linear infinite }
 @keyframes cog { to { rotate:1turn } }
 .strip .coast[inert] * { animation-play-state:paused }
-.panes button svg { transition:scale .5s }
-.panes button:hover svg { scale:1.13 }
 
 /* 日轮和地平线之间的距离由页高决定。 */
 .afterglow { background:linear-gradient(#0b1c32,#443955 61%,#d47552);opacity:var(--twilight,0) }
@@ -47,8 +56,9 @@ main > section[inert] * { animation-play-state:paused!important }
 @keyframes bob { to { transform:translateY(5%) rotate(3deg) } }
 /* 月球与水线共享一条竖向坐标。 */
 .night { --tide:62%; --lunar-x:72%; --lift:1 }
-.night .moon,.moon-halo { left:var(--lunar-x); width:var(--lunar); right:auto; top:calc(var(--tide) * .49); transform:translate(-50%,-50%) scale(var(--lift)); transition:top 1.25s,left 1.25s,transform 1.25s; aspect-ratio:1; border-radius:50%; touch-action:none; cursor:ns-resize }
+.night .moon,.moon-halo { left:var(--lunar-x); width:var(--lunar); right:auto; top:calc(var(--tide) * .49); transform:translate(-50%,-50%) scale(var(--lift)); transition:top 1.25s,left 1.25s,transform 1.25s; aspect-ratio:1; border-radius:50%; touch-action:none; cursor:grab }
 .night .moon { z-index:1 }
+.night .moon:active,.ark:active { cursor:grabbing }
 .moon-halo { position:absolute; background:#fff8ed; outline:1px solid #513f3070; outline-offset:5px }
 .moon-halo::before,.moon-halo::after { content:""; position:absolute; inset:-11%; border:1px dashed #5a351c55; border-radius:50% }
 .moon-halo::after { inset:-19%; border:1px solid #5a351c31 }
@@ -67,8 +77,8 @@ main > section[inert] * { animation-play-state:paused!important }
 .shine { position:absolute; width:min(28cqw,30cqh); left:var(--lunar-x); top:0; height:80%; translate:-50% 0; transition:left 1.25s; animation:glint 3s ease-in-out infinite alternate }
 @keyframes glint { to { opacity:.46 } }
 .skiff { position:absolute; width:min(22cqw,22cqh); bottom:calc(100% - 1.5cqh); left:13%; animation:bob 5s ease-in-out infinite alternate }
-.submerged { position:absolute; top:12%; left:7%; width:min(46cqw,42cqh); rotate:9deg; opacity:.97; animation:drift 9s ease-in-out infinite alternate }
-@keyframes drift { to { translate:11% 4%; rotate:3deg } }
+.submerged { position:absolute; top:45%; left:10%; height:min(64%,16cqh,18cqw); aspect-ratio:1881/836; translate:0 -50%; rotate:7deg; opacity:.97; animation:drift 9s ease-in-out infinite alternate }
+@keyframes drift { to { translate:12% -44%; rotate:2deg } }
 .hauling .moon,.hauling .moon-halo,.hauling .sea,.hauling .shine { transition:none }
 /* 海底的眼睛。 */
 .ocean .surface { position:absolute; inset:0; overflow:hidden }
@@ -143,11 +153,11 @@ main > section[inert] * { animation-play-state:paused!important }
   animation:current 12s ease-in-out infinite alternate; filter:brightness(calc(.73 + .27*var(--daylight)))
 }
 .river::after { content:""; position:absolute; inset:0; box-shadow:inset 0 1px 0 #ffefd8b3; background:linear-gradient(#b5edff24,transparent 18%) }
-.cyclist { position:absolute; top:var(--deck); left:34%; width:min(16cqw,18cqh); aspect-ratio:240/209; translate:-50% -100%; filter:drop-shadow(0 0 1px #fff1ce) }
+.cyclist { position:absolute; top:var(--deck); left:34%; width:min(13cqw,14.5cqh); aspect-ratio:240/209; translate:-50% -100%; filter:drop-shadow(0 0 1px #fff1ce) }
 .diver { position:absolute; bottom:3%; right:18%; width:min(37cqw,27cqh); animation:wander 11s ease-in-out alternate infinite; filter:drop-shadow(0 2px 2px #2844584d) }
 @keyframes wander { from { translate:-9cqw 0; rotate:-4deg } 55% { translate:0 -3cqh; rotate:2deg } to { translate:7cqw 0; rotate:-2deg } }
 @media(max-width:600px){
-  .submerged { width:52cqw;top:26% }
+  .submerged { height:min(60%,20cqw,16cqh) }
   .moon-halo,.night .moon { width:min(56cqw,36cqh) }
   .tendril button { width:min(23cqw,19cqh) }
   .whale .iris { width:4.2% }
@@ -155,11 +165,11 @@ main > section[inert] * { animation-play-state:paused!important }
   .day .far,.shore {height:min(18cqh,27cqw)}
   .orchard { width:58cqw }
   .overview .eye button { min-width:30px; min-height:30px }
-  .cyclist { width:min(24cqw,19cqh) }
+  .cyclist { width:min(19.5cqw,15cqh) }
 }
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after { animation:none!important; transition:none!important }
-  .tower::after,.winding::after,.crater::after,.gate::after,.dune-sun::after { display:none }
+  .tower::after,.winding::after,.gate::after,.dune-sun::after { display:none }
 }
 
 /* 走过的风景在鲸背上重逢。 */
@@ -169,19 +179,19 @@ main > section[inert] * { animation-play-state:paused!important }
 .visitor svg>path { transform-box:fill-box; animation:glisten 1.5s alternate infinite }
 .visitor svg>path:nth-child(odd) { animation-delay:-1.2s }
 @keyframes constellation { from { opacity:0; scale:.2; translate:-70% -10% } }
-.ark { background:linear-gradient(#fffdfa,#fff2d7 85%,#ffb474); --height:.5; touch-action:none; cursor:ns-resize }
+.ark { background:linear-gradient(#fffdfa,#fff2d7 85%,#ffb474); --height:.5; touch-action:none; cursor:grab }
 .ark button {touch-action:none}
 .vault { position:absolute; inset:0; background:linear-gradient(#071325,#17465f 60%,#f69e69);opacity:calc(var(--height)*var(--height)*var(--height)) }
 .vault i { position:absolute; width:var(--s);height:var(--s); border-radius:50%; background:#fff3c6; box-shadow:0 0 9px #ffe8c1; animation:glisten 2.4s alternate infinite }
 .cloudbank { position:absolute; bottom:calc(var(--height)*9% - 9%); height:min(32cqw,32cqh); width:100%; pointer-events:none }
 .cloudbank svg { overflow:hidden }
 .skycoin { position:absolute; top:calc(4% + var(--height)*30%); right:16%; width:min(27cqw,25cqh); opacity:calc(1.1 - var(--height)*.7); border-radius:50%; }
-.island { position:absolute; width:var(--arc); aspect-ratio:1200/690; top:calc(57% - var(--height)*19%); left:50%; translate:-50% -50%; animation:sailing 7s ease-in-out alternate infinite }
+.island { position:absolute; width:var(--arc); aspect-ratio:1200/690; top:calc(57% - var(--height)*19%); left:min(53%, 98% - var(--arc)*.5); translate:-50% -50%; animation:sailing 7s ease-in-out alternate infinite }
 .island button { position:absolute; aspect-ratio:2; overflow:hidden; transition:filter .26s }
 .island button:hover { filter:brightness(1.3) }
 .island .peak { width:42%; bottom:54%; left:27%; clip-path:polygon(0 0,100% 0,100% 100%,20% 100%) }
 .island .hamlet { width:22%; bottom:58%; left:55% }
-.island .wood { width:24%; bottom:50%; left:29% }
+.island .wood { width:36%; bottom:49%; left:24%; clip-path:polygon(0 100%,0 50%,32% 23%,55% 60%,68% 46%,100% 100%) }
 .ark-body { position:absolute; top:22%; width:100%; aspect-ratio:1881/836; pointer-events:none }
 .island .ark-eye { left:77%; top:47.9%; width:3%; aspect-ratio:1; border-radius:50%; translate:-50% -50%; box-shadow:0 0 0 2px #0f2437,0 0 0 3px #e9c989,0 0 12px #f9c97699 }
 .ark-eye img { position:absolute; left:-73.875%; top:-11.875%; width:198.125%; pointer-events:none }

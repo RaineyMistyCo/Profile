@@ -9,7 +9,26 @@ window.EyePlates = (() => {
   // 画稿的底边落在同一条地平线上，保留透明的天空。
   const ridge = (name,baseline) =>
     svg(`0 ${baseline-887} 1774 887`,image(name,1774,887),'xMidYMax meet',name);
-  const volcano = ()=>ridge('volcano',846);
+  function volcano(active=false){
+    if(!active)return ridge('volcano',846);
+    // 烟和山体在火口内重叠，山脚始终钉在原稿的地平线上。
+    const layer=(y,h)=>`<svg y="${y}" width="1774" height="${h}" overflow="hidden">
+      ${image('volcano',1774,887,0,-y)}</svg>`;
+    const streams=[
+      'M876 364C844 440 777 477 734 551S639 656 552 684Q478 725 328 791',
+      'M890 364C858 439 902 463 835 537S821 567 755 660',
+      'M907 364C932 459 955 487 988 531S996 591 1058 645',
+      'M921 360Q972 441 1004 467C1088 526 1049 548 1144 614Q1214 678 1334 707'
+    ];
+    return svg('0 -41 1774 887',`<g class="plume">${layer(0,348)}</g>${layer(343,544)}
+      <path class="vent" fill="#ffea84" d="M840 357Q881 349 932 357Q902 371 840 357"/>
+      <g class="lava" fill="none" stroke="#ffed8e" stroke-linecap="round">
+        ${streams.map((d,i)=>`<path pathLength="1" stroke-width="${[6,3,4,3][i]}" d="${d}"/>`).join('')}
+      </g>
+      <g class="cinders" stroke="#ad340e" stroke-width="1.6">
+        ${many(22,i=>`<circle cx="${887+Math.sin(7*i)*34}" cy="358" r="${3+i%4}" fill="${i%2?'#f66519':'#ffcb49'}"/>`)}
+      </g>`,'xMidYMax meet','volcano');
+  }
   const woods = ()=>svg('0 -282 1983 991.5',image('pine-path',1983,793),'xMidYMax meet','woods');
   const rocks = dry=>dry ? svg('0 274 2172 222',image('scree',2172,724),'none') :
     svg('0 372 2172 240',image('basalt',2172,724),'none');
@@ -57,7 +76,7 @@ window.EyePlates = (() => {
       land:['558 194 654 654','volcano',1774,887],
       vines:['310 32 630 630','pine-path',1983,793],
       house:['-8 52 775 775','town',1774,887],
-      whale:['62 -450 1780 1780','whale',1881,836]
+      whale:['1055 -122 872 872','whale',1881,836]
     };
     const [box,name,w,h]=crops[id];
     return svg(box,image(name,w,h));
@@ -115,32 +134,58 @@ window.EyePlates = (() => {
   }
 
   // 两层拱窗。窗楣、柱和檐口与 CSS 网格共用 1000 × 1000 的立面。
+  let houseId=0;
   function masonry(){
+    const stucco='stucco-'+houseId++;
+    const plaster=`<defs><pattern id="${stucco}" width="117" height="91" patternUnits="userSpaceOnUse">
+      <rect width="117" height="91" fill="#ffdbab"/>
+      <path stroke="#934024" stroke-width="2" stroke-linecap="round" opacity=".48"
+        d="${many(88,i=>`M${i*61%117} ${(i*i*17+13*i)%91}l${1+i%4} -${i%3}`)}"/>
+      <path stroke="#fff6d3" stroke-width="2" opacity=".75"
+        d="${many(36,i=>`M${i*17%117} ${(i*i*37)%91}l6 -2`)}"/>
+      </pattern></defs>`;
     const cornice = y=>`<g transform="translate(0 ${y})">
+      <path stroke="#73301d" opacity=".45" d="M0 28H1000v22H0Z" fill="#864327"/>
+      <path stroke="#482222" opacity=".65" d="${many(166,j=>`M${j*6} 28l-6 ${12+j%4*2}`)}"/>
       <path fill="#894632" d="M-20 0h1040l-24 29H4Z"/>
       <path fill="#ffe3b4" d="M-23 -8h1046V6H-23Z M-8 17h1016v8H-8Z"/>
       <path d="M-22 1H1022 M0 29H1000"/>
       <path stroke="#f7cea0" stroke-dasharray="8 8" stroke-width="9" d="M0 11H1000"/>
       </g>`;
     const windowFrame = i=>`<g transform="translate(${194+(i%3)*306} ${184+Math.floor(i/3)*454})">
-      <path fill="#ffe2b0" d="M-129 285V0a129 129 0 1 1 258 0V285Z"/>
+      <path fill="#fff1cd" d="M-129 285V0a129 129 0 1 1 258 0V285Z"/>
+      <path stroke="#bc7954" stroke-width="7" d="M-125 278V0a125 125 0 0 1 250 0V278"/>
+      <path stroke="#663220" stroke-width="12" d="M-105 277V0a105 105 0 0 1 210 0V277"/>
       <path d="M-119 280V0a119 119 0 1 1 238 0V280 M-109 281V0a109 109 0 1 1 218 0V281"/>
       ${many(19,j=>`<path transform="rotate(${j*10-90})" d="M0 -128v18"/>`)}
       <path fill="#fff2d3" d="M-16 -138h32l-6 34h-20Z M-134 -6h268v14h-268Z M-138 277h276v13h-276Z"/>
       <path fill="#975337" d="M-138 290h276l-12 7h-252Z"/>
       <path stroke-width="6" stroke-dasharray="2 5" d="M-115 10V277 M117 10V277"/>
       </g>`;
-    return svg('0 0 1000 1000',`<g stroke="#4a281d" stroke-width="2" fill="none" stroke-linejoin="round">
-      <path fill="#edaa77" d="M0 0h1000v1000H0Z"/>
-      <path stroke="#77351e" opacity=".43" stroke-width="1.3" d="${many(56,i=>
-        `M0 ${i*18}h1000M${i%2?0:23} ${i*18}`+'v18m46 -18'.repeat(22))}"/>
-      <path fill="#ce5021" d="M-37 -11L120 -107H880L1037 -11Z"/>
-      <path stroke="#752014" stroke-width="3" d="${many(87,i=>`M${122+i*8.8} -106L${-34+i*12.4} -11`)}"/>
-      <path stroke="#ffb75a" stroke-width="2" d="${many(86,i=>`M${127+i*8.8} -105L${-30+i*12.4} -11`)}"/>
-      <path stroke="#571b13" stroke-dasharray="9 2" stroke-width="7" d="M111 -107H889"/>
+    // 瓦沟顺着四坡屋顶排布，背光的斜面压一层交叉排线。
+    const roof=`<path fill="#da6025" d="M-37 -11L151 -105H849L1037 -11Z"/>
+      <path fill="#a53c20" d="M151 -105L-37 -11H242Z"/>
+      <path fill="#f78832" d="M849 -105L754 -11H1037Z"/>
+      ${many(6,i=>{
+        const y=-105+i*15.6, x=151-i*31;
+        return `<path stroke="#76240e" stroke-width="2.4" d="M${x} ${y}H${1000-x}"/>
+          <path stroke="#ffac50" stroke-width="2" d="M${x} ${y+3}H${1000-x}"/>`;
+      })}
+      <path stroke="#732811" stroke-width="2.6" stroke-dasharray="10 3" d="${many(72,i=>
+        `M${152+i*9.8} -104l${i*5.1-183} 92`)}"/>
+      <path stroke="#552419" stroke-width="10" d="M152 -104L243 -11 M849 -104L754 -11 M143 -105H857"/>
+      <path stroke="#ff9e49" stroke-width="5" d="M152 -106L243 -13 M849 -106L754 -13 M143 -106H857"/>
+      <path fill="#e6995d" d="M728 -86v-58l11 -7h33v66l-11 5h-33Z M723 -140h44v8h-44Z"/>
+      <path fill="#874025" d="M761 -80v-60l11 -11v65Z"/>
+      <path fill="#be4b24" d="M721 -141l24 -16l29 9l-10 8Z"/>`;
+    return svg('0 0 1000 1000',plaster+`<g stroke="#4a281d" stroke-width="2" fill="none" stroke-linejoin="round">
+      <path fill="url(#${stucco})" d="M0 0h1000v1000H0Z"/>
+      ${roof}
       ${many(4,i=>`<g transform="translate(${i*306+41} 0)">
-        <path fill="#ffdba5" d="M-16 0h32V1000h-32Z"/>
+        <path fill="#fff0ce" d="M-16 0h32V1000h-32Z"/>
+        <path stroke="#8b5132" stroke-width="7" d="M12 0V1000"/>
         <path d="M-10 0V1000M5 0V1000M9 0V1000M14 0V1000"/>
+        ${[37,470,527,942].map(y=>`<path fill="#fbd39c" d="M-22 ${y}h44v8h-44Z m3 8h38v9h-38Z"/>`).join('')}
       </g>`)}
       ${many(6,windowFrame)}
       ${cornice(-6)+cornice(491)+cornice(964)}

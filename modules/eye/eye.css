@@ -46,13 +46,15 @@ main svg:where(:not(svg svg)) { display:block; width:100%; height:100%; overflow
 .hinterland svg:nth-child(even) { scale:-1 1 }
 .foothills { position:absolute; width:100%; bottom:100%; height:min(20cqw,24cqh); pointer-events:none }
 .ridge { width:var(--span); aspect-ratio:2; position:absolute; left:50%; bottom:100%; transform:translateX(-50%) }
-.outcrop { position:absolute; left:-50%; width:calc(200% + 1px); height:80%; overflow:hidden; z-index:2 }
+.outcrop { position:absolute; left:calc(-50% - 1px); width:calc(200% + 2px); height:80%; overflow:hidden; z-index:2;
+  background:#a8431b url(../../assets/etchings/strata.webp) center/cover }
 .strip::after { content:""; position:absolute; width:100%; top:-1px; border-top:2px solid #36251d; z-index:3; pointer-events:none }
-.outcrop { background:#a8431b url(../../assets/etchings/strata.webp) center/cover }
 .outcrop canvas,.cutaway { position:absolute; inset:0; width:100%; height:100% }
 .cutaway .winding { --diameter:min(34cqw,27cqh); width:var(--diameter); top:calc(var(--lip,59%) - var(--diameter)*.30); left:var(--shaft-x,63%) }
 .caravan { position:absolute; left:43%; top:69%; width:19%; height:18%; cursor:pointer }
-.gate { position:absolute; bottom:0; left:12%; width:76%; height:55% }
+.gate { position:absolute; bottom:0; left:12%; width:76%; height:72%; clip-path:polygon(0 100%,0 54%,26% 0,58% 41%,84% 24%,100% 80%,100% 100%) }
+.land .woods { transition:filter .45s }
+.ridge:has(.gate:is(:hover,:focus-visible)) .woods { filter:brightness(1.08) saturate(1.2) }
 /* 每道近岩完整跨过两地之间的接缝，轮廓不在画幅边界截断。 */
 .bluffs { position:absolute; left:100%; bottom:100%; width:66%; height:calc(var(--span)*.061); translate:-59% 0; z-index:1 }
 .bluffs svg { overflow:hidden }
@@ -66,32 +68,66 @@ main svg:where(:not(svg svg)) { display:block; width:100%; height:100%; overflow
 
 /* 窗户独立于砖墙，放大立面后仍是同一组位置。 */
 .tower,.facade { position:absolute; aspect-ratio:1; width:29%; bottom:0; left:44% }
-.land .tower { cursor:zoom-in; z-index:1 }
+.land .tower { cursor:zoom-in; z-index:1; transition:scale .45s; transform-origin:bottom }
+.tower::before { content:""; position:absolute; inset:-16% -4% 99%; clip-path:polygon(0 100%,17% 28%,70% 28%,70% 0,76% 0,76% 28%,83% 28%,100% 100%) }
+.land .tower:is(:hover,:focus-visible) { scale:1.035 }
+.tower .panes { pointer-events:none }
 .facade { width:var(--building); right:0; bottom:48%; left:auto; transform:translateY(50%) }
 .house .foothills { bottom:0 }
 .house .firmament { left:66%; top:12% }
 .panes { position:absolute; inset:8% 9%; display:grid; grid-template:repeat(2,minmax(0,1fr))/repeat(3,minmax(0,1fr)); gap:8% 12% }
-.panes>* { border-radius:50% 50% 0 0 / 27% 27% 0 0; background:#18374a; border:1px solid #372c23; position:relative; overflow:hidden }
-.panes>*::after {
+.panes [data-print] {
+  position:relative; overflow:hidden; border-radius:50% 50% 0 0 / 27% 27% 0 0; border:1px solid #372c23;
+  background:linear-gradient(#7193a4,#ffeabe 60%,#ffa15a); transition:filter .4s
+}
+.panes [data-print]::after {
   content:""; position:absolute; inset:0; pointer-events:none;
   background:linear-gradient(#392419,#392419) center / max(1px,2%) 100% no-repeat,
              linear-gradient(#392419,#392419) 0 27% / 100% max(1px,2%) no-repeat;
-  box-shadow:inset 2px 3px 6px #32211555
+  box-shadow:inset 2px 3px 7px #32211588
 }
-.panes i { opacity:.92 }
-.tower:hover { filter:brightness(1.08) }
-.panes svg { overflow:hidden }
-.panes [data-print] { background:#fff9ee }
+.panes svg { overflow:hidden; pointer-events:none }
+.panes [data-print] svg { position:absolute; inset:0; transition:scale .6s }
+.panes button:is(:hover,:focus-visible) svg { scale:1.13 }
+.panes button:is(:hover,:focus-visible),.tower:is(:hover,:focus-visible) i { filter:brightness(1.12) }
 .panes [data-print=whale] { background:#003662 url(../../assets/etchings/depths.webp) 43% center/auto 100% }
 .panes [data-print=whale] svg { width:158%; margin-left:-54% }
-.panes [data-print=vines] { background:#fbefd2 url(../../assets/etchings/pine-path.webp) 50% 128%/320% auto no-repeat }
-.panes [data-print=vines] svg { width:220%; margin-left:-60%; height:56%; position:absolute; top:0 }
-.panes [data-print=desert] svg { width:290%; margin-left:-110% }
-.panes [data-print=eye] svg { translate:0 7% }
-.panes [data-print=sun] svg,.panes [data-print=moon] svg { translate:0 7% }
+.panes [data-print=vines] { background:url(../../assets/etchings/pine-path.webp) 50% 128%/320% auto no-repeat,linear-gradient(#57756d,#fbefd2 60%) }
+.panes [data-print=vines] svg { width:220%; margin-left:-60%; height:56% }
+.panes [data-print=desert] { background:linear-gradient(#863524,#ffbf6f 40%,#fff1be 70%) }
+.panes [data-print=desert] svg { width:436%; margin-left:-133%; height:122%; top:-22% }
+.panes [data-print=moon] { background:linear-gradient(#19334e,#90afbf 33%,#ffebc8 86%) }
+.panes [data-print=eye] { background:radial-gradient(ellipse,#daab6e,#284a61 53%,#0a2035) }
+.panes [data-print=eye] svg { translate:0 5%; width:93%; margin-left:3.5% }
+.panes :is([data-print=sun],[data-print=moon]) svg { width:79%; margin-left:10.5% }
+.panes [data-print=sun]::before,.panes [data-print=moon]::before {
+  content:""; position:absolute; inset:auto 0 0; height:29%; background:url(../../assets/etchings/horizon.webp) 21% 53%/500% auto
+}
+.panes [data-print=moon]::before { height:25%; background:url(../../assets/etchings/depths.webp) center top/320% auto }
 .panes button:focus-visible { outline:3px solid #fff4ae }
-.dune-sun { position:absolute; left:67.2%; top:44%; width:16%; aspect-ratio:1; border-radius:50%; transform:translate(-50%,-50%) }
-.dune-sun:hover { box-shadow:0 0 26px #e79034 }
+
+/* 六扇窗共用楼外的天空。窄屏的星体移到屋顶之上，山林仍落在地平线上。 */
+.prospect {
+  position:absolute; left:calc(-1 * var(--split) - var(--building)*.09); top:calc(50% - 52cqh);
+  width:var(--split); height:100cqh; pointer-events:none; opacity:0; translate:0 5%;
+  transition:opacity .32s,translate .68s
+}
+.panes button:is(:active,:focus-visible) + .prospect,
+.panes:not(:has(:focus-visible)) button:hover + .prospect { opacity:1; translate:0 0; transition-delay:.08s }
+.prospect svg { position:absolute; width:63%; height:60%; left:50%; top:46%; translate:-50% -50% }
+.prospect[data-scene=whale] svg { width:95%; rotate:-9deg }
+.prospect[data-scene=vines] svg,.prospect[data-scene=desert] svg {
+  width:100%; height:auto; top:auto; bottom:0; translate:-50% 0
+}
+.prospect[data-scene=vines] svg { left:36%; width:128% }
+@media(orientation:portrait) {
+  .prospect { width:100cqw; height:calc(52cqh - var(--building)*.67) }
+  .prospect:is([data-scene=vines],[data-scene=desert]) { height:100cqh }
+  .prospect:is([data-scene=vines],[data-scene=desert]) svg { width:100%; height:calc(48cqh - var(--building)*.52); left:50% }
+}
+.dune-sun { position:absolute; left:67.2%; top:44%; width:16%; aspect-ratio:1; border-radius:50%; translate:-50% -50%; transition:filter .4s }
+.dune-sun:is(:hover,:focus-visible) { filter:drop-shadow(0 0 13px #e79034) }
+.dune-sun:is(:hover,:focus-visible) svg { animation:revolve 22s linear infinite }
 .vines { height:var(--canopy); width:100%; position:absolute }
 .whale { width:var(--whale); position:absolute; left:-3%; top:50%; transform:translateY(-50%); aspect-ratio:1411/836 }
 .sun,.moon { position:absolute; aspect-ratio:1 }

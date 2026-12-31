@@ -62,6 +62,11 @@ async function explore(browser, mobile) {
     await page.waitForFunction(x=>document.querySelector('.journey').getAttribute('transform')!==x,start);
   }else assert.equal(await arrival.getAttribute('transform'),null);
   await visit('[data-go="moon"]','night');
+  assert.equal(await scene.locator('.moon').evaluate(el=>getComputedStyle(el).cursor),'grab');
+  await visit('.moon','night');
+  const shallow=await scene.locator('.sea').boundingBox();
+  const whale=await scene.locator('.submerged').boundingBox();
+  assert(whale.y>shallow.y && whale.y+whale.height<shallow.y+shallow.height,'whale out of water at low tide');
   const before = await point('.moon');
   await drag(...before,0,-101);
   await wait();
@@ -112,7 +117,18 @@ async function explore(browser, mobile) {
   assert(riding.every((p,i)=>p.angle!==resting[i].angle),'pedals stopped');
   await visit('.cyclist','overview');
   await visit('.visitor','ark');
+  assert.equal(await scene.locator('.peak image').count(),1,'duplicate sun behind whale');
   await visit('.hamlet','house');
+  if(!mobile){
+    await page.keyboard.press('Tab');
+    await wait();
+    assert.equal(await scene.locator('.prospect[data-scene=whale]').evaluate(el=>getComputedStyle(el).opacity),'1');
+    await page.keyboard.press('Shift+Tab');
+    await page.mouse.click(20,230);
+    await scene.locator('[data-window=moon]').hover();
+    await wait();
+    assert.equal(await scene.locator('.prospect[data-scene=moon]').evaluate(el=>getComputedStyle(el).opacity),'1');
+  }
   await visit('[data-window="desert"]','land');
   const [width,height]=[page.viewportSize().width,page.viewportSize().height];
   // Start in the desert, pause halfway to the city, then complete a circuit.
@@ -139,6 +155,7 @@ async function explore(browser, mobile) {
     if(i===8)assert(Math.abs(await xOf('.dune-sun')-sun)<2,'landscape did not wrap');
   }
   assert(Math.abs(await xOf('.tower')-width/2)<pitch*.15);
+  assert.equal(await scene.locator('.tower').evaluate(el=>getComputedStyle(el).cursor),'zoom-in');
   const bars=await scene.locator('.tower .panes i').evaluateAll(windows=>
     windows.map(el=>getComputedStyle(el,'::after').backgroundSize));
   assert.equal(bars.length,6);
@@ -149,6 +166,18 @@ async function explore(browser, mobile) {
   await visit('[data-window="eye"]','overview');
   await page.waitForFunction(()=>document.querySelectorAll('main > section').length===1);
   assert.equal(await scene.locator('.imprint').count(),1);
+  await visit('.eye [data-go="land"]','land');
+  const crater=await point('.crater');
+  await drag(...crater,-80,0,100);
+  assert((await point('.crater'))[0]<crater[0]-70,'cannot drag from the crater');
+  assert.equal(await scene.locator('.lava').evaluate(el=>el.getAnimations({subtree:true}).length),0);
+  // The eruption stays on the land scene. Only the buried wheel leads to the clock.
+  if(mobile)await page.touchscreen.tap(...await point('.crater'));
+  else await page.mouse.click(...await point('.crater'));
+  assert.equal(await scene.getAttribute('class'),'land');
+  assert.equal(await scene.locator('.lava').evaluate(el=>el.getAnimations({subtree:true}).length),4);
+  await page.keyboard.press('Escape');
+  await wait();
   await visit('.eye [data-go="strata"]','land');
   await visit('.coast:not([inert]) .winding','clock');
   await visit('.hub','overview');

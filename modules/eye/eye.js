@@ -7,12 +7,12 @@
   const stack = [];
   const visited = new Set();
   const {terrain, horizon} = plan;
-  function viewThrough(id) {
+  function viewThrough(id,outside=false) {
     switch(id){
-      case 'eye': return '<svg viewBox="591 95 800 800"><image width="1585" height="992" href="assets/atlas/eye.png"/></svg>';
+      case 'eye': return '<svg viewBox="591 95 800 800"><image width="1585" height="992" href="assets/atlas/eye.png" style="clip-path:circle(389px at 991px 494px)"/></svg>';
       case 'whale': return art.whale(true);
-      case 'vines': return art.vines(true);
-      case 'desert': return art.dunes();
+      case 'vines': return outside?art.woods():art.vines(true);
+      case 'desert': return art.dunes(outside);
       default: return art.sky(id==='moon');
     }
   }
@@ -113,10 +113,15 @@
       `<circle cx="${x+Math.sin(4*i)*8}" cy="${y}" r="${1.4+i%3*.65}" fill="${color}"
         style="--lag:-${i*.71}s;--wind:${8+i*4}px"/>`).join('');
   }
-  function panes(full) {
-    return art.masonry()+'<div class="panes">'+plan.windows.map(([id,label])=>full?
-      `<button aria-label="${label}" data-window="${id}" data-print="${id}">${viewThrough(id)}</button>`:
-      `<i data-print="${id}">${viewThrough(id)}</i>`).join('')+'</div>';
+  function panes(full){
+    const windows=plan.windows.map(([id,label])=>{
+      const view=viewThrough(id);
+      if(!full)return `<i data-print="${id}">${view}</i>`;
+      // 窗内是局部，窗外借同一景物展开。预览不拦截下一扇窗的点击。
+      return `<button aria-label="${label}" data-window="${id}" data-print="${id}">${view}</button>
+        <span aria-hidden="true" class="prospect" data-scene="${id}">${viewThrough(id,true)}</span>`;
+    });
+    return art.masonry()+'<div class="panes">'+windows.join('')+'</div>';
   }
   // 两幅岩层首尾相接。保留铜轮前红岩的真实轮廓，和画稿用同一个投影。
   const strata=new Image();
@@ -130,29 +135,31 @@
     const ridge=[72,70.6,69,67.7,66.7,65.7,64.8,64,63.2,62.6,62,61.8,61.6,
       61.8,62,62.4,62.6,62.6,62.6,62.4,62,61.6,61,60.2,59.2,58.2,56.8,55.4,
       54,52.6,51.4,50.4,49.8,49.2,49,48.8,49,49.2,49.6,50,50.2,50.4,50.4,50.2];
-    // 端点处取样的横向速度降为零，叠加跨缝的长波，使地层在接缝处继续倾斜。
-    const edge=t=>t<.16?t*t*(.32-t)/(.16*.16):t;
+    // 只在折返点附近弯折，绝大部分画幅按原速取样。
+    // 沿岩脉斜率校正两端的高度，保持长波穿过接缝的方向。
+    const turn=t=>t*Math.max(0,1-t/.045)**2;
+    const bend=x=>Math.max(0,1-x/.10)**3/30;
     section.querySelectorAll('.outcrop').forEach((tile,i)=>{
       const canvas=tile.querySelector('canvas');
       const ctx=canvas.getContext('2d');
       const width=canvas.width=1920, height=canvas.height=880;
-      const depth=t=>{
+      const project=t=>{
         const phase=Math.PI*(i+t);
-        return .08+span*span*(.041*Math.sin(4*phase)+.023*Math.sin(3*phase));
-      };
-      const sample=t=>{
-        const u=i?1-t:t;
-        return .63+span*((u<.5?edge(u):1-edge(1-u))-.63);
+        const x=i?1-t:t;
+        const u=x-turn(x)+turn(1-x);
+        const tilt=bend(u)-(.3+.65*(1-span))*bend(1-u);
+        const wave=.041*Math.sin(4*phase)+.023*Math.sin(3*phase);
+        return {source:.63+(span-.005)*(u-.63), depth:.08+span*tilt+span*span*wave};
       };
       for(let col=0;col<width;col++){
-        const t=(col+.5)/width;
-        const x=clamp(sample(t)*(strata.width-1),0,strata.width-1);
-        ctx.drawImage(strata,x,depth(t)*strata.height,1,.84*strata.height,col,0,1,height);
+        const {source,depth}=project((col+.5)/width);
+        ctx.drawImage(strata,source*(strata.width-1),depth*strata.height,1,.84*strata.height,col,0,1,height);
       }
       const lip=t=>{
-        const k=clamp(sample(t)*100-39,0,ridge.length-1);
+        const {source,depth}=project(t);
+        const k=clamp(source*100-39,0,ridge.length-1);
         const y=ridge[Math.floor(k)]*(1-k%1)+ridge[Math.ceil(k)]*(k%1);
-        return (y-100*depth(t))/.84;
+        return (y-100*depth)/.84;
       };
       const points=Array.from({length:101},(_,j)=>j+'% '+lip(j/100).toFixed(2)+'%');
       const front=tile.querySelector('.cutaway');
@@ -163,11 +170,37 @@
     });
   }
   strata.onload=()=>main.querySelectorAll('.land').forEach(layStrata);
+  function erupt(button){
+    const mountain=button.parentElement.querySelector('.volcano');
+    // 沿原画的四条沟槽依次点亮。减少动态效果时只保留短暂的亮纹。
+    mountain.querySelectorAll('.lava path').forEach((line,i)=>{
+      line.getAnimations().forEach(a=>a.cancel());
+      if(reduce.matches){
+        line.animate({opacity:[.9,.9]},1100);
+        return;
+      }
+      line.animate([
+        {strokeDashoffset:1,opacity:1},
+        {strokeDashoffset:0,opacity:1,offset:.68},
+        {strokeDashoffset:0,opacity:0}
+      ],{duration:3200+i*200,delay:[150,50,320,240][i],easing:'ease-out'});
+    });
+    if(reduce.matches)return;
+    mountain.querySelectorAll('.cinders circle').forEach((dot,i)=>{
+      dot.getAnimations().forEach(a=>a.cancel());
+      const dx=Math.cos(i*2.4)*255, height=92+(i*47)%206;
+      dot.animate(Array.from({length:17},(_,j)=>{
+        const t=j/16;
+        return {translate:`${dx*t}px ${4*height*t*(t-1)+65*t}px`,opacity:Math.min(1,4*(1-t))};
+      }),{duration:Math.sqrt(height)*103,delay:(i*67)%480});
+    });
+  }
   function land(){
     const scenes = [
-      art.volcano()+'<button class="crater" data-go="clock" aria-label="探入火山口"></button>',
+      art.volcano(true)+'<button class="crater" aria-label="唤醒火山"></button>',
       art.woods()+'<button class="gate" data-go="vines" aria-label="进入森林"></button>',
-      art.dunes()+'<button class="caravan" data-go="ride" aria-label="跟随驼队走上长桥"></button><button class="dune-sun" data-go="sun" aria-label="转动太阳"></button>',
+      art.dunes(false)+'<button class="caravan" data-go="ride" aria-label="跟随驼队走上长桥"></button>'+
+        '<button class="dune-sun" data-go="sun" aria-label="转动太阳">'+art.sky(false)+'</button>',
       art.skyline()+'<button class="tower" data-go="house" aria-label="打开楼房">'+panes(false)+'</button>'
     ];
     const ground=`<div class="outcrop"><canvas aria-hidden="true"></canvas><div class="cutaway">
@@ -376,7 +409,7 @@
       if(name==='ride'){
         animate(frame.querySelector('.views'),{translate:'-43% 0'},{translate:'-50% 0'},1100);
       }
-    }else if(trigger?.matches('[data-window], .planet, .winding, .crater, .visitor, .memory, [data-pull], .pearl, .wreck')){
+    }else if(trigger?.matches('[data-window], .planet, .winding, .visitor, .memory, [data-pull], .pearl, .wreck')){
       const a=trigger.getBoundingClientRect();
       const cx=a.x+a.width/2,cy=a.y+a.height/2;
       const circle=r=>'circle('+r+'px at '+cx+'px '+cy+'px)';
@@ -411,6 +444,7 @@
     if(!ProfileWorld.exploring())return;
     const b=e.target.closest('button');
     if(!b)return;
+    if(b.matches('.crater'))return erupt(b);
     const d=b.dataset;
     if(d.go)go(d.go,b);
     if(d.window==='desert')go('land',b,2);

@@ -15,7 +15,7 @@ window.SkyWhale = (() => {
   }
   function scene(visited){
     const art=EyePlates;
-    const mountain=visited.has('land')?art.volcano():art.dunes();
+    const mountain=visited.has('land')?art.volcano():art.dunes(false);
     return `<div class="vault">${many(138,i=>`<i style="left:${i*173%101}%;top:${i*113%97}%;--s:${i%6?2:4}px;animation-delay:-${i*.7}s"></i>`)}</div>
       <div class="cloudbank">${art.hills()}</div>
       <button class="skycoin" data-go="sun" aria-label="日轮">${art.sky(false)}</button>
