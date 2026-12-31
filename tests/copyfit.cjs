@@ -14,7 +14,6 @@ function stressCopy(copy){
   copy.intro=[fill(150)];
   for(const item of copy.land)item[1]=fill(250);
   copy.between.fill(fill(120));
-  for(const item of copy.strata)item[1]=fill(50);
   for(const item of copy.leaves)item.splice(1,2,fill(50),fill(50));
   copy.dial=copy.dial.map(()=>[fill(6),fill(14)]);
   copy.sun.fill(fill(12));
@@ -69,11 +68,8 @@ async function measure(browser,[width,height]){
     await record('gap'+i,'.interval',i===0);
   }
   await back();
-  await press('.eye [data-go=strata]');await press('.stratum button');
-  for(let i=0;i<4;i++){
-    if(i)await page.keyboard.press('ArrowRight');
-    await record('rock'+i,'.stratum .fold',i===0);
-  }
+  await press('.eye [data-go=strata]');
+  if(await scene.locator('.stratum').count())throw Error('Unexpected underground text');
   await back();
   await press('.eye [data-go=moon]');await record('sky','.sky-copy');await press('.moon');await press('.moon');await record('sea','.sea-copy');
   await press('.submerged');await press('.echo button');await record('whale','.echo .fold');
@@ -88,7 +84,7 @@ async function measure(browser,[width,height]){
     await press('.page-'+i+' button');await record('leaf'+i,'.page-'+i+' .fold');await press('.page-'+i+' button');
   }
   await press('[data-pull=sun]');
-  for(let i=0;i<6;i++){
+  for(let i=0;i<4;i++){
     if(i)await scene.locator('.sun').press('ArrowLeft');
     await record('sun'+i,'.sun-type span:nth-child('+(i+1)+')',i===0);
   }
@@ -108,11 +104,10 @@ async function measure(browser,[width,height]){
   }
   await press('.cyclist');
   await press('.memory[data-go=house]');await record('hall','.windows-title span');
-  for(let i=0;i<6;i++){await press('.windows-title button');await record('win'+i,'.windows-title span',i===0||i===2);}
+  for(let i=0;i<6;i++){await press('.windows-title button');await record('win'+i,'.windows-title span',i===0||i===1||i===2||i===5);}
   await press('[data-window=eye]');await press('.visitor');await record('day','.day-note');
   for(let i=0;i<9;i++)await page.keyboard.press('ArrowDown');
   await record('night','.night-note');
-  await record('closing','.closing',false);
   await page.close();
   return [width,results];
 }

@@ -107,7 +107,7 @@ async function explore(browser, mobile) {
   assert.equal(await scene.locator('[data-pull="clock"] image').getAttribute('href'),'assets/etchings/gear.webp');
   await visit('[data-pull="sun"]','day');
   const firstWord=scene.locator('.sun-type span').first();
-  for(let i=0;i<(mobile?4:1);i++) await scene.locator('.sun').press('ArrowRight');
+  for(let i=0;i<(mobile?3:1);i++) await scene.locator('.sun').press('ArrowRight');
   await page.waitForFunction(el=>Number(el.style.opacity)<.1,await firstWord.elementHandle());
   await visit('.sun','day');
   await page.waitForFunction(()=>document.querySelector('.sun svg')?.style.rotate);
