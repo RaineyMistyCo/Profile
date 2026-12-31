@@ -332,7 +332,8 @@ window.Cycles = (() => {
     const pedal=EyeRider.mount(rider);
     let miles=0,velocity=0,last,held=false;
     const thoughts=EyeLettering.bridge(frame,reduce);
-    let pace;
+    // 骑行决定风景和文字的位置，换段不参与计速。
+    const pace=.000055;
     const stops=[...frame.querySelectorAll('.views .coast')];
     const span=()=>frame.clientWidth;
     // 入场时物体正在缩放，轮距和拱桥的平铺周期只取布局尺寸。
@@ -346,7 +347,7 @@ window.Cycles = (() => {
     function draw(){
       const h=frame.clientHeight;
       const phase=miles*Math.PI/2;
-      pace=thoughts(miles);
+      thoughts(miles);
       frame.style.setProperty('--daylight',.5+.5*Math.cos(phase));
       frame.style.setProperty('--sun-y',(.08+.58*(1-Math.cos(phase)))*h+'px');
       frame.style.setProperty('--moon-y',(.08+.58*(1+Math.cos(phase)))*h+'px');
@@ -381,14 +382,18 @@ window.Cycles = (() => {
     watcher.observe(frame);
     watcher.observe(rider);
     watcher.observe(bridge);
-    track(frame,()=>{held=true;return {start:miles};},(p,e)=>{
+    track(frame,e=>{
+      held=!e.target.closest('.crossing');
+      return {start:miles};
+    },(p,e)=>{
+      if(!held){p.start=miles;held=true;}
       const next=p.start-p.dx/span();
       velocity=clamp((next-miles)/Math.max(10,e.timeStamp-p.last),-.0015,.0015);
       miles=next;
       draw();
     },(p,e)=>{
+      if(held&&e.timeStamp-p.last>80)velocity=0;
       held=false;
-      if(e.timeStamp-p.last>80)velocity=0;
     });
     frame.onkeydown=e=>{
       if(e.key==='ArrowLeft'||e.key==='ArrowRight'){

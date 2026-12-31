@@ -278,7 +278,7 @@ window.EyeLettering=(()=>{
     const line=frame.querySelector('.crossing'),water=frame.querySelector('.undertow');
     const title=line.querySelector('.thought-title'),body=line.querySelector('.thought-body');
     const {themes,next}=BridgeThoughts;
-    let active,offset=0,speed=.00003;
+    let active;
     const observer=new ResizeObserver(()=>{
       if(!frame.isConnected)return observer.disconnect();
       if(active!=null)typesetThought(frame,body,body.textContent);
@@ -291,8 +291,6 @@ window.EyeLettering=(()=>{
       title.textContent=theme.title;
       typesetThought(frame,body,text);
       line.setAttribute('aria-label',theme.title+'，'+text+' 换一段思绪');
-      // 留给整段约每秒六字的时间，点击后按剩余路程重新计时。
-      speed=Math.max(.06,.26-Math.max(-.26,offset))/(3000+text.length*165);
     }
     line.onclick=()=>{
       if(active==null||line.inert)return;
@@ -304,7 +302,7 @@ window.EyeLettering=(()=>{
     };
     return miles=>{
       const index=Math.floor(miles);
-      offset=miles-index-.5;
+      const offset=miles-index-.5;
       const visibility=clamp((.36-Math.abs(offset))*10);
       if(visibility===0)active=null;
       else if(active!==index){
@@ -320,7 +318,6 @@ window.EyeLettering=(()=>{
       if(water.textContent!==text)water.innerHTML=text.split(/(?<=，)/).map(part=>`<span>${letters(part)}</span>`).join('');
       water.style.setProperty('--drift',drift);
       water.style.opacity=clamp(2.2-10*Math.abs(drift));
-      return .000055+(speed-.000055)*visibility;
     };
   }
   return {mount,sunlight,terrain,bridge,lyrics};
