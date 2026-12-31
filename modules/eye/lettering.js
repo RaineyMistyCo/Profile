@@ -21,9 +21,12 @@ window.EyeLettering=(()=>{
     leaves:series(2,n=>['竖排标题'+n,'这是第'+n+'页的首列占位文字。','第二列沿着竖向顺序来阅读。']),
     dial:series(7,n=>['标题第'+n,'第'+n+'行占位文字']),
     sun:series(4,n=>'第'+n+'组占位标题'),
-    tide:'标题占位',
-    sky:passage.slice(0,3).join(''),
-    sea:passage.slice(2).join(''),
+    lunar:{
+      intro:['占位标题一',passage.slice(0,2).join('')],
+      sky:['占位标题二',passage.slice(0,4).join('')],
+      sea:['占位标题三',passage.slice(2).join('')],
+      pair:['上题占位','下题占位']
+    },
     whale:['标题占位',passage.slice(0,5).join('')],
     bridge:series(4,n=>'这是第'+n+'段正文，留出阅读的时间。'+passage[0]+passage[1]),
     water:series(4,n=>'这里是第'+n+'行占位文字'),
@@ -53,9 +56,16 @@ window.EyeLettering=(()=>{
       ${copy.dial.map(pair=>`<span>${pair[index]}</span>`).join('')}</div>`).join(''),
     sun:`<div class="inscription sun-type">${lines(copy.sun)}</div>`,
     ark:`<p class="inscription ending day-note">${copy.ending[0]}</p><p class="inscription ending night-note">${copy.ending[1]}</p>`,
-    moon:`<p class="inscription sky-copy">${copy.sky}</p><p class="inscription sea-copy">${copy.sea}</p>
-      <p class="inscription tidal-line">${letters(copy.tide)}</p>
-      <p class="inscription submerged-line" aria-hidden="true">${letters(copy.tide)}</p>`,
+    moon:Object.entries(copy.lunar).map(([key,[title,body]])=>{
+      const pair=key==='pair';
+      return `<div class="lunar-page" data-page="${key}" aria-hidden="true">
+        <div class="inscription lunar-block ${key==='sea'?'under':''}">
+          <div class="lunar-heading">${letters(title)}</div>
+          ${pair?'':'<p class="lunar-copy">'+body+'</p>'}
+        </div>
+        ${pair?`<div class="inscription lunar-block under"><div class="lunar-heading">${letters(body)}</div></div>`:''}
+      </div>`;
+    }).join(''),
     whale:fold('echo',copy.whale),
     ride:`<p class="inscription crossing"></p><p class="inscription undertow">${letters(copy.water[0])}</p>`,
     house:`<div class="inscription windows-title"><button type="button">${copy.house[0]}</button><span>${copy.captions[0]}</span></div>`

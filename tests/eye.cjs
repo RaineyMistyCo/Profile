@@ -71,7 +71,10 @@ async function explore(browser, mobile) {
   await visit('.signature button','overview');
   await visit('[data-go="moon"]','night');
   assert.equal(await scene.locator('.moon').evaluate(el=>getComputedStyle(el).cursor),'grab');
+  const lunarPage=()=>scene.locator('.lunar-page[aria-hidden=false]').getAttribute('data-page');
+  assert.equal(await lunarPage(),'intro');
   await visit('.moon','night');
+  assert.equal(await lunarPage(),'sky');
   const shallow=await scene.locator('.sea').boundingBox();
   const whale=await scene.locator('.submerged').boundingBox();
   assert(whale.y>shallow.y && whale.y+whale.height<shallow.y+shallow.height,'whale out of water at low tide');
@@ -79,6 +82,7 @@ async function explore(browser, mobile) {
   await drag(...before,0,-101);
   await wait();
   assert((await point('.moon'))[1] < before[1]);
+  assert.notEqual(await lunarPage(),'sky');
   await visit('.submerged','ocean');
   await visit('.echo button','ocean');
   const swimmer=await scene.locator('.swimmer').boundingBox();

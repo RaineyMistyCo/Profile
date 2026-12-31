@@ -195,13 +195,31 @@ window.Cycles = (() => {
     const moon=frame.querySelector('.moon');
     const mask=moon.querySelector('.phase');
     const {initial,low,high}=plan.tides;
+    const stops=[
+      {y:initial,page:'intro',offset:0},
+      {y:low,page:'sky',offset:236},
+      {y:high,page:'sea',offset:880},
+      {y:.48,page:'pair',offset:-515}
+    ];
+    const pages=frame.querySelectorAll('.lunar-page');
     let level=initial,phase=0;
     function set(y,dragging=false){
       level=clamp(y,high,low);
       const f=(low-level)/(low-high);
       frame.classList.toggle('hauling',dragging);
       frame.style.setProperty('--tide',level*100+'%');
-      frame.dataset.reading=level>=.57?'sky':level<=.36?'sea':'';
+      // 拖动时按最近的构图翻页，分界处留一点余量，避免手抖反复切换。
+      const distance=stop=>Math.abs(level-stop.y);
+      for(const [i,stop] of stops.entries()){
+        if(distance(stop)+(dragging ? .018 : 0)<distance(stops[phase]))phase=i;
+      }
+      const current=stops[phase];
+      if(frame.dataset.reading!==current.page){
+        frame.dataset.reading=current.page;
+        mask.style.translate=current.offset+'px 0';
+        for(const page of pages)page.setAttribute('aria-hidden',String(page.dataset.page!==current.page));
+      }
+      frame.style.setProperty('--tide-drift',(level-current.y)*30+'cqh');
       frame.style.setProperty('--lunar-x',(72-32*f)+'%');
       frame.style.setProperty('--lift',1-.6*f);
       frame.style.setProperty('--shadow',(.6*f).toFixed(2));
@@ -212,9 +230,7 @@ window.Cycles = (() => {
       else if(e.type==='pointerup')change();
     });
     function change(){
-      phase=(phase+1)%4;
-      mask.style.translate=[0,236,880,-515][phase]+'px 0';
-      set([initial,low,high,.48][phase]);
+      set(stops[(phase+1)%stops.length].y);
     }
     moon.onclick=e=>{if(!e.detail)change();};
     moon.onkeydown=e=>{

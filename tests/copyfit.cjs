@@ -17,7 +17,7 @@ function stressCopy(copy){
   for(const item of copy.leaves)item.splice(1,2,fill(50),fill(50));
   copy.dial=copy.dial.map(()=>[fill(6),fill(14)]);
   copy.sun.fill(fill(12));
-  copy.sky=fill(180);copy.sea=fill(150);copy.whale[1]=fill(300);
+  copy.lunar.sky[1]=fill(180);copy.lunar.sea[1]=fill(150);copy.whale[1]=fill(300);
   copy.bridge.fill(fill(250));copy.water.fill(fill(80));
   copy.captions=[300,150,180,100,150,150,180].map(fill);
   copy.ending.fill(fill(75));
@@ -50,7 +50,7 @@ async function measure(browser,[width,height]){
       }
       const x=Math.min(...rects.map(r=>r.left)),y=Math.min(...rects.map(r=>r.top));
       const right=Math.max(...rects.map(r=>r.right)),bottom=Math.max(...rects.map(r=>r.bottom));
-      return [el.textContent.trim().length,Math.round(right-x),Math.round(bottom-y),
+      return [el.textContent.replace(/\s/g,'').length,Math.round(right-x),Math.round(bottom-y),
         Math.ceil(Math.max(0,area.left-x,area.top-y,right-area.right,bottom-area.bottom))];
     },selector);
     if(out&&shots&&shot)await page.screenshot({path:path.join(out,(stress?'upper':'fit')+name+width+'.png')});
@@ -71,7 +71,15 @@ async function measure(browser,[width,height]){
   await press('.eye [data-go=strata]');
   if(await scene.locator('.stratum').count())throw Error('Unexpected underground text');
   await back();
-  await press('.eye [data-go=moon]');await record('sky','.sky-copy');await press('.moon');await press('.moon');await record('sea','.sea-copy');
+  await press('.eye [data-go=moon]');
+  for(const name of ['intro','sky','sea','pair']){
+    if(name!=='intro')await press('.moon');
+    const selector='.lunar-page[data-page='+name+']';
+    if(await scene.locator(selector).getAttribute('aria-hidden')!=='false')throw Error('Wrong lunar page: '+name);
+    await record(name,selector);
+  }
+  await press('.moon');
+  if(await scene.locator('.lunar-page[aria-hidden=false]').getAttribute('data-page')!=='intro')throw Error('Broken lunar cycle');
   await press('.submerged');await press('.echo button');await record('whale','.echo .fold');
   await press('.wreck');
   for(let i=0;i<7;i++){

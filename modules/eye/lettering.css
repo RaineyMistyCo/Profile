@@ -116,7 +116,7 @@
   top:calc(80% + var(--arch)*.33); left:calc(29% + var(--drift)*20%); color:#e0faff; font-size:min(3.4cqh,4.7cqw,32px);
   letter-spacing:.35em; text-shadow:0 1px 6px #00395c,0 0 14px #95ebffa6
 }
-.undertow i,.tidal-line i,.submerged-line i { display:inline-block; font-style:normal }
+.undertow i,.lunar-heading i { display:inline-block; font-style:normal }
 .undertow i { animation:water-ink 3.8s calc(var(--i)*-.41s) infinite ease-in-out }
 @keyframes water-ink {
   0%,100% { transform:translateY(-.1em) skewX(-3deg); opacity:.68 }
@@ -141,21 +141,6 @@
   color:color-mix(in srgb,#783b1e,#fff2d3 calc(100% * var(--twilight,0)))
 }
 .sun-type span { position:absolute; top:0; left:0; translate:-50% -50%; transform-origin:50% calc(50% - min(65cqh,71cqw)) }
-/* 月亮文字在两岸各自淡入，经过山脊时保留空白。 */
-.tidal-line,.submerged-line,.sky-copy,.sea-copy {
-  z-index:3; opacity:0; transition:opacity .86s ease-in-out, transform 1.08s ease-in-out;
-  transform:translate(1.4em,1em)
-}
-.tidal-line,.submerged-line { font-size:clamp(18px,1.8cqw,30px); letter-spacing:.24em }
-.tidal-line { left:20%; top:12% }
-.submerged-line { left:75%; top:55% }
-.sea-copy,.submerged-line { color:#fff0d5; text-shadow:0 1px 4px #002b46; transform:translate(-1.4em,-1em) }
-.submerged-line i { animation:water-ink 3.8s calc(var(--i)*-.41s) infinite ease-in-out }
-.night[data-reading=sky] :is(.tidal-line,.sky-copy),
-.night[data-reading=sea] :is(.submerged-line,.sea-copy) {
-  opacity:1; transform:none; transition:opacity 1.1s .76s,transform 1.3s .68s
-}
-.night.hauling :is(.tidal-line,.submerged-line,.sky-copy,.sea-copy) { transition:opacity .8s ease-in-out,transform 1.1s ease-in-out }
 .windows-title { left:calc(var(--split)/2); top:46%; transition:top .67s,left .67s; color:#713a22 }
 .windows-title button { min-height:42px }
 .windows-title span { display:block }
@@ -178,9 +163,6 @@
   .crossing { top:15%; font-size:clamp(14px,3.7cqw,20px) }
   .undertow { left:calc(26% + var(--drift)*9%); letter-spacing:.12em; font-size:clamp(13px,3.85cqw,21px) }
   .ride .diver { right:10%; width:min(31cqw,25cqh) }
-  .tidal-line,.submerged-line { writing-mode:vertical-rl; font-size:min(5cqw,3cqh) }
-  .tidal-line { left:30%; top:23% }
-  .submerged-line { left:92%; top:62% }
   .house .windows-title,.house .windows-title[data-view] { left:50%; top:calc(var(--above)*.29); text-align:center }
   .house .windows-title[data-view]:not([data-view=""]) { top:calc(var(--above)*.24) }
   .clock { --dial:min(90cqw,64cqh) }
@@ -219,7 +201,7 @@
   }
 }
 /* 正文在各自的留白内换行，不截断，不用缩放来容纳超长稿。 */
-.chapter .fold,.echo .fold,.interval,.crossing,.windows-title span,.sky-copy,.sea-copy {
+.chapter .fold,.echo .fold,.interval,.crossing,.windows-title span,.lunar-copy {
   white-space:normal; letter-spacing:.06em; text-align:justify; text-align-last:center;
   line-height:1.72; margin-inline:auto; line-break:strict
 }
@@ -240,9 +222,6 @@
   .ride .east,.ride .west { translate:0 calc(17cqh * var(--reading-space,0)) }
 }
 .ride .firmament { mask-image:radial-gradient(ellipse 17em 8em at 50% 20%,transparent 54%,#000 95%) }
-.sky-copy,.sea-copy { width:min(17.4em,34cqw); font-size:clamp(14px,1.16cqw,19px); translate:-50% 0 }
-.sky-copy { left:20%; top:calc(12% + 1.5em) }
-.sea-copy { left:75%; top:calc(55% + 1.5em) }
 .windows-title span { width:min(27em,var(--split)*.83); font-size:clamp(16px,1.36cqw,21px); line-height:1.95; letter-spacing:.1em; margin-top:.6em }
 .windows-title:where([data-view]:not([data-view=""])) span { width:min(18em,var(--split)*.75) }
 
@@ -256,12 +235,7 @@
   .interval { top:23% }
   .echo .fold { width:17.4em; max-width:63cqw; font-size:14px; line-height:1.55 }
   .echo { left:42%; top:24% }
-  .sky-copy,.sea-copy {
-    writing-mode:vertical-rl; height:13.8em; width:auto; translate:-100% -50%; line-height:1.4;
-    font-size:clamp(13px,3.5cqw,16px)
-  }
-  .sky-copy { top:23%; left:26% }
-  .sea-copy { top:62%; left:88% }
+
   .house .windows-title:is([data-view=""],:not([data-view])) { top:calc(var(--above)*.48) }
   .windows-title span { width:min(25em,89cqw); font-size:clamp(15px,2.55cqh,19px); line-height:1.78 }
   .house .windows-title[data-view]:not([data-view=""]) span { width:min(20em,90cqw) }
@@ -275,8 +249,6 @@
 }
 @container stage (height < 510px) and (aspect-ratio >= 6/5) {
   .forest .vines { height:36cqh }
-  .submerged-line { top:45% }
-  .sea-copy { top:calc(45% + 1.4em); width:min(23.5em,43cqw); line-height:1.45 }
   .ending { top:7% }
   .crossing { top:15%; font-size:14px; line-height:1.4 }
   .chapter { top:6% }
@@ -310,4 +282,56 @@
 }
 @container stage (height < 650px) and (aspect-ratio < 6/5) {
   .windows-title span { line-height:1.56; margin-top:.25em; letter-spacing:.07em }
+}
+/* 四种潮位各有一页。上下两题错开半拍，在水中形成回声。 */
+.night .firmament {
+  mask-image:radial-gradient(ellipse 32cqw 32cqh at calc(50% - 26cqw) 26%,transparent 48%,#000 93%)
+}
+.lunar-block {
+  left:21%; top:21%; z-index:1; color:#67381e;
+  translate:-50% calc(-50% + var(--tide-drift,0px));
+  transition:translate .65s ease
+}
+.hauling .lunar-block { transition:none }
+.lunar-heading { font-size:clamp(19px,1.9cqw,32px); letter-spacing:.22em; text-indent:.22em }
+.lunar-copy { font-size:clamp(14px,1.16cqw,19px); width:min(17.4em,35cqw); margin:.5em auto 0 }
+[data-page=sky] .lunar-block { left:26%; top:29% }
+[data-page=sky] .lunar-copy { width:min(18em,40cqw) }
+.lunar-block.under { z-index:3; left:75%; top:61%; color:#fff0d5; text-shadow:0 1px 4px #002b46 }
+.under .lunar-heading i { animation:water-ink 3.8s calc(var(--i)*-.41s) infinite ease-in-out }
+[data-page=pair] .lunar-block { top:19% }
+[data-page=pair] .under { top:71%; left:76% }
+[data-page=pair] .under .lunar-heading { font-size:clamp(27px,min(3.5cqw,7cqh),56px); letter-spacing:.32em }
+.lunar-heading,.lunar-copy {
+  opacity:0; transform:translateY(-1.2em);
+  transition:opacity .75s ease-in-out,transform .95s ease-in-out
+}
+.under :is(.lunar-heading,.lunar-copy) { transform:translateY(1.2em) }
+.lunar-page[aria-hidden=false] :is(.lunar-heading,.lunar-copy) {
+  opacity:1; transform:none;
+  transition:opacity .95s var(--reveal) ease,transform 1.15s var(--reveal) ease;
+  --reveal:.64s
+}
+.lunar-page[aria-hidden=false] .lunar-copy,
+.lunar-page[data-page=pair][aria-hidden=false] .under .lunar-heading { --reveal:.87s }
+@container stage (aspect-ratio < 6/5) {
+  .night .firmament {
+    mask-image:radial-gradient(ellipse 32cqw 34cqh at calc(50% - 31cqw) 8%,transparent 54%,#000 94%)
+  }
+  .lunar-block { writing-mode:vertical-rl; top:24%; left:18% }
+  .lunar-heading { font-size:clamp(16px,min(5cqw,3cqh),24px) }
+  .lunar-copy { height:min(17.4em,40cqh); width:auto; margin:0 .5em 0 0; font-size:clamp(13px,3.5cqw,16px); line-height:1.4 }
+  [data-page=sky] .lunar-block { left:21%; top:28% }
+  [data-page=sky] .lunar-copy { width:auto }
+  .lunar-block.under { left:78%; top:62% }
+  [data-page=pair] .lunar-block { left:19%; top:21% }
+  [data-page=pair] .under { left:79%; top:70% }
+  [data-page=pair] .under .lunar-heading { font-size:min(7.5cqw,4.7cqh) }
+}
+@container stage (height < 510px) and (aspect-ratio >= 6/5) {
+  .lunar-block { top:19% }
+  .lunar-copy { font-size:14px; margin-top:.2em; line-height:1.43 }
+  [data-page=sky] .lunar-block { top:28% }
+  [data-page=sky] .lunar-copy,.under .lunar-copy { width:min(23.5em,43cqw) }
+  [data-page=sea] .under { top:59% }
 }
