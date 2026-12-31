@@ -3,7 +3,7 @@
 @import url("./shared/base.css");
 @import url("./layout/layout.css");
 @import url("./modules/navigation/navigation.css");
-@import url("./layout/responsive.css");
+@import url("./layout/responsive.css?v=e58acce841");
 @import url("./modules/eye/eye.css?v=886ce8cf17");
 @import url("./modules/eye/cycles.css?v=e265807767");
 @import url("./modules/eye/lettering.css?v=5ebe233f9d");
