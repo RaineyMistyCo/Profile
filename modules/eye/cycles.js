@@ -333,7 +333,7 @@ window.Cycles = (() => {
     let miles=0,velocity=0,last,held=false;
     const thoughts=EyeLettering.bridge(frame,reduce);
     // 骑行决定风景和文字的位置，换段不参与计速。
-    const pace=.000055;
+    const pace=.00005225;
     const stops=[...frame.querySelectorAll('.views .coast')];
     const span=()=>frame.clientWidth;
     // 入场时物体正在缩放，轮距和拱桥的平铺周期只取布局尺寸。

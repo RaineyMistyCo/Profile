@@ -103,9 +103,8 @@ async function measure(browser,[width,height]){
       steps++;
     }
   }
+  if(await scene.locator('.undertow').textContent())throw Error('Water line before first thought');
   for(let i=0;i<4;i++){
-    await rideTo(i);
-    await record('water'+i,'.undertow',i===0);
     await rideTo(i+.5);
     const count=await page.evaluate(i=>BridgeThoughts.themes[i].parts.length,i);
     const seen=new Set();
@@ -130,6 +129,14 @@ async function measure(browser,[width,height]){
       const margin=await scene.evaluate(f=>f.querySelector('.cyclist').getBoundingClientRect().top-f.querySelector('.crossing').getBoundingClientRect().bottom);
       if(margin<0)throw Error(width+' thought below rider: '+key+' '+margin);
     }
+    await rideTo(i+1);
+    const matched=await scene.evaluate((frame,i)=>{
+      const water=frame.querySelector('.undertow');
+      return water.textContent===BridgeThoughts.themes[i].water &&
+        Number(water.style.opacity)>0 && Number(frame.querySelector('.crossing').style.opacity)===0;
+    },i);
+    if(!matched)throw Error('Water line out of order: '+i);
+    await record('water'+i,'.undertow',i===0);
   }
   await press('.cyclist');
   await press('.memory[data-go=house]');await record('hall','.windows-title span');

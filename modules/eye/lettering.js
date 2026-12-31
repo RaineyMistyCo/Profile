@@ -278,7 +278,7 @@ window.EyeLettering=(()=>{
     const line=frame.querySelector('.crossing'),water=frame.querySelector('.undertow');
     const title=line.querySelector('.thought-title'),body=line.querySelector('.thought-body');
     const {themes,next}=BridgeThoughts;
-    let active;
+    let active,lastRead;
     const observer=new ResizeObserver(()=>{
       if(!frame.isConnected)return observer.disconnect();
       if(active!=null)typesetThought(frame,body,body.textContent);
@@ -313,11 +313,14 @@ window.EyeLettering=(()=>{
       frame.style.setProperty('--recession',clamp((.46-Math.abs(offset))*5));
       if(line.inert!==(visibility<.96))line.inert=visibility<.96;
       frame.style.setProperty('--reading-space',visibility);
-      const near=Math.round(miles),drift=miles-near;
-      const text=cycle(themes,near).water;
+      // 海底接刚刚读过的那篇。初次入场留空，反向骑行也跟随上一个主题。
+      if(visibility===1)lastRead=index;
+      const drift=miles-Math.round(miles);
+      const text=lastRead==null?'':cycle(themes,lastRead).water;
       if(water.textContent!==text)water.innerHTML=text.split(/(?<=，)/).map(part=>`<span>${letters(part)}</span>`).join('');
-      water.style.setProperty('--drift',drift);
-      water.style.opacity=clamp(2.2-10*Math.abs(drift));
+      // 正文完全退去后留半秒空白，再让短句从水中浮起。
+      water.style.setProperty('--drift',drift*2);
+      water.style.opacity=text ? .8*clamp((.115-Math.abs(drift))/.07) : 0;
     };
   }
   return {mount,sunlight,terrain,bridge,lyrics};
