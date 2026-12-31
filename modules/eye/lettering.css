@@ -301,7 +301,6 @@
 .under .lunar-heading i { animation:water-ink 3.8s calc(var(--i)*-.41s) infinite ease-in-out }
 [data-page=pair] .lunar-block { top:19% }
 [data-page=pair] .under { top:71%; left:76% }
-[data-page=pair] .under .lunar-heading { font-size:clamp(27px,min(3.5cqw,7cqh),56px); letter-spacing:.32em }
 .lunar-heading,.lunar-copy {
   opacity:0; transform:translateY(-1.2em);
   transition:opacity .75s ease-in-out,transform .95s ease-in-out
@@ -326,7 +325,6 @@
   .lunar-block.under { left:78%; top:62% }
   [data-page=pair] .lunar-block { left:19%; top:21% }
   [data-page=pair] .under { left:79%; top:70% }
-  [data-page=pair] .under .lunar-heading { font-size:min(7.5cqw,4.7cqh) }
 }
 @container stage (height < 510px) and (aspect-ratio >= 6/5) {
   .lunar-block { top:19% }
