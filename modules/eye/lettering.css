@@ -148,6 +148,9 @@
 @keyframes glowing-ink { to { text-shadow:0 0 10px #a8ebff; color:#eefcff } }
 .ocean:has(.echo [aria-expanded=true]) .iris { scale:1.75 }
 
+.day .solar-rays {
+  stroke:color-mix(in srgb,#73341c,#ffcc82 clamp(0%,calc(420% * var(--twilight,0) - 270%),100%))
+}
 .solar-music {
   z-index:3; left:50%; top:min(63cqh,71cqw); translate:-50% 0;
   width:min(78cqw,clamp(270px,46cqh,460px)); letter-spacing:.06em;
@@ -160,31 +163,31 @@
   font:400 clamp(16px,min(4cqh,5.6cqw),34px)/1.55 var(--roman);
   letter-spacing:.04em; text-indent:.04em; color:inherit
 }
-.sun-type span {
+.solar-music :is(.sun-type,.singer) span {
   position:absolute; top:50%; left:50%; translate:-50% -50%;
-  transform-origin:50% calc(50% - min(32cqh,48cqw)); pointer-events:none
+  pointer-events:none; transition:opacity .32s,transform .48s
 }
-.sun-type i { display:inline-block; font-style:normal; white-space:pre }
+.solar-music span[aria-hidden=true] { opacity:0; transform:translateY(-.4em) }
+.solar-music i { display:inline-block; font-style:normal; white-space:pre }
+.solar-error { font-size:12px }
 .singer {
-  cursor:pointer; pointer-events:auto;
+  position:relative; height:1.7em; cursor:pointer; pointer-events:auto;
   font:normal clamp(10px,1.5cqh,15px)/1.7 var(--roman); text-transform:uppercase;
   letter-spacing:.21em; text-indent:.21em
 }
 @media(prefers-reduced-motion:no-preference){
-  .sun-type span[aria-hidden=false] i { animation:solar-letter .54s cubic-bezier(.2,.7,.2,1) calc(var(--i)*19ms) backwards }
+  .solar-music span[aria-hidden=false] i { animation:solar-letter .54s cubic-bezier(.2,.7,.2,1) var(--delay) backwards }
   @keyframes solar-letter { from { opacity:0; transform:translateY(.36em) rotate(7deg) } }
-  .playing .sun-type span[aria-hidden=false] i { text-shadow:0 0 .45em #ffb33288 }
-  .playing .singer { animation:solar-breath 3.6s ease-in-out infinite alternate }
-  @keyframes solar-breath { to { letter-spacing:.29em; opacity:.78 } }
+  .playing :is(.sun-type,.singer) { animation:solar-breath 3.6s ease-in-out infinite alternate }
+  @keyframes solar-breath { to { text-shadow:0 0 .5em #ffb33288; opacity:.86 } }
 }
-@media(prefers-reduced-motion:reduce){ .sun-type span { transition:none!important } }
+@media(prefers-reduced-motion:reduce){ .solar-music :is(.sun-type,.singer) span { transition:none } }
 .solar-tools {
   display:flex; align-items:center; justify-content:center; gap:1em;
   pointer-events:auto;
+  filter:drop-shadow(0 0 2px color-mix(in srgb,#fff2d3,#261125 calc(100% * var(--twilight,0))));
   transition:opacity .35s,transform .4s,visibility 0s
 }
-.day .far { transition:translate .6s ease }
-.day:has(.solar-tools:not([inert])) .far { translate:0 6cqh }
 .solar-tools[inert] {
   opacity:0; visibility:hidden; transform:translateY(-.4em); pointer-events:none;
   transition-delay:0s,0s,.4s
@@ -222,7 +225,6 @@
   .solar-music { top:62cqh }
   .solar-transport button { height:31px }
   .solar-seek input { height:20px }
-  .day:has(.solar-tools:not([inert])) .far { translate:0 10cqh }
 }
 .windows-title { left:calc(var(--split)/2); top:46%; transition:top .67s,left .67s; color:#713a22 }
 .windows-title button { min-height:42px }

@@ -110,11 +110,11 @@ async function explore(browser, mobile) {
   await checkMiniatures('.tendril button > svg > g[clip-path] > svg > svg',3);
   assert.equal(await scene.locator('[data-pull="clock"] image').getAttribute('href'),'assets/etchings/gear.webp');
   await visit('[data-pull="sun"]','day');
-  const firstWord=scene.locator('.sun-type span').first();
+  const song=await page.evaluate(()=>SolarPlayer.index);
   for(let i=0;i<(mobile?3:1);i++) await scene.locator('.sun').press('ArrowRight');
-  await page.waitForFunction(el=>Number(el.style.opacity)<.1,await firstWord.elementHandle());
   await visit('.sun','day');
   await page.waitForFunction(()=>document.querySelector('.sun svg')?.style.rotate);
+  assert.equal(await page.evaluate(()=>SolarPlayer.index),song);
   await visit('.sunship','ride');
   const bridge=scene.locator('.viaduct');
   const sea=scene.locator('.river');

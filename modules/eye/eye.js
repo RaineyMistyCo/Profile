@@ -310,40 +310,50 @@
     return el.animate([from,to],{duration:reduce.matches?0:duration,easing});
   }
   function solar(button){
-    const disc=button.querySelector('svg');
-    const count=SolarPlayer.tracks.length,arc=2*Math.PI/count;
-    SolarPlayer.mount(button.parentElement,step);
-    let angle=0, speed=0, last=0, raf, hold;
-    function settle(){
-      speed=0;
-      SolarPlayer.select(((-Math.round(angle/arc)%count)+count)%count);
-      EyeLettering.sunlight(button.parentElement,angle,true);
-    }
-    function step(direction){
-      cancelAnimationFrame(raf);
-      disc.style.transition=reduce.matches?'none':'rotate .64s cubic-bezier(.2,.7,.2,1)';
-      turn((Math.round(angle/arc)-direction)*arc-angle,true);
-      settle();
-    }
-    const turn=(delta,stepping=false)=>{
+    const frame=button.parentElement,disc=button.querySelector('svg');
+    const rays=Array.from(disc.querySelectorAll('.solar-rays path'),(path,i)=>({
+      path,base:Number(path.getAttribute('d').split('v')[1]),band:i%36<18?i%36:35-i%36,
+      phase:i*Math.PI/72,height:0
+    }));
+    const levels=new Float32Array(18);
+    let angle=0,speed=0,last=0,lastPulse=0,hold,raf;
+    SolarPlayer.mount(frame);
+
+    function turn(delta){
       angle+=delta;
       disc.style.rotate=angle+'rad';
-      if(!stepping)EyeLettering.sunlight(button.parentElement,angle);
-      button.parentElement.style.setProperty('--twilight',.5-.5*Math.cos(angle));
-    };
-    function tick(time){
-      if(!button.isConnected || button.closest('[inert]'))return;
-      const dt=clamp(time-last,0,48);
-      last=time;
-      turn(speed*dt);
-      speed*=Math.exp(-dt/940);
-      if(Math.abs(speed)>.00004)raf=requestAnimationFrame(tick);
-      else settle();
+      frame.style.setProperty('--twilight',.5-.5*Math.cos(angle));
     }
-    function spin(velocity){
-      cancelAnimationFrame(raf);
-      speed=clamp(velocity,-.012,.012);
-      last=performance.now();
+    function pulse(){
+      SolarPlayer.spectrum(levels);
+      for(const ray of rays){
+        const energy=levels[ray.band];
+        const target=reduce.matches?0:energy*energy;
+        ray.height+=(target-ray.height)*(target>ray.height ? .72 : .23);
+        // 在题字正上方收短光芒，长刻度仍保留日晷原来的节奏。
+        const side=clamp((1-Math.cos(angle+ray.phase))*20,0,1);
+        const rise=Math.round(ray.height*(12+38*side));
+        const length=ray.base+rise;
+        if(length!==ray.length){
+          ray.path.setAttribute('d','M0 504v'+length);
+          ray.length=length;
+        }
+      }
+    }
+    function tick(now){
+      if(!button.isConnected||frame.inert)return;
+      const dt=Math.min(50,now-last);
+      last=now;
+      if(!hold&&!reduce.matches&&!frame.closest('[inert]')){
+        const drift=SolarPlayer.playing?2*Math.PI/180000:0;
+        if(speed||drift)turn((speed+drift)*dt);
+        speed*=Math.exp(-dt/550);
+        if(Math.abs(speed)<.000005)speed=0;
+      }
+      if(now-lastPulse>=32&&!frame.closest('[inert]')){
+        pulse();
+        lastPulse=now;
+      }
       raf=requestAnimationFrame(tick);
     }
     function bearing(e){
@@ -352,44 +362,47 @@
     }
     button.onpointerdown=e=>{
       if(!e.isPrimary||e.button!==0)return;
-      cancelAnimationFrame(raf);
-      disc.style.transition='none';
+      speed=0;
       button.setPointerCapture(e.pointerId);
       hold={id:e.pointerId,x:e.clientX,y:e.clientY,a:bearing(e),time:e.timeStamp};
     };
     button.onpointermove=e=>{
       if(hold?.id!==e.pointerId)return;
-      if(!hold.moved && Math.hypot(e.clientX-hold.x,e.clientY-hold.y)<5)return;
-      const a=bearing(e);
-      const diff=a-hold.a;
+      if(!hold.moved&&Math.hypot(e.clientX-hold.x,e.clientY-hold.y)<5)return;
+      const a=bearing(e),diff=a-hold.a;
       const delta=Math.atan2(Math.sin(diff),Math.cos(diff));
       const v=delta/Math.max(6,e.timeStamp-hold.time);
-      speed=hold.moved ? .55*speed+.45*v : v;
+      speed=clamp(hold.moved ? .55*speed+.45*v : v,-.005,.005);
       turn(delta);
       Object.assign(hold,{a,time:e.timeStamp,moved:true});
     };
+    function nudge(sign){
+      if(reduce.matches)turn(sign*Math.PI/8);
+      else speed=sign*.0016;
+    }
     button.onpointerup=e=>{
       if(hold?.id!==e.pointerId)return;
-      if(!hold.moved)step(1);
-      else if(!reduce.matches && e.timeStamp-hold.time<95)spin(speed);
-      else settle();
+      if(!hold.moved)nudge(1);
+      else if(reduce.matches||e.timeStamp-hold.time>=95)speed=0;
       hold=null;
     };
-    button.onpointercancel=()=>{hold=null;settle();};
-    button.onclick=e=>{if(!e.detail)step(1);};
+    button.onpointercancel=()=>{hold=null;speed=0;};
+    button.onclick=e=>{if(!e.detail)nudge(1);};
     button.onkeydown=e=>{
       if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
         e.preventDefault();
-        step(e.key==='ArrowLeft'?1:-1);
+        nudge(e.key==='ArrowLeft'?-1:1);
       }
     };
-    function restore(){
+    turn(0);
+    raf=requestAnimationFrame(tick);
+    return ()=>{
       cancelAnimationFrame(raf);
-      turn(-SolarPlayer.index*arc-angle);
-      settle();
-    }
-    restore();
-    return restore;
+      hold=null;
+      speed=0;
+      SolarPlayer.enter();
+      raf=requestAnimationFrame(tick);
+    };
   }
   // Closing a loop returns to the original frame. No scene occurs twice on the trail.
   function go(name,trigger,index){

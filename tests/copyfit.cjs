@@ -94,8 +94,9 @@ async function measure(browser,[width,height]){
   const songs=await scene.locator('.sun-type span').count();
   if(!songs)throw Error('Missing sun titles');
   for(let i=0;i<songs;i++){
-    if(i)await scene.locator('.sun').press('ArrowLeft');
-    await record('sun'+i,'.sun-type span:nth-child('+(i+1)+')',i===0);
+    if(i)await press('.solar-transport button:last-child');
+    await record('sun'+i,'.sun-type span[aria-hidden=false]',i===0);
+    await record('artist'+i,'.singer span[aria-hidden=false]',false);
   }
   await press('.sunship');
   let steps=0;

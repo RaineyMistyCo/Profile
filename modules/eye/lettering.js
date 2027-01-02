@@ -40,6 +40,8 @@ window.EyeLettering=(()=>{
     ${style==='chapter'?'<div class="subhead" aria-hidden="true"></div>':''}
     <div class="fold" inert><div>${lines(body)}</div></div></div>`;
   const letters=s=>Array.from(s,(c,i)=>`<i style="--i:${i}">${c}</i>`).join('');
+  const songLine=s=>`<span aria-hidden="true">${Array.from(s,(c,i)=>
+    `<i style="--delay:${Math.round(i*320/Math.max(1,s.length-1))}ms">${c}</i>`).join('')}</span>`;
   const pages={
     eye:`<div class="signature reveal">
       <h1><button type="button" aria-expanded="false">
@@ -53,8 +55,8 @@ window.EyeLettering=(()=>{
     clock:['titles','verses'].map((side,index)=>`<div class="inscription lyrics ${side}" tabindex="0">
       ${copy.dial.map(pair=>`<span>${pair[index]}</span>`).join('')}</div>`).join(''),
     sun:`<div class="inscription solar-music">
-      <button type="button" class="sun-type" lang="en">${copy.sun.map(title=>
-        `<span>${letters(title)}</span>`).join('')}</button></div>`,
+      <button type="button" class="sun-type" lang="en">${copy.sun.map(songLine).join('')}</button>
+      <div class="singer" lang="en">${SolarPlayer.tracks.map(t=>songLine(t.artist)).join('')}</div></div>`,
     ark:`<p class="inscription ending day-note">${copy.ending[0]}</p><p class="inscription ending night-note">${copy.ending[1]}</p>`,
     moon:Object.entries(copy.lunar).map(([key,[title,body]])=>{
       const pair=key==='pair';
@@ -102,7 +104,6 @@ window.EyeLettering=(()=>{
     frame.querySelectorAll('.reveal').forEach(reveal);
     if(name==='house')mountWindows(frame);
     if(name==='whale')lightBubbles(frame);
-    if(name==='sun')sunlight(frame,0);
     if(name==='ride')frame.querySelector('.diver').before(frame.querySelector('.undertow'));
   }
   function lightBubbles(frame){
@@ -186,18 +187,6 @@ window.EyeLettering=(()=>{
         }
       }
     };
-  }
-  function sunlight(frame,angle,settled=false){
-    const spans=frame.querySelector('.sun-type').children;
-    const phase=angle*spans.length/(2*Math.PI);
-    for(let i=0;i<spans.length;i++){
-      const d=displacement(i,settled?Math.round(phase):phase,spans.length);
-      const x=Math.max(-1,Math.min(1,d));
-      const line=spans[i];
-      line.style.transition=settled&&Math.abs(d)<=1?'rotate .62s cubic-bezier(.22,.66,.24,1),opacity .38s':'none';
-      line.style.rotate=x*18+'deg';
-      line.style.opacity=clamp(1-Math.abs(d)*1.6);
-    }
   }
   function terrain(frame,position,level){
     const n=Math.round(position),d=position-n;
@@ -326,5 +315,5 @@ window.EyeLettering=(()=>{
       water.style.opacity=text ? .8*clamp((.115-Math.abs(drift))/.07) : 0;
     };
   }
-  return {mount,sunlight,terrain,bridge,lyrics};
+  return {mount,terrain,bridge,lyrics};
 })();

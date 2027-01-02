@@ -123,9 +123,9 @@ window.EyePlates = (() => {
   let phaseId=0;
   function sky(night,graduated=false){
     const ticks=graduated ? many(144,i=>
-      `<path transform="rotate(${i*2.5})" d="M0 504v${i%12?i%3?8:16:37}" stroke="#6f331e" stroke-width="${i%12?1.25:2}"/>`) : '';
+      `<path transform="rotate(${i*2.5})" d="M0 504v${i%12?i%3?8:16:37}" stroke-width="${i%12?1.25:2}"/>`) : '';
     const box='-500 -500 1000 1000';
-    if(!night)return svg(box,ticks+image('sun',1000,1000,-500,-500)+(graduated?solarEngraving():''));
+    if(!night)return svg(box,(graduated?`<g class="solar-rays">${ticks}</g>`:'')+image('sun',1000,1000,-500,-500)+(graduated?solarEngraving():''));
     // 月影挖空，星轨、暮色仍能透过月相变化的部分。
     const id='eclipse-'+phaseId++;
     return svg(box,`<defs><mask id="${id}" maskUnits="userSpaceOnUse" x="-500" y="-500" width="1000" height="1000">
