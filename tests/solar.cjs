@@ -39,6 +39,14 @@ async function exercise(browser,mobile){
   const first=await current();
   await waitSong(first);
   const disc=page.locator('.sun svg');
+  assert.equal(await disc.locator('.solar-lid').count(),8);
+  const open='M0 -87Q-69 -3 0 87Q69 -3 0 -87Z';
+  if(!mobile){
+    await page.waitForFunction(()=>Array.from(document.querySelectorAll('.solar-lid'))
+      .some(lid=>lid.getAttribute('d')==='M0 -87Q13 -3 0 87Q13 -3 0 -87Z'));
+    await page.waitForFunction(d=>Array.from(document.querySelectorAll('.solar-lid'))
+      .every(lid=>lid.getAttribute('d')===d),open);
+  }
   const rotation=()=>disc.evaluate(el=>el.style.rotate);
   const before=await rotation();
   await page.waitForFunction(()=>window.SolarSpectrum!==undefined);
@@ -72,6 +80,7 @@ async function exercise(browser,mobile){
     await page.waitForFunction(old=>SolarPlayer.index!==old,n);
   }
   assert.equal(new Set(order).size,7);
+  if(mobile)assert(await disc.locator('.solar-lid').evaluateAll((lids,d)=>lids.every(el=>el.getAttribute('d')===d),open));
   const eighth=await current();
   await waitSong(eighth);
   await hit('.solar-transport button:first-child');

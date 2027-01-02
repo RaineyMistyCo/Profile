@@ -309,8 +309,39 @@
   function animate(el, from, to, duration=770,easing='cubic-bezier(.22,.78,.18,1)'){
     return el.animate([from,to],{duration:reduce.matches?0:duration,easing});
   }
+  // 只移动眼睑的两条弧线，虹膜在裁切窗口后保持原来的形状。
+  function solarBlinks(disc){
+    const lids=Array.from(disc.querySelectorAll('.solar-lid'));
+    let elapsed=0,delay=1550,current=0,repeat=false;
+    return dt=>{
+      if(reduce.matches){
+        if(elapsed)lids[current].setAttribute('d','M0 -87Q-69 -3 0 87Q69 -3 0 -87Z');
+        elapsed=0;
+        return;
+      }
+      if(delay>0){delay-=dt;return;}
+      // 低帧率下也至少有一帧完全闭合。
+      elapsed=elapsed<105 ? Math.min(105,elapsed+dt) : elapsed+dt;
+      // 合眼快，停一下，再慢慢睁开。闭合时留一条略弯的金棕色线。
+      const t=clamp(Math.min(elapsed/105,(350-elapsed)/200),0,1);
+      const closed=t*t*(3-2*t);
+      const left=-69+82*closed,right=69-56*closed;
+      lids[current].setAttribute('d',`M0 -87Q${left} -3 0 87Q${right} -3 0 -87Z`);
+      if(elapsed<350)return;
+      elapsed=0;
+      if(!repeat&&Math.random()<.16){
+        repeat=true;
+        delay=130;
+      }else{
+        repeat=false;
+        current=(current+1+Math.floor(Math.random()*(lids.length-1)))%lids.length;
+        delay=650+Math.random()*1250;
+      }
+    };
+  }
   function solar(button){
     const frame=button.parentElement,disc=button.querySelector('svg');
+    const blink=solarBlinks(disc);
     const rays=Array.from(disc.querySelectorAll('.solar-rays path'),(path,i)=>({
       path,base:Number(path.getAttribute('d').split('v')[1]),band:i%36<18?i%36:35-i%36,
       phase:i*Math.PI/72,height:0
@@ -342,15 +373,17 @@
     }
     function tick(now){
       if(!button.isConnected||frame.inert)return;
-      const dt=Math.min(50,now-last);
+      const interval=now-last,dt=Math.min(50,interval);
       last=now;
-      if(!hold&&!reduce.matches&&!frame.closest('[inert]')){
+      const visible=!frame.closest('[inert]');
+      if(visible)blink(Math.min(200,interval));
+      if(visible&&!hold&&!reduce.matches){
         const drift=SolarPlayer.playing?2*Math.PI/180000:0;
         if(speed||drift)turn((speed+drift)*dt);
         speed*=Math.exp(-dt/550);
         if(Math.abs(speed)<.000005)speed=0;
       }
-      if(now-lastPulse>=32&&!frame.closest('[inert]')){
+      if(visible&&now-lastPulse>=32){
         pulse();
         lastPulse=now;
       }
