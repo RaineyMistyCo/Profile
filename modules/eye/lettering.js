@@ -20,7 +20,7 @@ window.EyeLettering=(()=>{
     between:series(4,n=>'这是第'+n+'段过渡文字，暂时放在两幅画之间。'+passage[0]+passage[1]+passage[2]),
     leaves:series(2,n=>['竖排标题'+n,'这是第'+n+'页的首列占位文字。','第二列沿着竖向顺序来阅读。']),
     dial:series(7,n=>['标题第'+n,'第'+n+'行占位文字']),
-    sun:['Runaway','June','Love and Science','Whiskey and Morphine','Shotgun Rider'],
+    sun:['Runaway','June','Love and Science','Whiskey and Morphine','Shotgun Rider','Castle on the Hill'],
     lunar:{
       intro:['占位标题一',passage.slice(0,2).join('')],
       sky:['占位标题二',passage.slice(0,4).join('')],
