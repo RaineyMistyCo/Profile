@@ -13,14 +13,14 @@ window.EyeLettering=(()=>{
     '最后一行留在这里，方便检查末尾。'
   ];
   const copy={
-    name:['Full Name','Name','Here'],
-    intro:passage.slice(0,2),
+    name:['Tingxu Chen','Rainey','Misty'],
+    intro:['路过人间，尽是风景'],
     land:series(4,(n,i)=>[headings[i],passage.slice(i,i+3).join('')]),
     subtitles:series(4,n=>'第'+n+'组副标题'),
     between:series(4,n=>'这是第'+n+'段过渡文字，暂时放在两幅画之间。'+passage[0]+passage[1]+passage[2]),
     leaves:series(2,n=>['竖排标题'+n,'这是第'+n+'页的首列占位文字。','第二列沿着竖向顺序来阅读。']),
     dial:series(7,n=>['标题第'+n,'第'+n+'行占位文字']),
-    sun:series(4,n=>'第'+n+'组占位标题'),
+    sun:['晴天','日光倾城','夜空中最亮的星','夕阳之歌'],
     lunar:{
       intro:['占位标题一',passage.slice(0,2).join('')],
       sky:['占位标题二',passage.slice(0,4).join('')],
