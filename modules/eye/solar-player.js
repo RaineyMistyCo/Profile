@@ -6,7 +6,8 @@ window.SolarPlayer=(()=>{
     {title:'Love and Science',artist:'Sam Reynolds',src:'assets/music/sam-reynolds-love-and-science.mp3'},
     {title:'Whiskey and Morphine',artist:'Alexander Jean',src:''},
     {title:'Shotgun Rider',artist:'Tim McGraw',src:''},
-    {title:'Castle on the Hill',artist:'Ed Sheeran',src:''}
+    {title:'Castle on the Hill',artist:'Ed Sheeran',src:''},
+    {title:'You Are My Life',artist:'Michael Jackson',src:'assets/music/michael-jackson-you-are-my-life.m4a'}
   ];
   // 只用一个音频实例，场景出栈时音乐仍然继续。
   const audio=new Audio();
