@@ -148,18 +148,81 @@
 @keyframes glowing-ink { to { text-shadow:0 0 10px #a8ebff; color:#eefcff } }
 .ocean:has(.echo [aria-expanded=true]) .iris { scale:1.75 }
 
-.sun-type {
-  left:50%; top:calc(min(62.2cqh,67.8cqw) + min(7cqh,55px));
-  font:400 min(4cqh,clamp(19px,2.05cqw,34px))/1.55 var(--roman);
-  letter-spacing:.06em; text-indent:.06em;
-  color:color-mix(in srgb,#783b1e,#fff2d3 calc(100% * var(--twilight,0)))
+.solar-music {
+  z-index:3; left:50%; top:min(63cqh,71cqw); translate:-50% 0;
+  width:min(78cqw,clamp(270px,46cqh,460px)); letter-spacing:.06em;
+  --ink:color-mix(in srgb,#713413,#20101b min(100%,calc(165% * var(--twilight,0))));
+  color:color-mix(in srgb,var(--ink),#fff2d3 clamp(0%,calc(500% * var(--twilight,0) - 340%),100%));
+  transition:color .45s
 }
-.sun-type span { position:absolute; top:0; left:0; translate:-50% -50%; transform-origin:50% calc(50% - min(65cqh,71cqw)) }
-.day .sun-type:enabled { z-index:3; pointer-events:auto }
-.sun-type:enabled span[aria-hidden=true] { pointer-events:none }
-.sun-type:focus-visible span[aria-hidden=false] { outline:1px dashed currentColor; outline-offset:4px }
-.sun-type[aria-pressed=true] span::after {
-  content:""; position:absolute; left:25%; bottom:-.14em; width:50%; height:1px; background:currentColor
+.solar-music .sun-type {
+  display:block; position:relative; width:100%; height:1.55em;
+  font:400 clamp(16px,min(4cqh,5.6cqw),34px)/1.55 var(--roman);
+  letter-spacing:.04em; text-indent:.04em; color:inherit
+}
+.sun-type span {
+  position:absolute; top:50%; left:50%; translate:-50% -50%;
+  transform-origin:50% calc(50% - min(32cqh,48cqw)); pointer-events:none
+}
+.sun-type i { display:inline-block; font-style:normal; white-space:pre }
+.singer {
+  cursor:pointer; pointer-events:auto;
+  font:normal clamp(10px,1.5cqh,15px)/1.7 var(--roman); text-transform:uppercase;
+  letter-spacing:.21em; text-indent:.21em
+}
+@media(prefers-reduced-motion:no-preference){
+  .sun-type span[aria-hidden=false] i { animation:solar-letter .54s cubic-bezier(.2,.7,.2,1) calc(var(--i)*19ms) backwards }
+  @keyframes solar-letter { from { opacity:0; transform:translateY(.36em) rotate(7deg) } }
+  .playing .sun-type span[aria-hidden=false] i { text-shadow:0 0 .45em #ffb33288 }
+  .playing .singer { animation:solar-breath 3.6s ease-in-out infinite alternate }
+  @keyframes solar-breath { to { letter-spacing:.29em; opacity:.78 } }
+}
+@media(prefers-reduced-motion:reduce){ .sun-type span { transition:none!important } }
+.solar-tools {
+  display:flex; align-items:center; justify-content:center; gap:1em;
+  pointer-events:auto;
+  transition:opacity .35s,transform .4s,visibility 0s
+}
+.day .far { transition:translate .6s ease }
+.day:has(.solar-tools:not([inert])) .far { translate:0 6cqh }
+.solar-tools[inert] {
+  opacity:0; visibility:hidden; transform:translateY(-.4em); pointer-events:none;
+  transition-delay:0s,0s,.4s
+}
+.solar-transport { display:flex; justify-content:center }
+.solar-transport button { width:clamp(42px,5.5cqh,56px); height:clamp(36px,5.5cqh,56px); transition:scale .2s }
+.solar-music button:hover { color:inherit }
+.solar-transport button:hover { scale:1.14 }
+.solar-transport button:active { scale:.92 }
+.solar-transport svg { display:block; width:36%; margin:auto }
+.solar-transport .listen svg { width:51% }
+.solar-transport button:first-child svg { rotate:180deg }
+.solar-seek { position:relative; width:42% }
+.solar-seek input {
+  display:block; appearance:none; border:none; padding:0; margin:0; width:100%; height:clamp(24px,4cqh,38px);
+  background:linear-gradient(to right,currentColor var(--played,0%),color-mix(in srgb,currentColor 35%,transparent) 0) center/100% 1px no-repeat;
+  color:inherit; cursor:pointer; touch-action:none
+}
+.solar-seek input:disabled { cursor:default; opacity:.6 }
+.solar-seek input::-webkit-slider-thumb { appearance:none; width:7px; height:7px; border-radius:50%; background:currentColor }
+.solar-seek input::-moz-range-thumb { border:none; width:7px; height:7px; border-radius:50%; background:currentColor }
+.solar-seek output {
+  position:absolute; top:86%; left:50%; translate:-50% 0; opacity:0; transition:opacity .25s; pointer-events:none;
+  font:12px/1.2 var(--roman); font-variant-numeric:tabular-nums
+}
+.solar-seek input:enabled:is(:hover,:active,:focus-visible)+output { opacity:1 }
+@container stage (aspect-ratio < 6/5) {
+  .day .satellite { left:89%; top:51%; width:min(14cqw,10cqh) }
+  .solar-music { top:min(63cqh,77cqw) }
+}
+@container stage (aspect-ratio < 3/4) {
+  .day .satellite { top:67%; left:91%; width:12cqw }
+}
+@container stage (height < 520px) and (aspect-ratio > 1) {
+  .solar-music { top:62cqh }
+  .solar-transport button { height:31px }
+  .solar-seek input { height:20px }
+  .day:has(.solar-tools:not([inert])) .far { translate:0 10cqh }
 }
 .windows-title { left:calc(var(--split)/2); top:46%; transition:top .67s,left .67s; color:#713a22 }
 .windows-title button { min-height:42px }

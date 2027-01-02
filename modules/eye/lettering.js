@@ -52,7 +52,9 @@ window.EyeLettering=(()=>{
     vines:copy.leaves.map((page,i)=>fold('leaves page-'+i,page)).join(''),
     clock:['titles','verses'].map((side,index)=>`<div class="inscription lyrics ${side}" tabindex="0">
       ${copy.dial.map(pair=>`<span>${pair[index]}</span>`).join('')}</div>`).join(''),
-    sun:`<button type="button" class="inscription sun-type" disabled>${lines(copy.sun)}</button>`,
+    sun:`<div class="inscription solar-music">
+      <button type="button" class="sun-type" lang="en">${copy.sun.map(title=>
+        `<span>${letters(title)}</span>`).join('')}</button></div>`,
     ark:`<p class="inscription ending day-note">${copy.ending[0]}</p><p class="inscription ending night-note">${copy.ending[1]}</p>`,
     moon:Object.entries(copy.lunar).map(([key,[title,body]])=>{
       const pair=key==='pair';
@@ -190,10 +192,11 @@ window.EyeLettering=(()=>{
     const phase=angle*spans.length/(2*Math.PI);
     for(let i=0;i<spans.length;i++){
       const d=displacement(i,settled?Math.round(phase):phase,spans.length);
-      const x=Math.sign(d)*Math.abs(d)**2;
-      spans[i].style.transition=settled?'rotate .42s,opacity .35s':'none';
-      spans[i].style.rotate=Math.max(-1,Math.min(1,x))*33+'deg';
-      spans[i].style.opacity=clamp(1-Math.abs(x)*2);
+      const x=Math.max(-1,Math.min(1,d));
+      const line=spans[i];
+      line.style.transition=settled&&Math.abs(d)<=1?'rotate .62s cubic-bezier(.22,.66,.24,1),opacity .38s':'none';
+      line.style.rotate=x*18+'deg';
+      line.style.opacity=clamp(1-Math.abs(d)*1.6);
     }
   }
   function terrain(frame,position,level){

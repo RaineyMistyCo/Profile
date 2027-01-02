@@ -312,7 +312,7 @@
   function solar(button){
     const disc=button.querySelector('svg');
     const count=SolarPlayer.tracks.length,arc=2*Math.PI/count;
-    SolarPlayer.mount(button.parentElement);
+    SolarPlayer.mount(button.parentElement,step);
     let angle=0, speed=0, last=0, raf, hold;
     function settle(){
       speed=0;
@@ -322,13 +322,13 @@
     function step(direction){
       cancelAnimationFrame(raf);
       disc.style.transition=reduce.matches?'none':'rotate .64s cubic-bezier(.2,.7,.2,1)';
-      turn((Math.round(angle/arc)-direction)*arc-angle);
+      turn((Math.round(angle/arc)-direction)*arc-angle,true);
       settle();
     }
-    const turn=delta=>{
+    const turn=(delta,stepping=false)=>{
       angle+=delta;
       disc.style.rotate=angle+'rad';
-      EyeLettering.sunlight(button.parentElement,angle);
+      if(!stepping)EyeLettering.sunlight(button.parentElement,angle);
       button.parentElement.style.setProperty('--twilight',.5-.5*Math.cos(angle));
     };
     function tick(time){
