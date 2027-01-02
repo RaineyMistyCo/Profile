@@ -91,7 +91,9 @@ async function measure(browser,[width,height]){
     await press('.page-'+i+' button');await record('leaf'+i,'.page-'+i+' .fold');await press('.page-'+i+' button');
   }
   await press('[data-pull=sun]');
-  for(let i=0;i<4;i++){
+  const songs=await scene.locator('.sun-type span').count();
+  if(!songs)throw Error('Missing sun titles');
+  for(let i=0;i<songs;i++){
     if(i)await scene.locator('.sun').press('ArrowLeft');
     await record('sun'+i,'.sun-type span:nth-child('+(i+1)+')',i===0);
   }

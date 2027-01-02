@@ -150,7 +150,8 @@
 
 .sun-type {
   left:50%; top:calc(min(62.2cqh,67.8cqw) + min(7cqh,55px));
-  font-size:min(4cqh,clamp(19px,2.05cqw,34px));
+  font:400 min(4cqh,clamp(19px,2.05cqw,34px))/1.55 var(--roman);
+  letter-spacing:.06em; text-indent:.06em;
   color:color-mix(in srgb,#783b1e,#fff2d3 calc(100% * var(--twilight,0)))
 }
 .sun-type span { position:absolute; top:0; left:0; translate:-50% -50%; transform-origin:50% calc(50% - min(65cqh,71cqw)) }
