@@ -2,7 +2,7 @@
 window.SolarPlayer=(()=>{
   const tracks=[
     {title:'Runaway',artist:'AURORA',src:''},
-    {title:'June',artist:'Cocoon',src:''},
+    {title:'June',artist:'Cocoon',src:'assets/music/cocoon-june.m4a'},
     {title:'Love and Science',artist:'Sam Reynolds',src:'assets/music/sam-reynolds-love-and-science.mp3'},
     {title:'Whiskey and Morphine',artist:'Alexander Jean',src:''},
     {title:'Shotgun Rider',artist:'Tim McGraw',src:''},
