@@ -97,13 +97,10 @@ window.EyePlates = (() => {
   // 保留八只大小不同的眼睛。睁开的眼、闭合的眼和叶片沿用同一种尖梭轮廓。
   function solarEngraving(){
     const rings=[155,160,176,196,310,430,455,471,476,484];
-    const id=`sun-lid-${phaseId++}-`;
-    const eye=i=>`<g transform="translate(0 310) scale(${.78+i*.052})">
-      <clipPath id="${id}${i}">
-        <path class="solar-lid" id="${id}${i}-edge" d="M0 -87Q-69 -3 0 87Q69 -3 0 -87Z"/>
-      </clipPath>
-      <g clip-path="url(#${id}${i})">
-      <rect x="-36" y="-87" width="72" height="174" fill="#ffe39ce0" stroke="none"/>
+    // 眼底完全遮住叶脉。两片实色眼睑从上层合拢，闭眼时仍保留外缘。
+    const outline='M0 -87Q-69 -3 0 87Q69 -3 0 -87Z';
+    const eye=i=>`<g transform="rotate(${i*45}) translate(0 310) scale(${.78+i*.052})" stroke-linejoin="round">
+      <path d="${outline}" fill="#ffe8ac" stroke="none"/>
       <circle r="30" fill="#ee9131" stroke="#732d0e" stroke-width="2"/>
       <path stroke="#792307" stroke-width="1.4" d="${many(40,j=>{
         const a=j*Math.PI/20,x=Math.cos(a),y=Math.sin(a);
@@ -112,8 +109,9 @@ window.EyePlates = (() => {
       <circle r="17" fill="#70250e" stroke="#ffd066" stroke-width="2"/>
       <circle cx="-4" cy="-6" r="5" fill="#fff6ce"/>
       <circle cx="5" cy="-10" r="2" fill="#fff6ce"/>
-      </g>
-      <use href="#${id}${i}-edge" fill="none" stroke="#88330d" stroke-width="2" stroke-linejoin="round"/>
+      <path class="solar-lid" d="" fill="#f6c56e" stroke="none"/>
+      <path class="solar-seam" d="${outline}" stroke="#88330d" stroke-width="2"/>
+      <path d="${outline}" stroke="#963e10" stroke-width="1.4"/>
     </g>`;
     return `<g fill="none" stroke="#9d3b13">
       ${rings.map(r=>`<circle r="${r}" opacity=".68"/>`).join('')}
@@ -121,9 +119,9 @@ window.EyePlates = (() => {
         <path d="M0 461 Q-${i%4?48:83} 356 0 166 Q${i%4?48:83} 356 0 461Z"
           stroke-width="1.6" fill="${i%4?'#ffdb6754':'#ffed9680'}"/>
         <path stroke="#a43a11" opacity=".74" d="${many(7,k=>`M0 460 Q${(k-3)*(i%4?12:24)} 356 0 168`)}"/>
-        ${i%4?'':eye(i/4)}
         <circle cy="462" r="${i%4?3:7}" fill="${i%4?'#9d3b13':'#fff2b6'}"/>
       </g>`)}
+      ${many(8,eye)}
     </g>`;
   }
 

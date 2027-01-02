@@ -40,10 +40,11 @@ async function exercise(browser,mobile){
   await waitSong(first);
   const disc=page.locator('.sun svg');
   assert.equal(await disc.locator('.solar-lid').count(),8);
-  const open='M0 -87Q-69 -3 0 87Q69 -3 0 -87Z';
+  const open='';
   if(!mobile){
     await page.waitForFunction(()=>Array.from(document.querySelectorAll('.solar-lid'))
-      .some(lid=>lid.getAttribute('d')==='M0 -87Q13 -3 0 87Q13 -3 0 -87Z'));
+      .some(lid=>lid.getAttribute('d')==='M0 -87Q-69 -3 0 87Q69 -3 0 -87Z'),null,{timeout:15000});
+    assert.equal(await disc.locator('.solar-lid:not([d=""])').count(),1);
     await page.waitForFunction(d=>Array.from(document.querySelectorAll('.solar-lid'))
       .every(lid=>lid.getAttribute('d')===d),open);
   }

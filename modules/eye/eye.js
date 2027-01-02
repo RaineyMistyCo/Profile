@@ -309,34 +309,44 @@
   function animate(el, from, to, duration=770,easing='cubic-bezier(.22,.78,.18,1)'){
     return el.animate([from,to],{duration:reduce.matches?0:duration,easing});
   }
-  // 只移动眼睑的两条弧线，虹膜在裁切窗口后保持原来的形状。
+  // 眼睑共享眼角，瞳孔固定在两片眼睑下方。
   function solarBlinks(disc){
-    const lids=Array.from(disc.querySelectorAll('.solar-lid'));
-    let elapsed=0,delay=1550,current=0,repeat=false;
-    return dt=>{
+    const eyes=Array.from(disc.querySelectorAll('.solar-lid'),lid=>({
+      lid,seam:lid.nextElementSibling,outline:lid.nextElementSibling.getAttribute('d')
+    }));
+    const closing=650,rest=420,opening=1050,total=closing+rest+opening;
+    let elapsed=0,delay=2800,current=null;
+    function draw({lid,seam,outline},amount){
+      if(amount===0){
+        lid.setAttribute('d','');
+        seam.setAttribute('d',outline);
+        return;
+      }
+      const left=-69+77*amount,right=69-61*amount;
+      // 完全合拢时用完整色面，避免两条曲线间出现抗锯齿细缝。
+      lid.setAttribute('d',amount===1?outline:
+        `M0 -87Q-69 -3 0 87Q${left} -3 0 -87Z M0 -87Q69 -3 0 87Q${right} -3 0 -87Z`);
+      seam.setAttribute('d',`M0 -87Q${left} -3 0 87Q${right} -3 0 -87Z`);
+    }
+    return (dt,angle)=>{
       if(reduce.matches){
-        if(elapsed)lids[current].setAttribute('d','M0 -87Q-69 -3 0 87Q69 -3 0 -87Z');
+        if(elapsed){draw(eyes[current],0);delay=2800;}
         elapsed=0;
         return;
       }
-      if(delay>0){delay-=dt;return;}
-      // 低帧率下也至少有一帧完全闭合。
-      elapsed=elapsed<105 ? Math.min(105,elapsed+dt) : elapsed+dt;
-      // 合眼快，停一下，再慢慢睁开。闭合时留一条略弯的金棕色线。
-      const t=clamp(Math.min(elapsed/105,(350-elapsed)/200),0,1);
-      const closed=t*t*(3-2*t);
-      const left=-69+82*closed,right=69-56*closed;
-      lids[current].setAttribute('d',`M0 -87Q${left} -3 0 87Q${right} -3 0 -87Z`);
-      if(elapsed<350)return;
-      elapsed=0;
-      if(!repeat&&Math.random()<.16){
-        repeat=true;
-        delay=130;
-      }else{
-        repeat=false;
-        current=(current+1+Math.floor(Math.random()*(lids.length-1)))%lids.length;
-        delay=650+Math.random()*1250;
+      if(delay>0){
+        delay-=dt;
+        if(delay>0)return;
+        const visible=eyes.map((_,i)=>i).filter(i=>Math.cos(angle+i*Math.PI/4)>.35);
+        const others=visible.filter(i=>i!==current);
+        current=others[Math.floor(Math.random()*others.length)]??visible[0];
       }
+      elapsed+=dt;
+      const t=clamp(Math.min(elapsed/closing,(total-elapsed)/opening),0,1);
+      draw(eyes[current],t*t*t*(10+t*(6*t-15)));
+      if(elapsed<total)return;
+      elapsed=0;
+      delay=4800+Math.random()*3200;
     };
   }
   function solar(button){
@@ -376,7 +386,7 @@
       const interval=now-last,dt=Math.min(50,interval);
       last=now;
       const visible=!frame.closest('[inert]');
-      if(visible)blink(Math.min(200,interval));
+      if(visible)blink(Math.min(100,interval),angle);
       if(visible&&!hold&&!reduce.matches){
         const drift=SolarPlayer.playing?2*Math.PI/180000:0;
         if(speed||drift)turn((speed+drift)*dt);
