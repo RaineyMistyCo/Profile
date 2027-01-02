@@ -309,24 +309,14 @@
   function animate(el, from, to, duration=770,easing='cubic-bezier(.22,.78,.18,1)'){
     return el.animate([from,to],{duration:reduce.matches?0:duration,easing});
   }
-  // 眼睑共享眼角，瞳孔固定在两片眼睑下方。
+  // 只改变开口轮廓，眼角和瞳孔的位置保持不变。
   function solarBlinks(disc){
-    const eyes=Array.from(disc.querySelectorAll('.solar-lid'),lid=>({
-      lid,seam:lid.nextElementSibling,outline:lid.nextElementSibling.getAttribute('d')
-    }));
+    const eyes=Array.from(disc.querySelectorAll('.solar-lid'));
     const closing=650,rest=420,opening=1050,total=closing+rest+opening;
     let elapsed=0,delay=2800,current=null;
-    function draw({lid,seam,outline},amount){
-      if(amount===0){
-        lid.setAttribute('d','');
-        seam.setAttribute('d',outline);
-        return;
-      }
+    function draw(lid,amount){
       const left=-69+77*amount,right=69-61*amount;
-      // 完全合拢时用完整色面，避免两条曲线间出现抗锯齿细缝。
-      lid.setAttribute('d',amount===1?outline:
-        `M0 -87Q-69 -3 0 87Q${left} -3 0 -87Z M0 -87Q69 -3 0 87Q${right} -3 0 -87Z`);
-      seam.setAttribute('d',`M0 -87Q${left} -3 0 87Q${right} -3 0 -87Z`);
+      lid.setAttribute('d',`M0 -87Q${left} -3 0 87Q${right} -3 0 -87Z`);
     }
     return (dt,angle)=>{
       if(reduce.matches){

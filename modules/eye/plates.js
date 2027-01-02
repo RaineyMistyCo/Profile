@@ -97,21 +97,25 @@ window.EyePlates = (() => {
   // 保留八只大小不同的眼睛。睁开的眼、闭合的眼和叶片沿用同一种尖梭轮廓。
   function solarEngraving(){
     const rings=[155,160,176,196,310,430,455,471,476,484];
-    // 眼底完全遮住叶脉。两片实色眼睑从上层合拢，闭眼时仍保留外缘。
+    // 眼白、虹膜和高光共用开口，闭合处直接露出下层的叶脉。
+    const id=`solar-eye-${phaseId++}-`;
     const outline='M0 -87Q-69 -3 0 87Q69 -3 0 -87Z';
     const eye=i=>`<g transform="rotate(${i*45}) translate(0 310) scale(${.78+i*.052})" stroke-linejoin="round">
-      <path d="${outline}" fill="#ffe8ac" stroke="none"/>
-      <circle r="30" fill="#ee9131" stroke="#732d0e" stroke-width="2"/>
-      <path stroke="#792307" stroke-width="1.4" d="${many(40,j=>{
-        const a=j*Math.PI/20,x=Math.cos(a),y=Math.sin(a);
-        return `M${x*28} ${y*28}L${x*(13+j%5)} ${y*(13+j%5)}`;
-      })}"/>
-      <circle r="17" fill="#70250e" stroke="#ffd066" stroke-width="2"/>
-      <circle cx="-4" cy="-6" r="5" fill="#fff6ce"/>
-      <circle cx="5" cy="-10" r="2" fill="#fff6ce"/>
-      <path class="solar-lid" d="" fill="#f6c56e" stroke="none"/>
-      <path class="solar-seam" d="${outline}" stroke="#88330d" stroke-width="2"/>
-      <path d="${outline}" stroke="#963e10" stroke-width="1.4"/>
+      <clipPath id="${id}${i}">
+        <path class="solar-lid" id="${id}${i}-edge" d="${outline}"/>
+      </clipPath>
+      <g clip-path="url(#${id}${i})">
+        <rect x="-36" y="-87" width="72" height="174" fill="#ffe8ac" stroke="none"/>
+        <circle r="30" fill="#ee9131" stroke="#732d0e" stroke-width="2"/>
+        <path stroke="#792307" stroke-width="1.4" d="${many(40,j=>{
+          const a=j*Math.PI/20,x=Math.cos(a),y=Math.sin(a);
+          return `M${x*28} ${y*28}L${x*(13+j%5)} ${y*(13+j%5)}`;
+        })}"/>
+        <circle r="17" fill="#70250e" stroke="#ffd066" stroke-width="2"/>
+        <circle cx="-4" cy="-6" r="5" fill="#fff6ce"/>
+        <circle cx="5" cy="-10" r="2" fill="#fff6ce"/>
+      </g>
+      <use href="#${id}${i}-edge" fill="none" stroke="#88330d" stroke-width="2"/>
     </g>`;
     return `<g fill="none" stroke="#9d3b13">
       ${rings.map(r=>`<circle r="${r}" opacity=".68"/>`).join('')}
