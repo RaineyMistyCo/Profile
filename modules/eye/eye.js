@@ -311,13 +311,22 @@
   }
   function solar(button){
     const disc=button.querySelector('svg');
+    const count=SolarPlayer.tracks.length,arc=2*Math.PI/count;
+    SolarPlayer.mount(button.parentElement);
     let angle=0, speed=0, last=0, raf, hold;
     function settle(){
       speed=0;
+      SolarPlayer.select(((-Math.round(angle/arc)%count)+count)%count);
       EyeLettering.sunlight(button.parentElement,angle,true);
     }
+    function step(direction){
+      cancelAnimationFrame(raf);
+      disc.style.transition=reduce.matches?'none':'rotate .64s cubic-bezier(.2,.7,.2,1)';
+      turn((Math.round(angle/arc)-direction)*arc-angle);
+      settle();
+    }
     const turn=delta=>{
-      angle=(angle+delta)%(2*Math.PI);
+      angle+=delta;
       disc.style.rotate=angle+'rad';
       EyeLettering.sunlight(button.parentElement,angle);
       button.parentElement.style.setProperty('--twilight',.5-.5*Math.cos(angle));
@@ -334,11 +343,6 @@
     function spin(velocity){
       cancelAnimationFrame(raf);
       speed=clamp(velocity,-.012,.012);
-      if(reduce.matches){
-        turn(Math.sign(speed)*2*Math.PI/button.parentElement.querySelector('.sun-type').childElementCount);
-        settle();
-        return;
-      }
       last=performance.now();
       raf=requestAnimationFrame(tick);
     }
@@ -349,6 +353,7 @@
     button.onpointerdown=e=>{
       if(!e.isPrimary||e.button!==0)return;
       cancelAnimationFrame(raf);
+      disc.style.transition='none';
       button.setPointerCapture(e.pointerId);
       hold={id:e.pointerId,x:e.clientX,y:e.clientY,a:bearing(e),time:e.timeStamp};
     };
@@ -365,19 +370,26 @@
     };
     button.onpointerup=e=>{
       if(hold?.id!==e.pointerId)return;
-      if(!hold.moved)spin(speed+.0036);
+      if(!hold.moved)step(1);
       else if(!reduce.matches && e.timeStamp-hold.time<95)spin(speed);
       else settle();
       hold=null;
     };
     button.onpointercancel=()=>{hold=null;settle();};
-    button.onclick=e=>{if(!e.detail)spin(speed+.0036);};
+    button.onclick=e=>{if(!e.detail)step(1);};
     button.onkeydown=e=>{
       if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
         e.preventDefault();
-        spin(e.key==='ArrowLeft'?-.0036:.0036);
+        step(e.key==='ArrowLeft'?1:-1);
       }
     };
+    function restore(){
+      cancelAnimationFrame(raf);
+      turn(-SolarPlayer.index*arc-angle);
+      settle();
+    }
+    restore();
+    return restore;
   }
   // Closing a loop returns to the original frame. No scene occurs twice on the trail.
   function go(name,trigger,index){
@@ -423,7 +435,7 @@
       layStrata(frame);
       translate(data);
     }
-    if(name==='sun') solar(frame.querySelector('.sun'));
+    if(name==='sun') data.restore=solar(frame.querySelector('.sun'));
     cycles.mount(frame,name,go,reduce);
     if(!below){
       updateChart(true);
@@ -483,6 +495,7 @@
     while(stack.length>at+1)stack.pop().frame.remove();
     frame=stack.at(-1).frame;
     frame.inert=false;
+    stack.at(-1).data.restore?.();
     frame.style.opacity=1;
     old.frame.inert=true;
     const [x,y]=plan.entrance[old.data.name];

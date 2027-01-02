@@ -155,6 +155,12 @@
   color:color-mix(in srgb,#783b1e,#fff2d3 calc(100% * var(--twilight,0)))
 }
 .sun-type span { position:absolute; top:0; left:0; translate:-50% -50%; transform-origin:50% calc(50% - min(65cqh,71cqw)) }
+.day .sun-type:enabled { z-index:3; pointer-events:auto }
+.sun-type:enabled span[aria-hidden=true] { pointer-events:none }
+.sun-type:focus-visible span[aria-hidden=false] { outline:1px dashed currentColor; outline-offset:4px }
+.sun-type[aria-pressed=true] span::after {
+  content:""; position:absolute; left:25%; bottom:-.14em; width:50%; height:1px; background:currentColor
+}
 .windows-title { left:calc(var(--split)/2); top:46%; transition:top .67s,left .67s; color:#713a22 }
 .windows-title button { min-height:42px }
 .windows-title span { display:block }

@@ -20,7 +20,7 @@ window.EyeLettering=(()=>{
     between:series(4,n=>'这是第'+n+'段过渡文字，暂时放在两幅画之间。'+passage[0]+passage[1]+passage[2]),
     leaves:series(2,n=>['竖排标题'+n,'这是第'+n+'页的首列占位文字。','第二列沿着竖向顺序来阅读。']),
     dial:series(7,n=>['标题第'+n,'第'+n+'行占位文字']),
-    sun:['Runaway','June','Love and Science','Whiskey and Morphine','Shotgun Rider','Castle on the Hill'],
+    sun:SolarPlayer.tracks.map(track=>track.title),
     lunar:{
       intro:['占位标题一',passage.slice(0,2).join('')],
       sky:['占位标题二',passage.slice(0,4).join('')],
@@ -52,7 +52,7 @@ window.EyeLettering=(()=>{
     vines:copy.leaves.map((page,i)=>fold('leaves page-'+i,page)).join(''),
     clock:['titles','verses'].map((side,index)=>`<div class="inscription lyrics ${side}" tabindex="0">
       ${copy.dial.map(pair=>`<span>${pair[index]}</span>`).join('')}</div>`).join(''),
-    sun:`<div class="inscription sun-type" lang="en">${lines(copy.sun)}</div>`,
+    sun:`<button type="button" class="inscription sun-type" disabled>${lines(copy.sun)}</button>`,
     ark:`<p class="inscription ending day-note">${copy.ending[0]}</p><p class="inscription ending night-note">${copy.ending[1]}</p>`,
     moon:Object.entries(copy.lunar).map(([key,[title,body]])=>{
       const pair=key==='pair';
